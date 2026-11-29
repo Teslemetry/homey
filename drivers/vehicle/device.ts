@@ -235,6 +235,15 @@ const CHARGE_SESSION_STORE_KEY = "meter_power_charge_session";
 const CHARGE_ON_SOLAR_LOWER_LIMIT_STORE_KEY = "charge_on_solar_lower_limit";
 const CHARGE_ON_SOLAR_LOWER_LIMIT_DEFAULT = 20;
 
+/** The locale key for each reason a car gives for refusing manual battery preconditioning. */
+const MANUAL_PRECONDITIONING_REFUSALS: Record<string, string> = {
+  START_MANUAL_PRECON_low_battery: "error.manual_precon_low_battery",
+  START_MANUAL_PRECON_dc_charger_connected: "error.manual_precon_dc_charger_connected",
+  START_MANUAL_PRECON_navigating_to_supercharger: "error.manual_precon_navigating_to_supercharger",
+  START_MANUAL_PRECON_not_supported: "error.manual_precon_not_supported",
+  STOP_MANUAL_PRECON_not_preconditioning: "error.manual_precon_not_preconditioning",
+};
+
 interface ChargeSessionState {
   session: number;
   lastEnergy: number;
@@ -2267,6 +2276,42 @@ export default class VehicleDevice extends TeslemetryDevice {
 
   public async flowHonkHorn(): Promise<void> {
     await this.vehicleAction((this.bluetooth?.commands.honk_horn() ?? this.vehicle.api.honkHorn()));
+  }
+
+  public async flowStartManualPreconditioning(): Promise<void> {
+    const bluetooth = this.bluetoothInRange();
+    await this.vehicleAction(
+      (bluetooth?.manual_preconditioning_start() ?? this.vehicle.api.startManualPreconditioning())
+        .then((result) => this.explainManualPreconditioningRefusal(result)),
+    );
+  }
+
+  public async flowStopManualPreconditioning(): Promise<void> {
+    const bluetooth = this.bluetoothInRange();
+    await this.vehicleAction(
+      (bluetooth?.manual_preconditioning_stop() ?? this.vehicle.api.stopManualPreconditioning())
+        .then((result) => this.explainManualPreconditioningRefusal(result)),
+    );
+  }
+
+  /**
+   * The Bluetooth link's commands while the car may be in range. The link's
+   * cloud fallback has no manual preconditioning command, so a car away from
+   * Homey takes it from the Teslemetry API instead.
+   */
+  private bluetoothInRange(): VehicleLink["commands"] | undefined {
+    return this.bluetooth && this.mayBeInBluetoothRange() ? this.bluetooth.commands : undefined;
+  }
+
+  /** Turns the car's manual preconditioning refusal into a translated Flow error. */
+  private explainManualPreconditioningRefusal<
+    T extends { response: { result: boolean; reason?: string } },
+  >(result: T): T {
+    const { reason } = result.response;
+    if (result.response.result !== false || !reason) return result;
+    const key = MANUAL_PRECONDITIONING_REFUSALS[reason];
+    if (key) throw new Error(this.homey.__(key));
+    return result;
   }
 
   public async flowStartKeylessDriving(): Promise<void> {

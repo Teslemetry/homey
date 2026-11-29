@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Powerwall afviste: den er ikke klar til at gå off-grid lige nu. Prøv igen senere.",
     "island_load_drop_expected": "Powerwall afviste: hjemmet bruger mere effekt, end den kan levere off-grid. Brug mindre strøm, og prøv igen.",
     "island_low_energy": "Powerwall afviste: opladningen er for lav til at gå off-grid.",
-    "island_excessive_solar": "Powerwall afviste: solcellerne producerer mere effekt, end den kan optage off-grid. Prøv igen, når solproduktionen er lavere."
+    "island_excessive_solar": "Powerwall afviste: solcellerne producerer mere effekt, end den kan optage off-grid. Prøv igen, når solproduktionen er lavere.",
+    "manual_precon_low_battery": "Bilen afviste: batteriet er for lavt til forkonditionering.",
+    "manual_precon_dc_charger_connected": "Bilen afviste: den er tilsluttet en DC-hurtiglader.",
+    "manual_precon_navigating_to_supercharger": "Bilen afviste: den navigerer til en Supercharger.",
+    "manual_precon_not_supported": "Bilen afviste: den understøtter ikke forkonditionering af batteriet.",
+    "manual_precon_not_preconditioning": "Bilen afviste: den forkonditionerer ikke batteriet."
   },
   "warning": {
     "no_data_since": "Ingen data siden __time__"

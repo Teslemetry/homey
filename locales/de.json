@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Die Powerwall hat abgelehnt: Sie ist gerade nicht bereit, sich vom Netz zu trennen. Versuche es später erneut.",
     "island_load_drop_expected": "Die Powerwall hat abgelehnt: Das Haus verbraucht mehr Leistung, als sie ohne Netz liefern kann. Verbrauche weniger und versuche es erneut.",
     "island_low_energy": "Die Powerwall hat abgelehnt: Ihr Ladestand ist zu niedrig, um sich vom Netz zu trennen.",
-    "island_excessive_solar": "Die Powerwall hat abgelehnt: Die Solaranlage erzeugt mehr Leistung, als sie ohne Netz aufnehmen kann. Versuche es bei geringerer Solarleistung erneut."
+    "island_excessive_solar": "Die Powerwall hat abgelehnt: Die Solaranlage erzeugt mehr Leistung, als sie ohne Netz aufnehmen kann. Versuche es bei geringerer Solarleistung erneut.",
+    "manual_precon_low_battery": "Das Fahrzeug hat abgelehnt: Der Akkustand ist für die Vorkonditionierung zu niedrig.",
+    "manual_precon_dc_charger_connected": "Das Fahrzeug hat abgelehnt: Es ist an einem DC-Schnelllader angeschlossen.",
+    "manual_precon_navigating_to_supercharger": "Das Fahrzeug hat abgelehnt: Es navigiert zu einem Supercharger.",
+    "manual_precon_not_supported": "Das Fahrzeug hat abgelehnt: Es unterstützt keine Batterievorkonditionierung.",
+    "manual_precon_not_preconditioning": "Das Fahrzeug hat abgelehnt: Es konditioniert die Batterie gerade nicht vor."
   },
   "warning": {
     "no_data_since": "Keine Daten seit __time__"

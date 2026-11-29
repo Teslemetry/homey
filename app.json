@@ -9159,6 +9159,76 @@
       },
       {
         "title": {
+          "en": "Start battery preconditioning",
+          "nl": "Accuvoorconditionering starten",
+          "da": "Start forkonditionering af batteriet",
+          "de": "Batterievorkonditionierung starten",
+          "es": "Iniciar el preacondicionamiento de la batería",
+          "fr": "Démarrer le préconditionnement de la batterie",
+          "it": "Avvia il precondizionamento della batteria",
+          "no": "Start forhåndskondisjonering av batteriet",
+          "sv": "Starta förkonditionering av batteriet",
+          "pl": "Rozpocznij wstępne przygotowanie akumulatora",
+          "ru": "Начать подготовку батареи",
+          "ko": "배터리 사전 컨디셔닝 시작",
+          "ar": "بدء التهيئة المسبقة للبطارية"
+        },
+        "titleFormatted": {
+          "en": "Start battery preconditioning on [[device]]",
+          "nl": "Accuvoorconditionering starten op [[device]]",
+          "da": "Start forkonditionering af batteriet på [[device]]",
+          "de": "Batterievorkonditionierung auf [[device]] starten",
+          "es": "Iniciar el preacondicionamiento de la batería en [[device]]",
+          "fr": "Démarrer le préconditionnement de la batterie sur [[device]]",
+          "it": "Avvia il precondizionamento della batteria su [[device]]",
+          "no": "Start forhåndskondisjonering av batteriet på [[device]]",
+          "sv": "Starta förkonditionering av batteriet på [[device]]",
+          "pl": "Rozpocznij wstępne przygotowanie akumulatora na [[device]]",
+          "ru": "Начать подготовку батареи на [[device]]",
+          "ko": "[[device]]에서 배터리 사전 컨디셔닝 시작",
+          "ar": "بدء التهيئة المسبقة لبطارية [[device]]"
+        },
+        "hint": {
+          "en": "Warms the battery for fast charging. Needs car software 2026.44 or later.",
+          "nl": "Verwarmt de accu voor snelladen. Vereist autosoftware 2026.44 of nieuwer.",
+          "da": "Varmer batteriet op til hurtigopladning. Kræver bilsoftware 2026.44 eller nyere.",
+          "de": "Wärmt die Batterie für das Schnellladen vor. Erfordert Fahrzeugsoftware 2026.44 oder neuer.",
+          "es": "Calienta la batería para la carga rápida. Requiere el software del coche 2026.44 o posterior.",
+          "fr": "Réchauffe la batterie pour la recharge rapide. Nécessite le logiciel du véhicule 2026.44 ou ultérieur.",
+          "it": "Riscalda la batteria per la ricarica rapida. Richiede il software dell'auto 2026.44 o successivo.",
+          "no": "Varmer opp batteriet for hurtiglading. Krever bilprogramvare 2026.44 eller nyere.",
+          "sv": "Värmer batteriet inför snabbladdning. Kräver bilprogramvara 2026.44 eller senare.",
+          "pl": "Podgrzewa akumulator do szybkiego ładowania. Wymaga oprogramowania samochodu 2026.44 lub nowszego.",
+          "ru": "Прогревает батарею для быстрой зарядки. Требуется ПО автомобиля 2026.44 или новее.",
+          "ko": "급속 충전을 위해 배터리를 데웁니다. 차량 소프트웨어 2026.44 이상이 필요합니다.",
+          "ar": "تدفئة البطارية للشحن السريع. يتطلب برنامج السيارة 2026.44 أو أحدث."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=evcharger_charging",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "جهاز"
+            }
+          }
+        ],
+        "id": "start_manual_preconditioning"
+      },
+      {
+        "title": {
           "en": "Stop charging"
         },
         "titleFormatted": {
@@ -9175,6 +9245,61 @@
           }
         ],
         "id": "stop_charging"
+      },
+      {
+        "title": {
+          "en": "Stop battery preconditioning",
+          "nl": "Accuvoorconditionering stoppen",
+          "da": "Stop forkonditionering af batteriet",
+          "de": "Batterievorkonditionierung beenden",
+          "es": "Detener el preacondicionamiento de la batería",
+          "fr": "Arrêter le préconditionnement de la batterie",
+          "it": "Interrompi il precondizionamento della batteria",
+          "no": "Stopp forhåndskondisjonering av batteriet",
+          "sv": "Stoppa förkonditionering av batteriet",
+          "pl": "Zatrzymaj wstępne przygotowanie akumulatora",
+          "ru": "Остановить подготовку батареи",
+          "ko": "배터리 사전 컨디셔닝 중지",
+          "ar": "إيقاف التهيئة المسبقة للبطارية"
+        },
+        "titleFormatted": {
+          "en": "Stop battery preconditioning on [[device]]",
+          "nl": "Accuvoorconditionering stoppen op [[device]]",
+          "da": "Stop forkonditionering af batteriet på [[device]]",
+          "de": "Batterievorkonditionierung auf [[device]] beenden",
+          "es": "Detener el preacondicionamiento de la batería en [[device]]",
+          "fr": "Arrêter le préconditionnement de la batterie sur [[device]]",
+          "it": "Interrompi il precondizionamento della batteria su [[device]]",
+          "no": "Stopp forhåndskondisjonering av batteriet på [[device]]",
+          "sv": "Stoppa förkonditionering av batteriet på [[device]]",
+          "pl": "Zatrzymaj wstępne przygotowanie akumulatora na [[device]]",
+          "ru": "Остановить подготовку батареи на [[device]]",
+          "ko": "[[device]]에서 배터리 사전 컨디셔닝 중지",
+          "ar": "إيقاف التهيئة المسبقة لبطارية [[device]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=evcharger_charging",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "جهاز"
+            }
+          }
+        ],
+        "id": "stop_manual_preconditioning"
       },
       {
         "title": {

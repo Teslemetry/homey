@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Stop battery preconditioning",
+    "nl": "Accuvoorconditionering stoppen",
+    "da": "Stop forkonditionering af batteriet",
+    "de": "Batterievorkonditionierung beenden",
+    "es": "Detener el preacondicionamiento de la batería",
+    "fr": "Arrêter le préconditionnement de la batterie",
+    "it": "Interrompi il precondizionamento della batteria",
+    "no": "Stopp forhåndskondisjonering av batteriet",
+    "sv": "Stoppa förkonditionering av batteriet",
+    "pl": "Zatrzymaj wstępne przygotowanie akumulatora",
+    "ru": "Остановить подготовку батареи",
+    "ko": "배터리 사전 컨디셔닝 중지",
+    "ar": "إيقاف التهيئة المسبقة للبطارية"
+  },
+  "titleFormatted": {
+    "en": "Stop battery preconditioning on [[device]]",
+    "nl": "Accuvoorconditionering stoppen op [[device]]",
+    "da": "Stop forkonditionering af batteriet på [[device]]",
+    "de": "Batterievorkonditionierung auf [[device]] beenden",
+    "es": "Detener el preacondicionamiento de la batería en [[device]]",
+    "fr": "Arrêter le préconditionnement de la batterie sur [[device]]",
+    "it": "Interrompi il precondizionamento della batteria su [[device]]",
+    "no": "Stopp forhåndskondisjonering av batteriet på [[device]]",
+    "sv": "Stoppa förkonditionering av batteriet på [[device]]",
+    "pl": "Zatrzymaj wstępne przygotowanie akumulatora na [[device]]",
+    "ru": "Остановить подготовку батареи на [[device]]",
+    "ko": "[[device]]에서 배터리 사전 컨디셔닝 중지",
+    "ar": "إيقاف التهيئة المسبقة لبطارية [[device]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=evcharger_charging",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "جهاز"
+      }
+    }
+  ]
+}

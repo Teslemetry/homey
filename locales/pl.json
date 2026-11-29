@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Powerwall odmówił: nie jest teraz gotowy do odłączenia od sieci. Spróbuj ponownie później.",
     "island_load_drop_expected": "Powerwall odmówił: dom pobiera więcej mocy, niż może on dostarczyć bez sieci. Zmniejsz zużycie i spróbuj ponownie.",
     "island_low_energy": "Powerwall odmówił: poziom naładowania jest zbyt niski, aby odłączyć się od sieci.",
-    "island_excessive_solar": "Powerwall odmówił: fotowoltaika wytwarza więcej mocy, niż może on przyjąć bez sieci. Spróbuj ponownie, gdy produkcja będzie niższa."
+    "island_excessive_solar": "Powerwall odmówił: fotowoltaika wytwarza więcej mocy, niż może on przyjąć bez sieci. Spróbuj ponownie, gdy produkcja będzie niższa.",
+    "manual_precon_low_battery": "Samochód odmówił: poziom akumulatora jest za niski do wstępnego przygotowania.",
+    "manual_precon_dc_charger_connected": "Samochód odmówił: jest podłączony do szybkiej ładowarki DC.",
+    "manual_precon_navigating_to_supercharger": "Samochód odmówił: nawiguje do Superchargera.",
+    "manual_precon_not_supported": "Samochód odmówił: nie obsługuje wstępnego przygotowania akumulatora.",
+    "manual_precon_not_preconditioning": "Samochód odmówił: nie przygotowuje akumulatora."
   },
   "warning": {
     "no_data_since": "Brak danych od __time__"

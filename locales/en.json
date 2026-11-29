@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "The Powerwall refused: it is not ready to go off-grid right now. Try again later.",
     "island_load_drop_expected": "The Powerwall refused: the home is using more power than it can supply off-grid. Use less power and try again.",
     "island_low_energy": "The Powerwall refused: its charge is too low to go off-grid.",
-    "island_excessive_solar": "The Powerwall refused: solar is producing more power than it can take off-grid. Try again when solar production is lower."
+    "island_excessive_solar": "The Powerwall refused: solar is producing more power than it can take off-grid. Try again when solar production is lower.",
+    "manual_precon_low_battery": "The car refused: its battery is too low to precondition.",
+    "manual_precon_dc_charger_connected": "The car refused: it is connected to a DC fast charger.",
+    "manual_precon_navigating_to_supercharger": "The car refused: it is navigating to a Supercharger.",
+    "manual_precon_not_supported": "The car refused: it does not support battery preconditioning.",
+    "manual_precon_not_preconditioning": "The car refused: it is not preconditioning its battery."
   },
   "warning": {
     "no_data_since": "No data since __time__"

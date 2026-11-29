@@ -268,6 +268,18 @@ export default class TeslemetryApp extends Homey.App {
       );
 
     this.homey.flow
+      .getActionCard('start_manual_preconditioning')
+      .registerRunListener(async (args: { device?: VehicleDevice }) => {
+        await this.requireFlowDevice(args.device).flowStartManualPreconditioning();
+      });
+
+    this.homey.flow
+      .getActionCard('stop_manual_preconditioning')
+      .registerRunListener(async (args: { device?: VehicleDevice }) => {
+        await this.requireFlowDevice(args.device).flowStopManualPreconditioning();
+      });
+
+    this.homey.flow
       .getActionCard('enable_charge_on_solar')
       .registerRunListener(
         async (args: { device?: VehicleDevice; lower_limit: number }) => {

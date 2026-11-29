@@ -50,6 +50,8 @@ function createDeviceStub(capabilities: Record<string, unknown> = {}) {
         setSeatHeater: recordApiCall("setSeatHeater"),
         setSeatCooler: recordApiCall("setSeatCooler"),
         chargeOnSolar: recordApiCall("chargeOnSolar"),
+        startManualPreconditioning: recordApiCall("startManualPreconditioning"),
+        stopManualPreconditioning: recordApiCall("stopManualPreconditioning"),
       },
       sse: { cache: { data: {} } },
     },
@@ -380,6 +382,30 @@ test("Charge on Solar is not sent while the car's charge limit is unknown", asyn
 
   await assert.rejects(stub.flowEnableChargeOnSolar(30), /charge_limit_unknown/);
   assert.deepEqual(apiCalls, []);
+});
+
+test("battery preconditioning starts and stops through the Teslemetry API", async () => {
+  const { stub, apiCalls } = createDeviceStub();
+
+  await stub.flowStartManualPreconditioning();
+  await stub.flowStopManualPreconditioning();
+
+  assert.deepEqual(apiCalls, [
+    { method: "startManualPreconditioning", args: [] },
+    { method: "stopManualPreconditioning", args: [] },
+  ]);
+});
+
+test("a car's battery preconditioning refusal fails the Flow with its translated reason", async () => {
+  const { stub } = createDeviceStub();
+  stub.homey.__ = (key: string) => key;
+  const refuse = (reason: string) => async () => ({ response: { result: false, reason } });
+
+  stub.vehicle.api.startManualPreconditioning = refuse("START_MANUAL_PRECON_low_battery");
+  await assert.rejects(stub.flowStartManualPreconditioning(), { message: "error.manual_precon_low_battery" });
+
+  stub.vehicle.api.stopManualPreconditioning = refuse("STOP_MANUAL_PRECON_not_preconditioning");
+  await assert.rejects(stub.flowStopManualPreconditioning(), { message: "error.manual_precon_not_preconditioning" });
 });
 
 test("flowSetChargingAmps calls the SDK setChargingAmps command", async () => {
