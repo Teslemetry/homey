@@ -112,5 +112,8 @@
   },
   "1.9.0": {
     "en": "New Flow cards: turn Charge on Solar on or off for your car with a lower limit (the upper limit is the car's charge limit), and take your home off the grid or reconnect it from the Gateway, sent straight to the gateway when \"Connect over the local network\" is on. Fixed: on/off and open/closed condition and action cards now work instead of failing, and the Powerwall gains a Storm watch condition. The Wall Connector fault alarm and its cards are removed, because healthy units always reported a fault code. Tapping a device tile no longer sends a command, and grid load is shown in whole watts."
+  },
+  "1.10.0": {
+    "en": "Start and stop battery preconditioning from a Flow, to warm the battery for fast charging (car software 2026.44 or later)."
   }
 }
