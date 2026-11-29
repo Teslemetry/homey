@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "El Powerwall se negó: ahora no está listo para desconectarse de la red. Inténtalo más tarde.",
     "island_load_drop_expected": "El Powerwall se negó: la casa consume más potencia de la que puede suministrar sin la red. Reduce el consumo e inténtalo de nuevo.",
     "island_low_energy": "El Powerwall se negó: su carga es demasiado baja para desconectarse de la red.",
-    "island_excessive_solar": "El Powerwall se negó: la energía solar produce más potencia de la que puede absorber sin la red. Inténtalo de nuevo cuando la producción solar sea menor."
+    "island_excessive_solar": "El Powerwall se negó: la energía solar produce más potencia de la que puede absorber sin la red. Inténtalo de nuevo cuando la producción solar sea menor.",
+    "manual_precon_low_battery": "El coche lo rechazó: la batería está demasiado baja para preacondicionar.",
+    "manual_precon_dc_charger_connected": "El coche lo rechazó: está conectado a un cargador rápido de CC.",
+    "manual_precon_navigating_to_supercharger": "El coche lo rechazó: está navegando a un Supercharger.",
+    "manual_precon_not_supported": "El coche lo rechazó: no admite el preacondicionamiento de la batería.",
+    "manual_precon_not_preconditioning": "El coche lo rechazó: no está preacondicionando la batería."
   },
   "warning": {
     "no_data_since": "Sin datos desde las __time__"

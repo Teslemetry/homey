@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Il Powerwall ha rifiutato: al momento non è pronto a scollegarsi dalla rete. Riprova più tardi.",
     "island_load_drop_expected": "Il Powerwall ha rifiutato: la casa consuma più potenza di quanta ne possa fornire senza rete. Riduci i consumi e riprova.",
     "island_low_energy": "Il Powerwall ha rifiutato: la carica è troppo bassa per scollegarsi dalla rete.",
-    "island_excessive_solar": "Il Powerwall ha rifiutato: il solare produce più potenza di quanta ne possa assorbire senza rete. Riprova quando la produzione solare è più bassa."
+    "island_excessive_solar": "Il Powerwall ha rifiutato: il solare produce più potenza di quanta ne possa assorbire senza rete. Riprova quando la produzione solare è più bassa.",
+    "manual_precon_low_battery": "L'auto ha rifiutato: la batteria è troppo scarica per il precondizionamento.",
+    "manual_precon_dc_charger_connected": "L'auto ha rifiutato: è collegata a un caricatore rapido CC.",
+    "manual_precon_navigating_to_supercharger": "L'auto ha rifiutato: sta navigando verso un Supercharger.",
+    "manual_precon_not_supported": "L'auto ha rifiutato: non supporta il precondizionamento della batteria.",
+    "manual_precon_not_preconditioning": "L'auto ha rifiutato: non sta precondizionando la batteria."
   },
   "warning": {
     "no_data_since": "Nessun dato dalle __time__"

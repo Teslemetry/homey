@@ -21,9 +21,9 @@
     "size": "du -sh .homeybuild"
   },
   "dependencies": {
-    "@teslemetry/api": "^0.16.0",
+    "@teslemetry/api": "^0.18.0",
     "source-map-support": "^0.5.21",
-    "tesla-fleet-api": "^0.7.0"
+    "tesla-fleet-api": "^0.10.0"
   },
   "devDependencies": {
     "@tsconfig/node16": "^16.1.8",

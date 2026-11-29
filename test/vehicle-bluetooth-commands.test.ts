@@ -31,9 +31,11 @@ const COMMANDS = ["door_lock", "door_unlock", "charge_start", "charge_stop", "se
   "set_charging_amps", "charge_port_door_open", "charge_port_door_close", "actuate_trunk",
   "auto_conditioning_start", "auto_conditioning_stop", "flash_lights", "honk_horn", "wake_up", "disconnect",
   "vehicle_state"];
-function fake(name: string, calls: string[], fail?: Set<string>, refuse?: Set<string>) {
+/** Signed only: tesla-fleet-api's cloud backend has no route for them. */
+const BLUETOOTH_ONLY_COMMANDS = ["manual_preconditioning_start", "manual_preconditioning_stop"];
+function fake(name: string, calls: string[], fail?: Set<string>, refuse?: Set<string>, extra: string[] = []) {
   const proxy = backend(name, calls, fail, refuse) as Record<string, unknown>;
-  return Object.fromEntries(COMMANDS.map((command) => [command, proxy[command]]));
+  return Object.fromEntries([...COMMANDS, ...extra].map((command) => [command, proxy[command]]));
 }
 
 async function createPairedVehicle(
@@ -52,7 +54,9 @@ async function createPairedVehicle(
   } = {},
 ) {
   const calls: string[] = [];
-  fakeBluetooth.vehicle = fake("ble", calls, new Set(opts.bluetoothFails), new Set(opts.carRefuses)) as never;
+  fakeBluetooth.vehicle = fake(
+    "ble", calls, new Set(opts.bluetoothFails), new Set(opts.carRefuses), BLUETOOTH_ONLY_COMMANDS,
+  ) as never;
   fakeCloud.vehicle = fake("cloud", calls) as never;
   const store: Record<string, unknown> = opts.paired === false ? {} : {
     ble_key: "ab".repeat(32),
@@ -170,6 +174,23 @@ test("a paired car away from home goes straight to the cloud", async () => {
   const { device, calls } = await createPairedVehicle({ atHome: false });
   await device.flowStartCharging();
   assert.deepEqual(calls, ["cloud.charge_start"]);
+});
+
+test("a paired car near Homey starts and stops battery preconditioning over Bluetooth", async () => {
+  const { device, calls } = await createPairedVehicle({ atHome: true });
+  await device.flowStartManualPreconditioning();
+  await device.flowStopManualPreconditioning();
+  assert.deepEqual(calls, ["ble.manual_preconditioning_start", "ble.manual_preconditioning_stop"]);
+});
+
+test("a paired car away from home takes battery preconditioning from the Teslemetry API", async () => {
+  const { device, calls } = await createPairedVehicle({ atHome: false });
+  await device.flowStartManualPreconditioning();
+  await device.flowStopManualPreconditioning();
+  assert.deepEqual(calls, [
+    "teslemetry-api.startManualPreconditioning",
+    "teslemetry-api.stopManualPreconditioning",
+  ]);
 });
 
 test("a car at home uses Bluetooth even when Homey's own location is kilometres off", async () => {

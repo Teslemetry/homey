@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "رفض Powerwall: ليس جاهزًا للانفصال عن الشبكة الآن. حاول مرة أخرى لاحقًا.",
     "island_load_drop_expected": "رفض Powerwall: المنزل يستهلك قدرة أكبر مما يستطيع توفيره دون الشبكة. قلّل الاستهلاك وحاول مرة أخرى.",
     "island_low_energy": "رفض Powerwall: شحنه منخفض جدًا للانفصال عن الشبكة.",
-    "island_excessive_solar": "رفض Powerwall: الطاقة الشمسية تنتج قدرة أكبر مما يستطيع استيعابه دون الشبكة. حاول مرة أخرى عندما ينخفض إنتاج الطاقة الشمسية."
+    "island_excessive_solar": "رفض Powerwall: الطاقة الشمسية تنتج قدرة أكبر مما يستطيع استيعابه دون الشبكة. حاول مرة أخرى عندما ينخفض إنتاج الطاقة الشمسية.",
+    "manual_precon_low_battery": "رفضت السيارة: البطارية منخفضة جدًا للتهيئة المسبقة.",
+    "manual_precon_dc_charger_connected": "رفضت السيارة: إنها متصلة بشاحن تيار مستمر سريع.",
+    "manual_precon_navigating_to_supercharger": "رفضت السيارة: إنها في طريقها إلى شاحن Supercharger.",
+    "manual_precon_not_supported": "رفضت السيارة: إنها لا تدعم التهيئة المسبقة للبطارية.",
+    "manual_precon_not_preconditioning": "رفضت السيارة: إنها لا تُهيّئ البطارية حاليًا."
   },
   "warning": {
     "no_data_since": "لا توجد بيانات منذ __time__"

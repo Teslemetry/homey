@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Powerwall이 거부했습니다. 지금은 그리드에서 분리할 준비가 되지 않았습니다. 나중에 다시 시도하세요.",
     "island_load_drop_expected": "Powerwall이 거부했습니다. 집이 그리드 없이 공급할 수 있는 것보다 많은 전력을 사용하고 있습니다. 사용량을 줄이고 다시 시도하세요.",
     "island_low_energy": "Powerwall이 거부했습니다. 그리드에서 분리하기에는 충전량이 너무 낮습니다.",
-    "island_excessive_solar": "Powerwall이 거부했습니다. 태양광이 그리드 없이 받을 수 있는 것보다 많은 전력을 생산하고 있습니다. 태양광 발전량이 줄면 다시 시도하세요."
+    "island_excessive_solar": "Powerwall이 거부했습니다. 태양광이 그리드 없이 받을 수 있는 것보다 많은 전력을 생산하고 있습니다. 태양광 발전량이 줄면 다시 시도하세요.",
+    "manual_precon_low_battery": "차량이 거부했습니다: 배터리가 너무 부족해 사전 컨디셔닝을 할 수 없습니다.",
+    "manual_precon_dc_charger_connected": "차량이 거부했습니다: DC 급속 충전기에 연결되어 있습니다.",
+    "manual_precon_navigating_to_supercharger": "차량이 거부했습니다: 슈퍼차저로 길안내 중입니다.",
+    "manual_precon_not_supported": "차량이 거부했습니다: 배터리 사전 컨디셔닝을 지원하지 않습니다.",
+    "manual_precon_not_preconditioning": "차량이 거부했습니다: 배터리를 사전 컨디셔닝하고 있지 않습니다."
   },
   "warning": {
     "no_data_since": "__time__ 이후 데이터 없음"

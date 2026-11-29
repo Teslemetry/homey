@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Le Powerwall a refusé : il n'est pas prêt à passer hors réseau pour le moment. Réessayez plus tard.",
     "island_load_drop_expected": "Le Powerwall a refusé : la maison consomme plus de puissance qu'il ne peut en fournir hors réseau. Réduisez la consommation et réessayez.",
     "island_low_energy": "Le Powerwall a refusé : sa charge est trop faible pour passer hors réseau.",
-    "island_excessive_solar": "Le Powerwall a refusé : le solaire produit plus de puissance qu'il ne peut en absorber hors réseau. Réessayez lorsque la production solaire est plus faible."
+    "island_excessive_solar": "Le Powerwall a refusé : le solaire produit plus de puissance qu'il ne peut en absorber hors réseau. Réessayez lorsque la production solaire est plus faible.",
+    "manual_precon_low_battery": "Le véhicule a refusé : la batterie est trop faible pour le préconditionnement.",
+    "manual_precon_dc_charger_connected": "Le véhicule a refusé : il est branché sur une borne de recharge rapide CC.",
+    "manual_precon_navigating_to_supercharger": "Le véhicule a refusé : il navigue vers un Superchargeur.",
+    "manual_precon_not_supported": "Le véhicule a refusé : il ne prend pas en charge le préconditionnement de la batterie.",
+    "manual_precon_not_preconditioning": "Le véhicule a refusé : il ne préconditionne pas sa batterie."
   },
   "warning": {
     "no_data_since": "Aucune donnée depuis __time__"

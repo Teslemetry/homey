@@ -104,6 +104,8 @@ export interface VehicleCommands {
   actuate_trunk(which: "front" | "rear"): Promise<any>;
   auto_conditioning_start(): Promise<any>;
   auto_conditioning_stop(): Promise<any>;
+  manual_preconditioning_start(): Promise<any>;
+  manual_preconditioning_stop(): Promise<any>;
   flash_lights(): Promise<any>;
   honk_horn(): Promise<any>;
   wake_up(): Promise<any>;

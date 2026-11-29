@@ -27,7 +27,12 @@
     "island_not_ready_for_islanding": "Powerwall avslo: den er ikke klar til å koble fra nettet akkurat nå. Prøv igjen senere.",
     "island_load_drop_expected": "Powerwall avslo: hjemmet bruker mer effekt enn den kan levere uten nettet. Bruk mindre strøm og prøv igjen.",
     "island_low_energy": "Powerwall avslo: ladenivået er for lavt til å koble fra nettet.",
-    "island_excessive_solar": "Powerwall avslo: solcellene produserer mer effekt enn den kan ta imot uten nettet. Prøv igjen når solproduksjonen er lavere."
+    "island_excessive_solar": "Powerwall avslo: solcellene produserer mer effekt enn den kan ta imot uten nettet. Prøv igjen når solproduksjonen er lavere.",
+    "manual_precon_low_battery": "Bilen avviste: batteriet er for lavt til forhåndskondisjonering.",
+    "manual_precon_dc_charger_connected": "Bilen avviste: den er koblet til en DC-hurtiglader.",
+    "manual_precon_navigating_to_supercharger": "Bilen avviste: den navigerer til en Supercharger.",
+    "manual_precon_not_supported": "Bilen avviste: den støtter ikke forhåndskondisjonering av batteriet.",
+    "manual_precon_not_preconditioning": "Bilen avviste: den forhåndskondisjonerer ikke batteriet."
   },
   "warning": {
     "no_data_since": "Ingen data siden __time__"
