@@ -188,7 +188,12 @@ export default class TeslemetryOAuth2Client {
     if (!response.ok) {
       const errorCode =
         typeof data.error === "string" ? data.error.toLowerCase() : data.error;
-      if (errorCode === "invalid_refresh_token") {
+      // invalid_grant is RFC 6749's code for a dead refresh token. On a code
+      // exchange it only means a bad code, which leaves the stored token valid.
+      if (
+        errorCode === "invalid_refresh_token" ||
+        (errorCode === "invalid_grant" && opts.reason === "refresh")
+      ) {
         this.clearToken();
         this.onCredentialsRejected?.();
       }

@@ -344,6 +344,79 @@ test("refreshToken() clears the stored token on the server's lowercase invalid_r
   }
 });
 
+function stubErrorFetch(status: number, responseBody: unknown) {
+  const originalFetch = global.fetch;
+  global.fetch = (async () =>
+    ({
+      ok: false,
+      status,
+      json: async () => responseBody,
+    }) as unknown as Response) as typeof fetch;
+  return () => {
+    global.fetch = originalFetch;
+  };
+}
+
+test("refreshToken() clears the stored token on an RFC 6749 400 invalid_grant error", async () => {
+  const { app, settingsStore } = createApp({
+    access_token: "old-access",
+    refresh_token: "old-refresh",
+    expires_in: 3600,
+    token_type: "Bearer",
+  });
+  const restoreFetch = stubErrorFetch(400, {
+    error: "invalid_grant",
+    error_description: "Invalid refresh token",
+  });
+
+  try {
+    const client = new TeslemetryOAuth2Client(app as any);
+    let rejections = 0;
+    client.onCredentialsRejected = () => {
+      rejections++;
+    };
+
+    await assert.rejects(() => client.refreshToken());
+
+    assert.equal(client.hasValidToken(), false);
+    assert.equal(settingsStore.teslemetry_oauth2_token, undefined);
+    assert.equal(rejections, 1);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test("exchangeCodeForToken() keeps the stored token on an invalid_grant error", async () => {
+  const storedToken = {
+    access_token: "old-access",
+    refresh_token: "old-refresh",
+    expires_in: 3600,
+    token_type: "Bearer",
+  };
+  const { app, settingsStore } = createApp(storedToken);
+  const restoreFetch = stubErrorFetch(400, {
+    error: "invalid_grant",
+    error_description: "Invalid authorization code",
+  });
+
+  try {
+    const client = new TeslemetryOAuth2Client(app as any);
+    let rejections = 0;
+    client.onCredentialsRejected = () => {
+      rejections++;
+    };
+
+    await assert.rejects(() => client.exchangeCodeForToken("stale-code", "verifier"));
+
+    // A rejected code says nothing about the stored refresh token.
+    assert.equal(client.hasValidToken(), true);
+    assert.deepEqual(settingsStore.teslemetry_oauth2_token, storedToken);
+    assert.equal(rejections, 0);
+  } finally {
+    restoreFetch();
+  }
+});
+
 test("saveToken() invokes onTokenSaved with the persisted token instead of emitting a custom event", async () => {
   const { app } = createApp({
     access_token: "old-access",
