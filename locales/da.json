@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "Bilen afviste: den understøtter ikke forkonditionering af batteriet.",
     "manual_precon_not_preconditioning": "Bilen afviste: den forkonditionerer ikke batteriet."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "Lavstrømstilstand er slået til i bilen",
+    "door_open": "En dør er åben på bilen",
+    "climate_keeper_active": "Klimaholder er slået til i bilen",
+    "software_update_in_progress": "Bilen installerer en softwareopdatering"
+  },
   "warning": {
     "no_data_since": "Ingen data siden __time__"
   },

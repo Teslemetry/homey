@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "Das Fahrzeug hat abgelehnt: Es unterstützt keine Batterievorkonditionierung.",
     "manual_precon_not_preconditioning": "Das Fahrzeug hat abgelehnt: Es konditioniert die Batterie gerade nicht vor."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "Der Stromsparmodus ist im Fahrzeug eingeschaltet",
+    "door_open": "Am Fahrzeug ist eine Tür offen",
+    "climate_keeper_active": "Der Klimahalte-Modus ist im Fahrzeug eingeschaltet",
+    "software_update_in_progress": "Das Fahrzeug installiert ein Software-Update"
+  },
   "warning": {
     "no_data_since": "Keine Daten seit __time__"
   },

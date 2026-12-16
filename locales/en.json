@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "The car refused: it does not support battery preconditioning.",
     "manual_precon_not_preconditioning": "The car refused: it is not preconditioning its battery."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "Low Power Mode is on in the car",
+    "door_open": "A door is open on the car",
+    "climate_keeper_active": "Climate Keeper is on in the car",
+    "software_update_in_progress": "The car is installing a software update"
+  },
   "warning": {
     "no_data_since": "No data since __time__"
   },

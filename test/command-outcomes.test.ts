@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
+import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 // The real SDK by relative path (the "@teslemetry/api" specifier is
 // redirected to a stub, see test/support/loader.mjs), pointed at a local
@@ -130,6 +131,30 @@ test("any other result:false reason still rejects with that reason", async () =>
     "/command/charge_start": { status: 200, body: '{"response":{"result":false,"reason":"is_charging"}}' },
   };
   await assert.rejects(device.flowStartCharging(), (e: Error) => e.message === "is_charging");
+});
+
+test("the car's refusal reason reads in plain words, and an unknown one as sent", async () => {
+  const { device, listeners } = await vehicleDevice({ thermostat_mode: "off" });
+  const en = JSON.parse(readFileSync(new URL("../locales/en.json", import.meta.url), "utf8"));
+  device.homey.__ = (key: string) =>
+    key.split(".").reduce((node: any, part) => node?.[part], en) ?? key;
+  routes = {
+    "/command/auto_conditioning_start": {
+      status: 200,
+      body: '{"response":{"result":false,"reason":"low_power_mode_low_soc"}}',
+    },
+  };
+  await assert.rejects(listeners.thermostat_mode("auto"), {
+    message: "Low Power Mode is on in the car",
+  });
+  routes["/command/auto_conditioning_start"].body =
+    '{"response":{"result":false,"reason":"low_power_mode_low_soc,door_open"}}';
+  await assert.rejects(listeners.thermostat_mode("auto"), {
+    message: "Low Power Mode is on in the car; A door is open on the car",
+  });
+  routes["/command/auto_conditioning_start"].body =
+    '{"response":{"result":false,"reason":"cabin_too_hot"}}';
+  await assert.rejects(listeners.thermostat_mode("auto"), { message: "cabin_too_hot" });
 });
 
 test("every failure shape surfaces a non-empty Error message", async () => {

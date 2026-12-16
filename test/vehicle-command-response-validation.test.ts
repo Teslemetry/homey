@@ -234,6 +234,7 @@ function createFlowDeviceStub(
   // silently no-ops validation instead of exercising it.
   const stub = Object.assign(new VehicleDevice(), {
     homey: {
+      __: (key: string) => key,
       flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
     },
     driver: { getDevices: () => [] as unknown[] },

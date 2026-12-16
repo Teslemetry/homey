@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "Автомобиль отказал: он не поддерживает подготовку батареи.",
     "manual_precon_not_preconditioning": "Автомобиль отказал: он не готовит батарею."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "В автомобиле включён режим низкого энергопотребления",
+    "door_open": "В автомобиле открыта дверь",
+    "climate_keeper_active": "В автомобиле включено поддержание климата",
+    "software_update_in_progress": "Автомобиль устанавливает обновление ПО"
+  },
   "warning": {
     "no_data_since": "Нет данных с __time__"
   },

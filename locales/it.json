@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "L'auto ha rifiutato: non supporta il precondizionamento della batteria.",
     "manual_precon_not_preconditioning": "L'auto ha rifiutato: non sta precondizionando la batteria."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "La modalità a basso consumo è attiva nell'auto",
+    "door_open": "Una portiera dell'auto è aperta",
+    "climate_keeper_active": "Il mantenimento del clima è attivo nell'auto",
+    "software_update_in_progress": "L'auto sta installando un aggiornamento software"
+  },
   "warning": {
     "no_data_since": "Nessun dato dalle __time__"
   },

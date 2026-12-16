@@ -589,7 +589,9 @@ export default class TeslemetryDevice extends Homey.Device {
     if (response.result !== false) return;
     if (TeslemetryDevice.BENIGN_COMMAND_REASONS.has(response.reason)) return;
     const error = new Error(
-      response.reason || this.homey.__("error.command_no_result"),
+      response.reason
+        ? this.commandRefusalMessage(response.reason)
+        : this.homey.__("error.command_no_result"),
     ) as Error & {
       response: null;
       code: string;
@@ -598,6 +600,24 @@ export default class TeslemetryDevice extends Homey.Device {
     error.code = "command_failed";
     throw error;
   };
+
+  /**
+   * The car's refusal reason in plain words. A reason can list several,
+   * comma-separated (`low_power_mode_low_soc,door_open`); one without a
+   * `command_refusal.<reason>` locale entry is shown as the car sent it.
+   */
+  private commandRefusalMessage(reason: string): string {
+    return reason
+      .split(",")
+      .map((part) => {
+        const code = part.trim();
+        const key = `command_refusal.${code}`;
+        const text = this.homey.__(key);
+        return text && text !== key ? text : code;
+      })
+      .filter(Boolean)
+      .join("; ");
+  }
 
   protected handleApiError = (apiError: unknown): never => {
     // JSON.stringify(Error) is "{}" (message/stack aren't enumerable), so a

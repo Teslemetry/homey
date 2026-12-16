@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "Le véhicule a refusé : il ne prend pas en charge le préconditionnement de la batterie.",
     "manual_precon_not_preconditioning": "Le véhicule a refusé : il ne préconditionne pas sa batterie."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "Le mode basse consommation est activé dans le véhicule",
+    "door_open": "Une porte du véhicule est ouverte",
+    "climate_keeper_active": "Le maintien de la climatisation est activé dans le véhicule",
+    "software_update_in_progress": "Le véhicule installe une mise à jour logicielle"
+  },
   "warning": {
     "no_data_since": "Aucune donnée depuis __time__"
   },

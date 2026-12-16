@@ -36,6 +36,7 @@ function createFlowDeviceStub(
   // (arrow-function class fields, not prototype methods) undefined.
   const stub = Object.assign(new VehicleDevice(), {
     homey: {
+      __: (key: string) => key,
       flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
     },
     driver: { getDevices: () => [] as unknown[] },
