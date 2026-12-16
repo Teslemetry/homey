@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "De auto weigerde: hij ondersteunt geen accuvoorconditionering.",
     "manual_precon_not_preconditioning": "De auto weigerde: hij is de accu niet aan het voorconditioneren."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "Energiebesparingsmodus staat aan in de auto",
+    "door_open": "Er staat een portier open op de auto",
+    "climate_keeper_active": "Klimaatbehoud staat aan in de auto",
+    "software_update_in_progress": "De auto installeert een software-update"
+  },
   "warning": {
     "no_data_since": "Geen gegevens sinds __time__"
   },

@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "차량이 거부했습니다: 배터리 사전 컨디셔닝을 지원하지 않습니다.",
     "manual_precon_not_preconditioning": "차량이 거부했습니다: 배터리를 사전 컨디셔닝하고 있지 않습니다."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "차량에서 저전력 모드가 켜져 있습니다",
+    "door_open": "차량의 문이 열려 있습니다",
+    "climate_keeper_active": "차량에서 실내 온도 유지가 켜져 있습니다",
+    "software_update_in_progress": "차량이 소프트웨어 업데이트를 설치하고 있습니다"
+  },
   "warning": {
     "no_data_since": "__time__ 이후 데이터 없음"
   },

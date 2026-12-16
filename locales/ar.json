@@ -34,6 +34,12 @@
     "manual_precon_not_supported": "رفضت السيارة: إنها لا تدعم التهيئة المسبقة للبطارية.",
     "manual_precon_not_preconditioning": "رفضت السيارة: إنها لا تُهيّئ البطارية حاليًا."
   },
+  "command_refusal": {
+    "low_power_mode_low_soc": "وضع الطاقة المنخفضة مفعّل في السيارة",
+    "door_open": "أحد أبواب السيارة مفتوح",
+    "climate_keeper_active": "وضع الحفاظ على المناخ مفعّل في السيارة",
+    "software_update_in_progress": "السيارة تثبّت تحديثًا للبرنامج"
+  },
   "warning": {
     "no_data_since": "لا توجد بيانات منذ __time__"
   },
