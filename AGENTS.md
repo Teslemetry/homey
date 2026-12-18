@@ -67,7 +67,7 @@ Use the `homey-flow-card` skill for any Flow card change.
 
 Capability choice, units and semantics mirror the Teslemetry Home Assistant
 integration, not the raw `@teslemetry/api` shape. Grep
-`~/firstmate/projects/hass-teslemetry/homeassistant/components/teslemetry/`
+`~/.config/infinitary/fleet/hass-teslemetry/homeassistant/components/teslemetry/`
 before designing a capability. A field with no HA entity goes in the skip
 list; do not invent a Homey-only shape.
 
