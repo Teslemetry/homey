@@ -66,9 +66,9 @@ Use the `homey-flow-card` skill for any Flow card change.
 ### HA parity
 
 Capability choice, units and semantics mirror the Teslemetry Home Assistant
-integration, not the raw `@teslemetry/api` shape. Grep
-`~/.config/infinitary/fleet/hass-teslemetry/homeassistant/components/teslemetry/`
-before designing a capability. A field with no HA entity goes in the skip
+integration, not the raw `@teslemetry/api` shape. Check the integration's
+`homeassistant/components/teslemetry/` source (the `hass-teslemetry`
+repository) before designing a capability. A field with no HA entity goes in the skip
 list; do not invent a Homey-only shape.
 
 ### Commands
