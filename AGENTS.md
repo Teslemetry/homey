@@ -63,14 +63,6 @@ Use the `homey-flow-card` skill for any Flow card change.
 
 ## Rules
 
-### HA parity
-
-Capability choice, units and semantics mirror the Teslemetry Home Assistant
-integration, not the raw `@teslemetry/api` shape. Check the integration's
-`homeassistant/components/teslemetry/` source (the `hass-teslemetry`
-repository) before designing a capability. A field with no HA entity goes in the skip
-list; do not invent a Homey-only shape.
-
 ### Commands
 
 - **Never await a raw SDK command** in a capability listener or Flow action.
