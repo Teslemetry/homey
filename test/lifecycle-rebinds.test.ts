@@ -30,7 +30,7 @@ import { Teslemetry } from "../node_modules/@teslemetry/api/dist/index.mjs";
 
 const VIN = "LRW3E7FS0PC000001";
 const VIN2 = "LRW3E7FS0PC000002";
-const SITE = "1689169815425134";
+const SITE = "1234567890123456";
 const DIN = "1457768-02-G--PGT22000000";
 
 const manifest = JSON.parse(fs.readFileSync(new URL("../app.json", import.meta.url), "utf8"));

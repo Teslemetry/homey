@@ -23,7 +23,7 @@ const translate = (key: string) =>
   key.split(".").reduce((node: any, part) => (node ? node[part] : undefined), en) ?? key;
 
 const VIN = "LRW3E7FS0PC000001";
-const SITE = "1689169815425134";
+const SITE = "1234567890123456";
 const SUBSCRIPTION_REQUIRED = {
   error: "subscription_required",
   error_description: "Active subscription required",

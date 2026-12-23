@@ -24,7 +24,7 @@ import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
  * reported in #98 for this specific path.
  */
 
-const SITE_ID = "1689169815425134";
+const SITE_ID = "1234567890123456";
 const VIN = "5YJ3E1EA0PF000001";
 
 /** Mirrors TeslemetryStream: an EventEmitter with connect()/close(). */

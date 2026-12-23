@@ -23,7 +23,7 @@ import {
   TeslaFleetError,
 } from "./support/tesla-fleet-api-stub.js";
 
-const SITE_ID = "1689169815425134";
+const SITE_ID = "1234567890123456";
 const GATEWAY = { host: "192.168.1.50", password: "ABCDE" };
 // A small key: these tests only need a valid RSA PEM, never a 4096-bit one.
 const { privateKey: KEY_PEM, publicKey: PUBLIC_DER } = generateKeyPairSync("rsa", {

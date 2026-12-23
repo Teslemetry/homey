@@ -28,7 +28,7 @@ import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
  * energy-site emitter would mock away the exact step that was broken.
  */
 
-const SITE_ID = 1689169815425134;
+const SITE_ID = 1234567890123456;
 const SITE_KEY = String(SITE_ID);
 
 function createStream() {

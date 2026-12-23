@@ -9,7 +9,7 @@ import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
  * runtime are stubbed.
  */
 
-const SITE_ID = 1689169815425134;
+const SITE_ID = 1234567890123456;
 const SITE_KEY = String(SITE_ID);
 
 function createStream() {

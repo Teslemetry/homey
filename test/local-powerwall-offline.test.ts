@@ -14,7 +14,7 @@ import { fakeCloud } from "./support/tesla-fleet-api-stub.js";
  * built, so an enrolled site's devices bind to its local Powerwall link alone.
  */
 
-const SITE_ID = "1689169815425134";
+const SITE_ID = "1234567890123456";
 
 function createFlowStub() {
   const card = { registerRunListener: () => card, trigger: async () => {} };
