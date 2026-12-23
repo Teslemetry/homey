@@ -13,7 +13,7 @@ const vehicleManifest = appJson.drivers.find(
   (d: { id: string }) => d.id === "vehicle",
 );
 
-const VIN = "LRW3F7EK4NC716336"; // Model 3
+const VIN = "LRW3F7EK4NC000001"; // Model 3
 
 /**
  * The shape `/api/metadata` returns when the server cannot read the VIN's

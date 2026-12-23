@@ -11,7 +11,7 @@ import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 import TeslemetryApp from "../.homeybuild/app.js";
 
-const VIN = "LRW3F7EK4NC716336";
+const VIN = "LRW3F7EK4NC000001";
 
 function createStream() {
   const logger = { info() {}, error() {}, warn() {}, debug() {} };
