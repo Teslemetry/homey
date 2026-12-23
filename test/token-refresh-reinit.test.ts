@@ -16,7 +16,7 @@ import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
  * the duplicate rebuild when two commands refresh at once.
  */
 
-const SITE_ID = "1689169815425134";
+const SITE_ID = "1234567890123456";
 
 /** Mirrors TeslemetryStream: an EventEmitter with connect()/close(). */
 class FakeStream extends EventEmitter {

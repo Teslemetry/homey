@@ -16,7 +16,7 @@ import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
  * touched, which can outlive the VPP programme.
  */
 
-const SITE_ID = 1689169815425134;
+const SITE_ID = 1234567890123456;
 
 function createPowerwall(capabilityOverrides: Record<string, unknown> = {}) {
   const logger = { info() {}, error() {}, warn() {}, debug() {} };

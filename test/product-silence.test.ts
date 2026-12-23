@@ -16,7 +16,7 @@ import { fakeGateway, PowerwallConnectionError } from "./support/tesla-fleet-api
  * and the product's next genuine event reverses either.
  */
 
-const SITE_ID = "1689169815425134";
+const SITE_ID = "1234567890123456";
 const VIN = "5YJ3E1EA0PF000001";
 const SWEEP_MS = 30_000;
 const MINUTE = 60_000;
