@@ -100,6 +100,7 @@ test.beforeEach(() => {
   fakeGateway.liveStatus = async () => ({ response: {} });
   fakeGateway.verify = async () => {};
   fakeGateway.localConfig = async () => ({});
+  fakeGateway.firmware = async () => "26.42.2 1c2a3b4d";
   fakeGateway.command = async () => {};
   fakeGateway.commands.length = 0;
   fakeCloud.site = {} as never;
@@ -522,7 +523,7 @@ test("a dispatch on a site without a local link goes to the Teslemetry client", 
   site.stop();
 });
 
-test("a cloud fallback the gateway is not paired for says to pair it or use the local connection", async () => {
+test("a cloud fallback the gateway is not paired for says to pair it", async () => {
   const { device, site } = await createEnrolledPowerwall(false);
   const notPaired = new TeslaFleetError(
     { error: "energy_site_not_paired", error_description: "Teslemetry's key is not paired" },
@@ -535,9 +536,101 @@ test("a cloud fallback the gateway is not paired for says to pair it or use the 
     throw notPaired;
   };
 
-  await assert.rejects(device.flowDispatchBatteryPower(3000, 60), { message: "error.energy_site_not_paired" });
-  await assert.rejects(device.flowResumeBatteryOperation(), { message: "error.energy_site_not_paired" });
+  await assert.rejects(device.flowDispatchBatteryPower(3000, 60), { message: "error.dispatch_not_paired" });
+  await assert.rejects(device.flowResumeBatteryOperation(), { message: "error.dispatch_not_paired" });
   site.stop();
+});
+
+// Intent: gateway firmware 27.2 and later refuses local dispatch ("operation 1770
+// not granted"), so its dispatches go through the cloud, and older firmware stays local.
+const refuseLocalDispatch = async (name: string) => {
+  throw new PowerwallCommandError(name, 7, "operation 1770 not granted");
+};
+
+test("a healthy gateway on firmware 27.2 or later has its dispatches sent through the cloud", async () => {
+  for (const firmware of ["27.2.0 ce38fd36", "27.10.1"]) {
+    const { device, cloudCalls, site } = await createEnrolledPowerwall(true);
+    fakeGateway.firmware = async () => firmware;
+    fakeGateway.command = refuseLocalDispatch;
+
+    await device.flowDispatchBatteryPower(-5000, 1800);
+    await device.flowDispatchBatteryPower(3000, 60);
+    await device.flowResumeBatteryOperation();
+
+    assert.deepEqual(fakeGateway.commands, [], firmware);
+    assert.deepEqual(cloudCalls, [
+      ["dispatch_battery_power", -5000, 1800],
+      ["dispatch_battery_power", 3000, 60],
+      ["resume_battery_operation"],
+    ]);
+    site.stop();
+  }
+});
+
+test("firmware 27.2 keeps backup reserve, operation mode and the export rule on the gateway", async () => {
+  const { device, cloudCalls, site } = await createEnrolledPowerwall(true);
+  fakeGateway.firmware = async () => "27.2.0 ce38fd36";
+
+  await device.flowSetBackupReserve(30);
+  await device.flowSetOperationMode("backup");
+  await device.flowSetAllowExport("never");
+
+  assert.equal(fakeGateway.commands.length, 3);
+  assert.deepEqual(cloudCalls, []);
+  site.stop();
+});
+
+test("a dispatch whose firmware read fails goes by the site_info version, and to the cloud without one", async () => {
+  for (const [version, commands] of [
+    ["26.42.2 1c2a3b4d", 1],
+    ["27.2.0 ce38fd36", 0],
+    [undefined, 0],
+  ] as const) {
+    fakeGateway.commands.length = 0;
+    const { device, cloudCalls, site } = await createEnrolledPowerwall(true);
+    fakeGateway.firmware = async () => {
+      throw new PowerwallConnectionError("reset");
+    };
+    const stream = new FakeEnergySiteStream();
+    stream.siteInfoDocument = { version };
+    site.attach(stream as never);
+    stream.emit("site_info");
+
+    await device.flowDispatchBatteryPower(3000, 60);
+
+    assert.equal(fakeGateway.commands.length, commands, String(version));
+    assert.equal(cloudCalls.length, 1 - commands, String(version));
+    site.stop();
+  }
+});
+
+test("a dispatch the cloud refuses says to pair Teslemetry or turn on Remote Services, with or without a local link", async () => {
+  const en = JSON.parse(readFileSync(new URL("../locales/en.json", import.meta.url), "utf8"));
+  for (const [code, status, words] of [
+    ["energy_site_not_paired", 409, /Pair it in the Teslemetry console/],
+    ["energy_remote_access_disabled", 422, /Turn on Remote Services .*Tesla app/],
+  ] as const) {
+    const { device, site } = await createEnrolledPowerwall(true);
+    device.homey.__ = (key: string) => key.split(".").reduce((node, part) => node?.[part], en) ?? key;
+    fakeGateway.firmware = async () => "27.2.0 ce38fd36";
+    const body = { response: null, error: code, error_description: "In English only" };
+    const refuse = (rejection: unknown) => async () => {
+      throw rejection;
+    };
+    Object.assign(fakeCloud.site as object, {
+      dispatch_battery_power: refuse(new TeslaFleetError(body, status)),
+      resume_battery_operation: refuse(new TeslaFleetError(body, status)),
+    });
+    await assert.rejects(device.flowDispatchBatteryPower(3000, 60), { message: words });
+    await assert.rejects(device.flowResumeBatteryOperation(), { message: words });
+
+    // The app's own client rejects with the parsed body, not an Error.
+    device.homey.app.localPowerwallSites = undefined;
+    device.site.api = { dispatchBatteryPower: refuse(body), resumeBatteryOperation: refuse(body) };
+    await assert.rejects(device.flowDispatchBatteryPower(3000, 60), { message: words });
+    await assert.rejects(device.flowResumeBatteryOperation(), { message: words });
+    site.stop();
+  }
 });
 
 test("the Teslemetry client's refusal for a gateway it is not paired with says to pair it", () => {

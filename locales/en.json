@@ -23,6 +23,8 @@
     "request_failed": "Teslemetry request failed.",
     "product_silent": "No recent data from Tesla.",
     "energy_site_not_paired": "Teslemetry is not paired with this Powerwall, so it cannot send this command. Pair it in the Teslemetry console, or turn on this Powerwall's local connection.",
+    "dispatch_not_paired": "Teslemetry is not paired with this Powerwall, so it cannot send this command. Pair it in the Teslemetry console, then try again. On Powerwall firmware older than 27.2, you can turn on this Powerwall's local connection instead.",
+    "energy_remote_access_disabled": "The Powerwall refused this command because Remote Services is off. Turn on Remote Services for this Powerwall in the Tesla app, then try again.",
     "dispatch_out_of_range": "The Powerwall refused this power: it is more than the Powerwall can charge or discharge. Try a lower power.",
     "island_not_ready_for_islanding": "The Powerwall refused: it is not ready to go off-grid right now. Try again later.",
     "island_load_drop_expected": "The Powerwall refused: the home is using more power than it can supply off-grid. Use less power and try again.",

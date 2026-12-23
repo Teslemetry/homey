@@ -23,6 +23,8 @@
     "request_failed": "فشل طلب Teslemetry.",
     "product_silent": "لا توجد بيانات حديثة من Tesla.",
     "energy_site_not_paired": "Teslemetry غير مقترن بجهاز Powerwall هذا، لذا لا يمكنه إرسال هذا الأمر. أقرنه من لوحة تحكم Teslemetry، أو شغّل الاتصال المحلي لجهاز Powerwall هذا.",
+    "dispatch_not_paired": "Teslemetry غير مقترن بجهاز Powerwall هذا، لذا لا يمكنه إرسال هذا الأمر. أقرنه من لوحة تحكم Teslemetry ثم حاول مرة أخرى. إذا كان إصدار برنامج Powerwall الثابت أقدم من 27.2، يمكنك بدلًا من ذلك تشغيل الاتصال المحلي لجهاز Powerwall هذا.",
+    "energy_remote_access_disabled": "رفض Powerwall هذا الأمر لأن Remote Services متوقفة. شغّل Remote Services لجهاز Powerwall هذا في تطبيق Tesla ثم حاول مرة أخرى.",
     "dispatch_out_of_range": "رفض Powerwall هذه القدرة: فهي أكبر مما يستطيع شحنه أو تفريغه. جرّب قدرة أقل.",
     "island_not_ready_for_islanding": "رفض Powerwall: ليس جاهزًا للانفصال عن الشبكة الآن. حاول مرة أخرى لاحقًا.",
     "island_load_drop_expected": "رفض Powerwall: المنزل يستهلك قدرة أكبر مما يستطيع توفيره دون الشبكة. قلّل الاستهلاك وحاول مرة أخرى.",

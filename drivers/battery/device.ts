@@ -16,6 +16,7 @@ import {
 } from "./driver.js";
 import msUntilNextLocalMidnight from "../../lib/localMidnight.js";
 import {
+  dispatchRefusal,
   enrolLocalGateway,
   generateGatewayKey,
   isLocalGateway,
@@ -706,9 +707,11 @@ export default class PowerwallDevice extends TeslemetryDevice {
     this.log(`Dispatching battery at ${powerWatts} W for ${durationSeconds} s`);
     const local = this.localCommands();
     await this.action(
-      local
-        ? local.dispatch_battery_power(powerWatts, durationSeconds)
-        : this.site.api.dispatchBatteryPower(powerWatts, durationSeconds),
+      this.explainDispatchRefusal(
+        local
+          ? local.dispatch_battery_power(powerWatts, durationSeconds)
+          : this.site.api.dispatchBatteryPower(powerWatts, durationSeconds),
+      ),
     );
   }
 
@@ -716,7 +719,18 @@ export default class PowerwallDevice extends TeslemetryDevice {
     this.log("Resuming normal battery operation");
     const local = this.localCommands();
     await this.action(
-      local ? local.resume_battery_operation() : this.site.api.resumeBatteryOperation(),
+      this.explainDispatchRefusal(
+        local ? local.resume_battery_operation() : this.site.api.resumeBatteryOperation(),
+      ),
     );
+  }
+
+  private async explainDispatchRefusal(command: Promise<unknown>): Promise<unknown> {
+    try {
+      return await command;
+    } catch (error) {
+      const key = dispatchRefusal(error);
+      throw key ? new Error(this.homey.__(key)) : error;
+    }
   }
 }
