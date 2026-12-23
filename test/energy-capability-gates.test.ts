@@ -67,7 +67,7 @@ function pair<T extends { onPairListDevices(): Promise<unknown[]> }>(
 ) {
   // Numeric site id, as on the wire and in EnergyDetails.
   const site = {
-    id: 2533979794926773,
+    id: 1234567890123456,
     name: "Moorinya",
     metadata,
     api: { getSiteInfo: async () => ({ response: { components } }) },
@@ -209,7 +209,7 @@ function createDevice(
     homey: {
       app: {
         products: {
-          energySites: { "2533979794926773": { id: 2533979794926773, api, sse, metadata: { access: true } } },
+          energySites: { "1234567890123456": { id: 1234567890123456, api, sse, metadata: { access: true } } },
         },
       },
       __: (key: string) => key,
@@ -218,7 +218,7 @@ function createDevice(
       clearTimeout: () => {},
     },
     driver: { manifest: BATTERY_MANIFEST, getDevices: () => [device] },
-    getData: () => ({ id: 2533979794926773 }),
+    getData: () => ({ id: 1234567890123456 }),
     getCapabilities: () => [...capabilities],
     hasCapability: (cap: string) => capabilities.has(cap),
     addCapability: async (cap: string) => {
@@ -325,7 +325,7 @@ test("a device bound before its site_info arrived drops the unsupported capabili
   await device.onInit();
   assert.deepEqual(removed, []);
 
-  const { sse } = device.homey.app.products.energySites["2533979794926773"];
+  const { sse } = device.homey.app.products.energySites["1234567890123456"];
   sse.siteInfoDocument = { components: REAL_PW3_COMPONENTS };
   sse.emit("site_info", {});
   await device.capabilityReconcile;
