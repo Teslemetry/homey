@@ -23,6 +23,8 @@
     "request_failed": "Żądanie do Teslemetry nie powiodło się.",
     "product_silent": "Brak aktualnych danych z Tesli.",
     "energy_site_not_paired": "Teslemetry nie jest sparowane z tym Powerwallem, więc nie może wysłać tego polecenia. Sparuj go w konsoli Teslemetry albo włącz połączenie lokalne tego Powerwalla.",
+    "dispatch_not_paired": "Teslemetry nie jest sparowane z tym Powerwallem, więc nie może wysłać tego polecenia. Sparuj go w konsoli Teslemetry i spróbuj ponownie. Przy oprogramowaniu Powerwalla starszym niż 27.2 możesz zamiast tego włączyć połączenie lokalne tego Powerwalla.",
+    "energy_remote_access_disabled": "Powerwall odrzucił to polecenie, ponieważ Remote Services jest wyłączone. Włącz Remote Services dla tego Powerwalla w aplikacji Tesla i spróbuj ponownie.",
     "dispatch_out_of_range": "Powerwall odrzucił tę moc: jest większa, niż Powerwall może ładować lub rozładowywać. Spróbuj mniejszej mocy.",
     "island_not_ready_for_islanding": "Powerwall odmówił: nie jest teraz gotowy do odłączenia od sieci. Spróbuj ponownie później.",
     "island_load_drop_expected": "Powerwall odmówił: dom pobiera więcej mocy, niż może on dostarczyć bez sieci. Zmniejsz zużycie i spróbuj ponownie.",

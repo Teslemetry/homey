@@ -16,6 +16,7 @@ export {
   WhitelistOperationLocalEntityAuthFailedCancelled,
   WhitelistOperationLocalEntityAuthFailedTimedOutWaitingForTap,
   WhitelistOperationLocalEntityAuthFailedUIDenied,
+  select_dispatch_route,
 } from "../../node_modules/tesla-fleet-api/dist/index.mjs";
 
 export const fakeCloud = {

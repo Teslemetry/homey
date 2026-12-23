@@ -15,6 +15,7 @@ export interface LocalGateway {
 /**
  * Backup reserve, operation mode, grid import/export, battery dispatch and
  * island mode, local first and on the cloud when the gateway is unhealthy or unreachable.
+ * Battery dispatch goes to the cloud alone when the gateway's firmware refuses it locally.
  * Every other command has no local mapping and stays on the app's own cloud
  * client.
  */
@@ -53,6 +54,30 @@ export function islandRefusal(result: unknown): string | undefined {
           (name) => result === `TEG_SET_ISLAND_MODE_RESULT_REJECTED_${name.toUpperCase()}`,
         );
   return refusal && `error.island_${refusal}`;
+}
+
+/**
+ * The `error.*` locale key for a refused battery dispatch or resume that the
+ * owner can act on: the gateway's OUT_OF_RANGE (gRPC status 11), or the
+ * cloud's code, which `tesla-fleet-api` carries under `data` and
+ * `@teslemetry/api` rejects with as the bare body.
+ */
+export function dispatchRefusal(error: unknown): string | undefined {
+  const { name, code, data, error: bodyCode } = (error ?? {}) as {
+    name?: unknown;
+    code?: unknown;
+    data?: { error?: unknown };
+    error?: unknown;
+  };
+  if (name === "PowerwallCommandError" && code === 11) return "error.dispatch_out_of_range";
+  switch (data?.error ?? bodyCode) {
+    case "energy_site_not_paired":
+      return "error.dispatch_not_paired";
+    case "energy_remote_access_disabled":
+      return "error.energy_remote_access_disabled";
+    default:
+      return undefined;
+  }
 }
 
 /** A device's refusal resolves as `{ response: { result: false } }` instead of throwing. */
@@ -95,10 +120,11 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
       LiveStatusMerge,
       PowerwallClient,
       PowerwallEnergySite,
+      PowerwallError,
       SiteInfoMerge,
     } = await import("tesla-fleet-api/powerwall");
     const { EnergySiteRouter, LOCAL_LIVE_STATUS_KEYS } = await import("tesla-fleet-api/router");
-    const { Teslemetry } = await import("tesla-fleet-api");
+    const { select_dispatch_route, Teslemetry } = await import("tesla-fleet-api");
     const client = new PowerwallClient({
       host: gateway.host,
       gatewayPassword: gateway.password,
@@ -115,7 +141,21 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
       logger: { debug: (message) => app.log(`Local Powerwall ${siteId}: ${message}`) },
     });
     const info = new SiteInfoMerge(local, {} as SiteInfoResponse);
-    return new LocalPowerwallSite(app, siteId, client, merge, info, commands, {
+    const dispatchCommands = async (siteInfoVersion: string | undefined): Promise<LocalPowerwallCommands> => {
+      if (merge.healthy !== true) return cloud;
+      let firmware = siteInfoVersion;
+      try {
+        firmware = (await client.get_firmware_details()).system.version.text || siteInfoVersion;
+      } catch (error) {
+        if (!(error instanceof PowerwallError)) throw error;
+        app.log(`Local Powerwall ${siteId}: firmware read failed, using site_info's: ${error.message}`);
+      }
+      // The cloud reads Remote Services itself and turns it on where it can, so its state is not read here.
+      const { route, reason } = select_dispatch_route({ firmware, locally_paired: true, remote_services: null });
+      app.log(`Local Powerwall ${siteId}: dispatch route for firmware ${firmware}: ${route} (${reason})`);
+      return route === "local" ? commands : cloud;
+    };
+    return new LocalPowerwallSite(app, siteId, client, merge, info, commands, dispatchCommands, {
       live: ENERGY_LIVE_INTERVAL_MS,
       config: ENERGY_CONFIG_INTERVAL_MS,
     });
@@ -128,6 +168,8 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     private readonly merge: LiveStatusMerge,
     private readonly info: SiteInfoMerge,
     private readonly router: LocalPowerwallCommands,
+    /** Where a dispatch and its resume go, given site_info's firmware for when the gateway's cannot be read. */
+    private readonly dispatchCommands: (siteInfoVersion: string | undefined) => Promise<LocalPowerwallCommands>,
     intervalMs: { live: number; config: number },
   ) {
     super();
@@ -163,25 +205,20 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     return this.router.grid_import_export(disallowChargeFromGrid, exportRule);
   }
 
-  dispatch_battery_power(powerWatts: number, durationSeconds: number): Promise<unknown> {
-    return this.router.dispatch_battery_power(powerWatts, durationSeconds).catch(this.explainDispatchRefusal);
+  async dispatch_battery_power(powerWatts: number, durationSeconds: number): Promise<unknown> {
+    const commands = await this.dispatchCommands(this.siteInfoVersion);
+    return commands.dispatch_battery_power(powerWatts, durationSeconds);
   }
 
-  resume_battery_operation(): Promise<unknown> {
-    return this.router.resume_battery_operation().catch(this.explainDispatchRefusal);
+  async resume_battery_operation(): Promise<unknown> {
+    const commands = await this.dispatchCommands(this.siteInfoVersion);
+    return commands.resume_battery_operation();
   }
 
-  /** The gateway's OUT_OF_RANGE (gRPC status 11) and the cloud's not-paired refusal, in words. */
-  private explainDispatchRefusal = (error: unknown): never => {
-    const { code, data } = (error ?? {}) as { code?: unknown; data?: { error?: unknown } };
-    if (error instanceof Error && error.name === "PowerwallCommandError" && code === 11) {
-      throw new Error(this.app.homey.__("error.dispatch_out_of_range"));
-    }
-    if (data?.error === "energy_site_not_paired") {
-      throw new Error(this.app.homey.__("error.energy_site_not_paired"));
-    }
-    throw error;
-  };
+  private get siteInfoVersion(): string | undefined {
+    const version = this.cloudInfo?.version;
+    return typeof version === "string" ? version : undefined;
+  }
 
   /** 6 opens the grid contactor and 1 closes it. */
   set_island_mode(mode: 1 | 6, force?: boolean): Promise<unknown> {

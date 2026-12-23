@@ -20,6 +20,8 @@ export const fakeGateway = {
   liveStatus: async () => ({ response: {} }),
   /** Answers PowerwallEnergySite.local_config(). */
   localConfig: async () => ({}),
+  /** Answers PowerwallClient.get_firmware_details() with the version text alone. */
+  firmware: async () => "26.42.2 1c2a3b4d",
   /** Answers verify_local_gateway(client). */
   verify: async () => {},
   /** Answers each local command; every call is recorded in `commands`. */
@@ -38,6 +40,10 @@ export class PowerwallClient {
 
   get host() {
     return this.options.host;
+  }
+
+  async get_firmware_details() {
+    return { system: { version: { text: await fakeGateway.firmware(this), githash: new Uint8Array() } } };
   }
 
   close() {

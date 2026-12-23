@@ -23,6 +23,8 @@
     "request_failed": "Teslemetry-verzoek mislukt.",
     "product_silent": "Geen recente gegevens van Tesla.",
     "energy_site_not_paired": "Teslemetry is niet gekoppeld aan deze Powerwall en kan deze opdracht dus niet versturen. Koppel hem in de Teslemetry-console, of zet de lokale verbinding van deze Powerwall aan.",
+    "dispatch_not_paired": "Teslemetry is niet gekoppeld aan deze Powerwall en kan deze opdracht dus niet versturen. Koppel hem in de Teslemetry-console en probeer het opnieuw. Met Powerwall-firmware ouder dan 27.2 kun je in plaats daarvan de lokale verbinding van deze Powerwall aanzetten.",
+    "energy_remote_access_disabled": "De Powerwall weigerde deze opdracht omdat Remote Services uit staat. Zet Remote Services voor deze Powerwall aan in de Tesla-app en probeer het opnieuw.",
     "dispatch_out_of_range": "De Powerwall weigerde dit vermogen: het is meer dan de Powerwall kan laden of ontladen. Probeer een lager vermogen.",
     "island_not_ready_for_islanding": "De Powerwall weigerde: hij is nu niet klaar om van het net los te koppelen. Probeer het later opnieuw.",
     "island_load_drop_expected": "De Powerwall weigerde: het huis verbruikt meer vermogen dan hij los van het net kan leveren. Verbruik minder en probeer het opnieuw.",
