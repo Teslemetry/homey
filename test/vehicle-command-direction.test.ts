@@ -6,19 +6,25 @@ import { EventEmitter } from "node:events";
 // redirected to the test stub (see support/loader.mjs). Commands go over
 // real HTTP to a local server, so the test sees exactly what reaches the
 // wire - Tesla's actuate_trunk and media_toggle_playback are toggles, so a
-// request sent in the wrong state moves the trunk or starts playback.
+// request sent in the wrong state moves the trunk or starts playback. The
+// closure command names a direction, so its body is recorded too.
 import { Teslemetry } from "../node_modules/@teslemetry/api/dist/index.mjs";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 
 const requests: string[] = [];
+/** Whether the vehicle carries out the next commands or refuses them. */
+let accepts = true;
 const server = http.createServer((req, res) => {
-  req.resume();
+  let body = "";
+  req.on("data", (chunk) => {
+    body += chunk;
+  });
   req.on("end", () => {
-    const command = (req.url ?? "").split("?")[0].split("/command/")[1];
-    requests.push(command);
+    const command = (req.url ?? "").split("?")[0].split(/\/(?:custom_)?command\//)[1];
+    requests.push(command === "closure" ? `closure ${body}` : command);
     res.writeHead(200, { "content-type": "application/json" });
-    res.end('{"response":{"result":true,"reason":""}}');
+    res.end(JSON.stringify({ response: { result: accepts, reason: accepts ? "" : "refused" } }));
   });
 });
 await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -44,7 +50,10 @@ const CLOSED_DOORS = {
   TrunkRear: false,
 };
 
-async function createDevice(cacheData: Record<string, unknown>) {
+async function createDevice(
+  cacheData: Record<string, unknown>,
+  proxy: boolean | null = false,
+) {
   const sdk = new Teslemetry(async () => "token", {
     logger: { debug() {}, info() {}, warn() {}, error() {} },
   });
@@ -64,6 +73,7 @@ async function createDevice(cacheData: Record<string, unknown>) {
       access: true,
       fleet_telemetry: "fleet_telemetry_config_id",
       polling: false,
+      proxy,
       // The captain's real Model 3 config shape.
       config: {
         can_actuate_trunks: true,
@@ -135,14 +145,70 @@ test("the trunk is actuated when it is not in the requested state", async () => 
   assert.deepEqual(requests, ["actuate_trunk"]);
 });
 
-test("an unknown trunk state still actuates the trunk (pending HA call F41)", async () => {
-  for (const cacheData of [{}, { DoorState: null }]) {
-    const listeners = await createDevice(cacheData);
+// Intent for the trunk tests below: Close trunk never opens the trunk and
+// Open trunk never closes it, whatever Homey knows about its state.
+test("without the command protocol, an unknown trunk state refuses and sends nothing", async () => {
+  for (const proxy of [false, null]) {
+    for (const cacheData of [{}, { DoorState: null }]) {
+      const listeners = await createDevice(cacheData, proxy);
 
+      for (const open of [true, false]) {
+        await assert.rejects(listeners["onoff.trunk"](open), {
+          message: "error.trunk_state_unknown",
+        });
+      }
+
+      assert.deepEqual(requests, []);
+    }
+  }
+});
+
+test("with the command protocol, the trunk is sent a real open or close whatever its state", async () => {
+  for (const cacheData of [
+    {},
+    { DoorState: CLOSED_DOORS },
+    { DoorState: { ...CLOSED_DOORS, TrunkRear: true } },
+  ]) {
+    const listeners = await createDevice(cacheData, true);
+
+    await listeners["onoff.trunk"](true);
     await listeners["onoff.trunk"](false);
 
-    assert.deepEqual(requests, ["actuate_trunk"]);
+    assert.deepEqual(requests, [
+      'closure {"rearTrunk":"open"}',
+      'closure {"rearTrunk":"close"}',
+    ]);
   }
+});
+
+test("a second press before the vehicle reports does not toggle the trunk back", async () => {
+  const listeners = await createDevice({
+    DoorState: { ...CLOSED_DOORS, TrunkRear: true },
+  });
+
+  await Promise.all([
+    listeners["onoff.trunk"](false),
+    listeners["onoff.trunk"](false),
+  ]);
+  await listeners["onoff.trunk"](false);
+  assert.deepEqual(requests, ["actuate_trunk"]);
+
+  await listeners["onoff.trunk"](true);
+  assert.deepEqual(requests, ["actuate_trunk", "actuate_trunk"]);
+});
+
+test("a trunk toggle the vehicle refused can be tried again", async (t) => {
+  t.after(() => {
+    accepts = true;
+  });
+  const listeners = await createDevice({ DoorState: CLOSED_DOORS });
+
+  accepts = false;
+  await assert.rejects(listeners["onoff.trunk"](true), { message: "refused" });
+  accepts = true;
+  await listeners["onoff.trunk"](true);
+
+  assert.deepEqual(requests, ["actuate_trunk", "actuate_trunk"]);
 });
 
 test("closing the frunk rejects instead of reporting success", async () => {

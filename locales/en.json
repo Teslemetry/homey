@@ -19,6 +19,7 @@
     "stream_disconnected": "Connection to Teslemetry lost. Reconnecting...",
     "account_disconnected": "Teslemetry account disconnected. Please re-authenticate to reconnect this device.",
     "frunk_cannot_close": "The frunk can't be closed remotely. Close it by hand.",
+    "trunk_state_unknown": "Homey doesn't know whether the trunk is open or closed, so it did not move it. Try again once the vehicle reports it.",
     "command_no_result": "Command had no result.",
     "request_failed": "Teslemetry request failed.",
     "product_silent": "No recent data from Tesla.",

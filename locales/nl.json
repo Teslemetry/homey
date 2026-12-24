@@ -19,6 +19,7 @@
     "stream_disconnected": "Verbinding met Teslemetry verbroken. Opnieuw verbinden...",
     "account_disconnected": "Teslemetry-account losgekoppeld. Log opnieuw in om dit apparaat opnieuw te verbinden.",
     "frunk_cannot_close": "De frunk kan niet op afstand worden gesloten. Sluit hem met de hand.",
+    "trunk_state_unknown": "Homey weet niet of de kofferbak open of dicht is en heeft hem daarom niet bewogen. Probeer het opnieuw zodra het voertuig dit doorgeeft.",
     "command_no_result": "Het commando gaf geen resultaat.",
     "request_failed": "Teslemetry-verzoek mislukt.",
     "product_silent": "Geen recente gegevens van Tesla.",

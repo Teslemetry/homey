@@ -19,6 +19,7 @@
     "stream_disconnected": "Connexion à Teslemetry perdue. Reconnexion en cours...",
     "account_disconnected": "Compte Teslemetry déconnecté. Veuillez vous ré-authentifier pour reconnecter cet appareil.",
     "frunk_cannot_close": "Le coffre avant ne peut pas être fermé à distance. Fermez-le à la main.",
+    "trunk_state_unknown": "Homey ne sait pas si le coffre est ouvert ou fermé et ne l'a donc pas actionné. Réessayez dès que le véhicule l'aura signalé.",
     "command_no_result": "La commande n'a renvoyé aucun résultat.",
     "request_failed": "La requête Teslemetry a échoué.",
     "product_silent": "Aucune donnée récente de Tesla.",

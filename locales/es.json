@@ -19,6 +19,7 @@
     "stream_disconnected": "Se perdió la conexión con Teslemetry. Reconectando...",
     "account_disconnected": "Cuenta de Teslemetry desconectada. Por favor, vuelve a autenticarte para reconectar este dispositivo.",
     "frunk_cannot_close": "El maletero delantero no se puede cerrar a distancia. Ciérralo a mano.",
+    "trunk_state_unknown": "Homey no sabe si el maletero está abierto o cerrado, así que no lo ha movido. Inténtalo de nuevo cuando el vehículo lo comunique.",
     "command_no_result": "El comando no devolvió ningún resultado.",
     "request_failed": "La solicitud a Teslemetry ha fallado.",
     "product_silent": "No hay datos recientes de Tesla.",
