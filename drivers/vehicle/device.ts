@@ -1383,7 +1383,7 @@ export default class VehicleDevice extends TeslemetryDevice {
     // On the command itself, not vehicleAction(): that gives up after
     // ACTION_TIMEOUT while the toggle can still reach the vehicle.
     command
-      .then(({ response }) => response.result, () => false)
+      .then((answer) => answer?.response?.result === true, () => false)
       .then((moved) => {
         if (!moved && this.trunkToggle === toggle) this.trunkToggle = previous;
       })
