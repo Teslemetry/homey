@@ -29,6 +29,7 @@ function backend(name: string, calls: string[], fail: Set<string> = new Set(), r
  */
 const COMMANDS = ["door_lock", "door_unlock", "charge_start", "charge_stop", "set_charge_limit",
   "set_charging_amps", "charge_port_door_open", "charge_port_door_close", "actuate_trunk",
+  "open_rear_trunk", "close_rear_trunk",
   "auto_conditioning_start", "auto_conditioning_stop", "flash_lights", "honk_horn", "wake_up", "disconnect",
   "vehicle_state"];
 /** Signed only: tesla-fleet-api's cloud backend has no route for them. */
@@ -65,6 +66,7 @@ async function createPairedVehicle(
   const capabilities: Record<string, unknown> = { "measure_distance.home": opts.distanceKm ?? null };
   const availability = { available: true, message: null as string | null };
   const timers: Array<{ callback: () => void; delay: number }> = [];
+  const listeners: Record<string, (value: unknown) => Promise<unknown>> = {};
   // Homey's BLE manager: find() answers from its advertisement cache; nothing here reaches the car.
   const ble = {
     heard: opts.heard ?? true,
@@ -123,7 +125,9 @@ async function createPairedVehicle(
     driver: { manifest: { capabilities: Object.keys(capabilities), capabilitiesOptions: {} } },
     getCapabilities: () => Object.keys(capabilities),
     setCapabilityOptions: async () => {},
-    registerCapabilityListener: () => {},
+    registerCapabilityListener: (capability: string, listener: (value: unknown) => Promise<unknown>) => {
+      listeners[capability] = listener;
+    },
     getData: () => ({ vin: VIN }),
     getName: () => "Model 3",
     getSetting: (key: string) => key === "ble_enabled",
@@ -150,7 +154,7 @@ async function createPairedVehicle(
   // The car's own LocatedAtHome, as handleLocatedAtHome() records it.
   device.previousLocatedAtHome = opts.atHome;
   await device.startBluetooth();
-  return { device, calls, ble, availability, timers, app, notification };
+  return { device, calls, ble, availability, timers, app, notification, listeners };
 }
 
 test.beforeEach(() => {
@@ -430,6 +434,36 @@ test("after a restart with no internet, a paired car Homey hears binds to its li
   await device.flowFlashLights();
   await assert.rejects(device.flowStartKeylessDriving(), { message: "error.teslemetry_connecting" });
   assert.deepEqual(calls, ["ble.flash_lights"]);
+});
+
+// Intent for the two trunk tests: Close trunk never opens the trunk and Open
+// trunk never closes it, whatever Homey knows about its state.
+test("a paired vehicle's trunk gets a real open or close whatever its state, over Bluetooth or its cloud fallback", async () => {
+  for (const [route, atHome] of [["ble", true], ["cloud", false]] as const) {
+    for (const DoorState of [undefined, { TrunkRear: false }, { TrunkRear: true }]) {
+      const { device, calls, app, listeners } = await createPairedVehicle({ atHome });
+      const sse = Object.assign(new EventEmitter(), { cache: { data: { DoorState } }, onSignal: () => () => {} });
+      const metadata = { access: true, fleet_telemetry: "1", polling: false, proxy: null };
+      app.products = { vehicles: { [VIN]: { vin: VIN, api: {}, sse, metadata } } };
+      device.resolveAndBindVehicle();
+
+      await listeners["onoff.trunk"](true);
+      await listeners["onoff.trunk"](false);
+
+      assert.deepEqual(calls, [`${route}.open_rear_trunk`, `${route}.close_rear_trunk`]);
+    }
+  }
+});
+
+test("after a restart with no internet, a paired vehicle's trunk still gets a real open or close", async () => {
+  const { device, calls, listeners } = await createPairedVehicle({ offline: true });
+  device.rebindProduct();
+  await settle();
+
+  await listeners["onoff.trunk"](false);
+  await listeners["onoff.trunk"](true);
+
+  assert.deepEqual(calls, ["ble.close_rear_trunk", "ble.open_rear_trunk"]);
 });
 
 test("after a restart with no internet, a paired car Homey does not hear is checked again until it does", async () => {

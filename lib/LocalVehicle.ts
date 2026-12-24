@@ -102,6 +102,8 @@ export interface VehicleCommands {
   charge_port_door_open(): Promise<any>;
   charge_port_door_close(): Promise<any>;
   actuate_trunk(which: "front" | "rear"): Promise<any>;
+  open_rear_trunk(): Promise<any>;
+  close_rear_trunk(): Promise<any>;
   auto_conditioning_start(): Promise<any>;
   auto_conditioning_stop(): Promise<any>;
   manual_preconditioning_start(): Promise<any>;

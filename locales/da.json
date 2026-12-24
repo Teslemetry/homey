@@ -19,6 +19,7 @@
     "stream_disconnected": "Forbindelsen til Teslemetry blev afbrudt. Genopretter forbindelse...",
     "account_disconnected": "Teslemetry-kontoen er afbrudt. Godkend venligst igen for at genforbinde denne enhed.",
     "frunk_cannot_close": "Frunken kan ikke lukkes via fjernbetjening. Luk den manuelt.",
+    "trunk_state_unknown": "Homey ved ikke, om bagagerummet er åbent eller lukket, og har derfor ikke bevæget det. Prøv igen, når køretøjet har meldt det.",
     "command_no_result": "Kommandoen gav intet resultat.",
     "request_failed": "Teslemetry-anmodningen mislykkedes.",
     "product_silent": "Ingen nye data fra Tesla.",

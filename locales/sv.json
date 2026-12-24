@@ -19,6 +19,7 @@
     "stream_disconnected": "Anslutningen till Teslemetry förlorades. Återansluter...",
     "account_disconnected": "Teslemetry-kontot har kopplats bort. Vänligen autentisera om för att återansluta denna enhet.",
     "frunk_cannot_close": "Frunken kan inte stängas på distans. Stäng den för hand.",
+    "trunk_state_unknown": "Homey vet inte om bagageutrymmet är öppet eller stängt och har därför inte rört det. Försök igen när fordonet har rapporterat det.",
     "command_no_result": "Kommandot gav inget resultat.",
     "request_failed": "Teslemetry-begäran misslyckades.",
     "product_silent": "Inga nya data från Tesla.",

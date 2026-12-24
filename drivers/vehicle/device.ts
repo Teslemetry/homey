@@ -1349,6 +1349,48 @@ export default class VehicleDevice extends TeslemetryDevice {
     return this.action(promise.then(this.handleApiResponse));
   }
 
+  /**
+   * The last trunk toggle, and the DoorState report it was sent on. Until the
+   * vehicle sends a newer report, a repeated press would otherwise toggle the
+   * trunk back.
+   */
+  private trunkToggle?: { report: unknown; open: boolean };
+
+  /**
+   * Opens or closes the rear trunk, never the other way, as Home Assistant's
+   * rear trunk cover does. A vehicle with Bluetooth paired, or one that uses
+   * the command protocol (`proxy`; `null` is unknown), takes a real open or
+   * close. Any other only has actuate_trunk, a toggle, which cannot reach a
+   * chosen position from an unknown one.
+   */
+  private async moveTrunk(open: boolean): Promise<void> {
+    if (this.bluetooth) {
+      const { commands } = this.bluetooth;
+      return this.vehicleAction(open ? commands.open_rear_trunk() : commands.close_rear_trunk());
+    }
+    if (this.vehicle.metadata.proxy === true) {
+      return this.vehicleAction(this.vehicle.api.closure({ rearTrunk: open ? "open" : "close" }));
+    }
+    const report = this.vehicle.sse.cache?.data?.DoorState;
+    const previous = this.trunkToggle;
+    const isOpen = previous && previous.report === report ? previous.open : report?.TrunkRear;
+    if (!isBool(isOpen)) throw new Error(this.homey.__("error.trunk_state_unknown"));
+    if (isOpen === open) return;
+
+    const toggle = { report, open };
+    this.trunkToggle = toggle;
+    const command = this.vehicle.api.actuateTrunk("rear");
+    // On the command itself, not vehicleAction(): that gives up after
+    // ACTION_TIMEOUT while the toggle can still reach the vehicle.
+    command
+      .then((answer) => answer?.response?.result === true, () => false)
+      .then((moved) => {
+        if (!moved && this.trunkToggle === toggle) this.trunkToggle = previous;
+      })
+      .catch(this.error);
+    return this.vehicleAction(command);
+  }
+
   // --- Capability Listeners (Actions) ---
   private registerCommandCapabilityListeners(): void {
     // Locked
@@ -1512,12 +1554,7 @@ export default class VehicleDevice extends TeslemetryDevice {
       return this.vehicleAction((this.bluetooth?.commands.actuate_trunk("front") ?? this.vehicle.api.actuateTrunk("front")));
     });
 
-    // actuate_trunk is a toggle, so only send it when the rear trunk is not
-    // already in the requested state. An unknown state still sends it.
-    this.registerCommandListener("onoff.trunk", async (value) => {
-      if (this.vehicle.sse.cache?.data?.DoorState?.TrunkRear === value) return;
-      return this.vehicleAction((this.bluetooth?.commands.actuate_trunk("rear") ?? this.vehicle.api.actuateTrunk("rear")));
-    });
+    this.registerCommandListener("onoff.trunk", async (value) => this.moveTrunk(value));
 
     this.registerCommandListener("windowcoverings_closed", async (value) => {
       const { latitude, longitude } = this.vehicle.sse.cache?.data
