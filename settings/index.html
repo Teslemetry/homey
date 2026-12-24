@@ -166,16 +166,22 @@
                     <span class="status-text">Connected to Teslemetry</span>
                 </div>
                 <p class="description">
-                    Your Homey is connected to Teslemetry. If you want to
-                    disconnect and remove your credentials, click the button
-                    below.
+                    Your Homey is connected to Teslemetry. Disconnecting removes
+                    your Teslemetry sign-in from this Homey.
                 </p>
                 <button id="disconnect-btn" class="btn-danger">
                     Disconnect
                 </button>
                 <div class="info-box">
-                    Note: Disconnecting will remove your stored credentials. You
-                    will need to reconnect by adding a new device.
+                    If you set them up, your car's Bluetooth key and your
+                    Powerwall's local key and password stay, so you don't have
+                    to pair again after signing back in.
+                    <br /><br />
+                    To sign back in, repair one of your Teslemetry devices in
+                    Homey, or add a new one.
+                    <br /><br />
+                    To stop using the keys too, delete the devices from Homey
+                    and remove Homey's key from your car's Locks list.
                 </div>
             </div>
 
@@ -237,7 +243,7 @@
 
             function disconnect(Homey) {
                 Homey.confirm(
-                    "Are you sure you want to disconnect? This will remove your stored credentials and you will need to reconnect by adding a new device.",
+                    "Are you sure you want to disconnect? This removes your Teslemetry sign-in from this Homey. If you set them up, your car's Bluetooth key and your Powerwall's local key and password stay, so you don't have to pair again after signing back in.",
                     "warning",
                     function (err, confirmed) {
                         if (err || !confirmed) {
