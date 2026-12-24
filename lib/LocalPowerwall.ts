@@ -14,8 +14,8 @@ export interface LocalGateway {
 }
 
 /**
- * Backup reserve, operation mode, grid import/export, battery dispatch and
- * island mode, local first and on the cloud when the gateway is unhealthy or unreachable.
+ * Backup reserve, operation mode, grid import/export, battery dispatch,
+ * backup events and island mode, local first and on the cloud when the gateway is unhealthy or unreachable.
  * Battery dispatch goes to the cloud alone when the gateway's firmware refuses it locally.
  * Every other command has no local mapping and stays on the app's own cloud
  * client.
@@ -27,6 +27,8 @@ export interface LocalPowerwallCommands {
   dispatch_battery_power(powerWatts: number, durationSeconds: number): Promise<unknown>;
   resume_battery_operation(): Promise<unknown>;
   set_island_mode(mode: 1 | 6, force?: boolean): Promise<unknown>;
+  schedule_backup_event(startTime: string, durationSeconds: number): Promise<unknown>;
+  cancel_backup_event(): Promise<unknown>;
 }
 
 /** What a Powerwall, Gateway or Solar device needs from its live_status source. */
@@ -228,6 +230,14 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
   async resume_battery_operation(): Promise<unknown> {
     const commands = await this.dispatchCommands(this.siteInfoVersion);
     return commands.resume_battery_operation();
+  }
+
+  schedule_backup_event(startTime: string, durationSeconds: number): Promise<unknown> {
+    return this.router.schedule_backup_event(startTime, durationSeconds);
+  }
+
+  cancel_backup_event(): Promise<unknown> {
+    return this.router.cancel_backup_event();
   }
 
   private get siteInfoVersion(): string | undefined {

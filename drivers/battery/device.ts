@@ -678,8 +678,8 @@ export default class PowerwallDevice extends TeslemetryDevice {
 
   /**
    * The site's local Powerwall link once enrolled, which routes backup
-   * reserve, operation mode, grid import/export and battery dispatch local
-   * first. Everything else stays on `this.site.api`.
+   * reserve, operation mode, grid import/export, battery dispatch and backup
+   * events local first. Everything else stays on `this.site.api`.
    */
   private localCommands() {
     return this.homey.app.localPowerwallSites?.get(this.getSiteId());
@@ -776,6 +776,33 @@ export default class PowerwallDevice extends TeslemetryDevice {
     await this.action(
       this.explainDispatchRefusal(
         local ? local.resume_battery_operation() : this.site.api.resumeBatteryOperation(),
+      ),
+    );
+  }
+
+  /** The gateway ignores the start time and starts at once; the cloud needs one. */
+  public async flowStartBackupEvent(durationSeconds: number): Promise<void> {
+    this.log(`Starting a backup event for ${durationSeconds} s`);
+    const startTime = new Date().toISOString();
+    const local = this.localCommands();
+    await this.action(
+      this.explainDispatchRefusal(
+        local
+          ? local.schedule_backup_event(startTime, durationSeconds)
+          : this.site.api.scheduleBackupEvent({
+              start_time: startTime,
+              duration_seconds: durationSeconds,
+            }),
+      ),
+    );
+  }
+
+  public async flowCancelBackupEvent(): Promise<void> {
+    this.log("Cancelling the backup event");
+    const local = this.localCommands();
+    await this.action(
+      this.explainDispatchRefusal(
+        local ? local.cancel_backup_event() : this.site.api.cancelBackupEvent(),
       ),
     );
   }

@@ -1,0 +1,168 @@
+{
+  "title": {
+    "en": "Set the light bar",
+    "nl": "Lichtbalk instellen",
+    "da": "Indstil lysbjælken",
+    "de": "Lichtleiste einstellen",
+    "es": "Ajustar la barra de luces",
+    "fr": "Régler la barre lumineuse",
+    "it": "Imposta la barra luminosa",
+    "no": "Still inn lysbjelken",
+    "sv": "Ställ in ljusrampen",
+    "pl": "Ustaw belkę świetlną",
+    "ru": "Настроить световую балку",
+    "ko": "라이트 바 설정",
+    "ar": "ضبط شريط الإضاءة"
+  },
+  "titleFormatted": {
+    "en": "Set the light bar's [[light]] on [[device]] to [[state]]",
+    "nl": "Stel [[light]] van de lichtbalk op [[device]] in op [[state]]",
+    "da": "Indstil lysbjælkens [[light]] på [[device]] til [[state]]",
+    "de": "[[light]] der Lichtleiste auf [[device]] auf [[state]] setzen",
+    "es": "Ajustar [[light]] de la barra de luces en [[device]] a [[state]]",
+    "fr": "Régler [[light]] de la barre lumineuse sur [[device]] sur [[state]]",
+    "it": "Imposta [[light]] della barra luminosa su [[device]] su [[state]]",
+    "no": "Still inn lysbjelkens [[light]] på [[device]] til [[state]]",
+    "sv": "Ställ in ljusrampens [[light]] på [[device]] till [[state]]",
+    "pl": "Ustaw [[light]] belki świetlnej w [[device]] na [[state]]",
+    "ru": "Световая балка на [[device]], [[light]]: [[state]]",
+    "ko": "[[device]]의 라이트 바 [[light]]을(를) [[state]](으)로 설정",
+    "ar": "ضبط [[light]] في شريط الإضاءة على [[device]] إلى [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=lightbar",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "light",
+      "title": {
+        "en": "Lights",
+        "nl": "Lampen",
+        "da": "Lys",
+        "de": "Leuchten",
+        "es": "Luces",
+        "fr": "Feux",
+        "it": "Luci",
+        "no": "Lys",
+        "sv": "Lampor",
+        "pl": "Światła",
+        "ru": "Фары",
+        "ko": "조명",
+        "ar": "الأضواء"
+      },
+      "values": [
+        {
+          "id": "middle",
+          "label": {
+            "en": "Middle lights",
+            "nl": "Middelste lampen",
+            "da": "Midterlys",
+            "de": "Mittlere Leuchten",
+            "es": "Luces centrales",
+            "fr": "Feux centraux",
+            "it": "Luci centrali",
+            "no": "Midtlys",
+            "sv": "Mittenlampor",
+            "pl": "Światła środkowe",
+            "ru": "Средние фары",
+            "ko": "가운데 조명",
+            "ar": "الأضواء الوسطى"
+          }
+        },
+        {
+          "id": "ditch",
+          "label": {
+            "en": "Ditch lights",
+            "nl": "Bermlampen",
+            "da": "Grøftelys",
+            "de": "Seitenleuchten",
+            "es": "Luces laterales",
+            "fr": "Feux latéraux",
+            "it": "Luci laterali",
+            "no": "Grøftelys",
+            "sv": "Dikeslampor",
+            "pl": "Światła boczne",
+            "ru": "Боковые фары",
+            "ko": "측면 조명",
+            "ar": "الأضواء الجانبية"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Status",
+        "da": "Tilstand",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "da": "Til",
+            "de": "Ein",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivo",
+            "no": "På",
+            "sv": "På",
+            "pl": "Włączone",
+            "ru": "Включено",
+            "ko": "켜기",
+            "ar": "تشغيل"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        }
+      ]
+    }
+  ]
+}

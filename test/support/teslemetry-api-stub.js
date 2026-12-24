@@ -19,6 +19,9 @@
 // (see that file's header), and constructing one performs no I/O until
 // connect() is called.
 //
+// VEHICLE_COMMANDS, the SDK's command table, is plain data vehicle/device.ts
+// reads command paths from.
+//
 // The real Teslemetry class is re-exported as RealTeslemetry for tests that
 // need the real SDK's request path (auth callback, SSE reconnect loop, error
 // body shape) end to end; they stub global fetch and hand it to
@@ -26,6 +29,7 @@
 export {
   getTariffPeriods,
   TeslemetryStream,
+  VEHICLE_COMMANDS,
   Teslemetry as RealTeslemetry,
 } from "../../node_modules/@teslemetry/api/dist/index.mjs";
 

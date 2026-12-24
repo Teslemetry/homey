@@ -1,0 +1,126 @@
+{
+  "title": {
+    "en": "Play a sound outside the car",
+    "nl": "Geluid buiten de auto afspelen",
+    "da": "Afspil en lyd uden for bilen",
+    "de": "Ton außerhalb des Autos abspielen",
+    "es": "Reproducir un sonido fuera del coche",
+    "fr": "Émettre un son à l'extérieur de la voiture",
+    "it": "Riproduci un suono fuori dall'auto",
+    "no": "Spill av en lyd utenfor bilen",
+    "sv": "Spela ett ljud utanför bilen",
+    "pl": "Odtwórz dźwięk na zewnątrz samochodu",
+    "ru": "Воспроизвести звук снаружи автомобиля",
+    "ko": "차량 외부로 소리 재생",
+    "ar": "تشغيل صوت خارج السيارة"
+  },
+  "titleFormatted": {
+    "en": "Play [[sound]] outside [[device]]",
+    "nl": "Speel [[sound]] af buiten [[device]]",
+    "da": "Afspil [[sound]] uden for [[device]]",
+    "de": "[[sound]] außerhalb von [[device]] abspielen",
+    "es": "Reproducir [[sound]] fuera de [[device]]",
+    "fr": "Émettre [[sound]] à l'extérieur de [[device]]",
+    "it": "Riproduci [[sound]] fuori da [[device]]",
+    "no": "Spill av [[sound]] utenfor [[device]]",
+    "sv": "Spela [[sound]] utanför [[device]]",
+    "pl": "Odtwórz [[sound]] na zewnątrz [[device]]",
+    "ru": "Воспроизвести [[sound]] снаружи [[device]]",
+    "ko": "[[device]] 외부로 [[sound]] 재생",
+    "ar": "تشغيل [[sound]] خارج [[device]]"
+  },
+  "hint": {
+    "en": "Needs a car with an outside speaker.",
+    "nl": "Vereist een auto met een luidspreker aan de buitenkant.",
+    "da": "Kræver en bil med udvendig højttaler.",
+    "de": "Erfordert ein Auto mit Außenlautsprecher.",
+    "es": "Requiere un coche con altavoz exterior.",
+    "fr": "Nécessite une voiture avec haut-parleur extérieur.",
+    "it": "Richiede un'auto con altoparlante esterno.",
+    "no": "Krever en bil med utvendig høyttaler.",
+    "sv": "Kräver en bil med yttre högtalare.",
+    "pl": "Wymaga samochodu z zewnętrznym głośnikiem.",
+    "ru": "Требуется автомобиль с внешним динамиком.",
+    "ko": "외부 스피커가 있는 차량이 필요합니다.",
+    "ar": "يتطلب سيارة بها مكبر صوت خارجي."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=button.honk",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "sound",
+      "title": {
+        "en": "Sound",
+        "nl": "Geluid",
+        "da": "Lyd",
+        "de": "Ton",
+        "es": "Sonido",
+        "fr": "Son",
+        "it": "Suono",
+        "no": "Lyd",
+        "sv": "Ljud",
+        "pl": "Dźwięk",
+        "ru": "Звук",
+        "ko": "소리",
+        "ar": "الصوت"
+      },
+      "values": [
+        {
+          "id": "2000",
+          "label": {
+            "en": "Locate ping",
+            "nl": "Zoekgeluid",
+            "da": "Findelyd",
+            "de": "Suchton",
+            "es": "Sonido de localización",
+            "fr": "Son de localisation",
+            "it": "Suono di localizzazione",
+            "no": "Finnelyd",
+            "sv": "Sökljud",
+            "pl": "Dźwięk lokalizacji",
+            "ru": "Звук поиска",
+            "ko": "위치 확인음",
+            "ar": "صوت تحديد الموقع"
+          }
+        },
+        {
+          "id": "0",
+          "label": {
+            "en": "Random fart",
+            "nl": "Willekeurige scheet",
+            "da": "Tilfældig prut",
+            "de": "Zufälliger Furz",
+            "es": "Pedo aleatorio",
+            "fr": "Pet aléatoire",
+            "it": "Peto casuale",
+            "no": "Tilfeldig promp",
+            "sv": "Slumpmässig prutt",
+            "pl": "Losowe pierdnięcie",
+            "ru": "Случайный пук",
+            "ko": "무작위 방귀 소리",
+            "ar": "ضرطة عشوائية"
+          }
+        }
+      ]
+    }
+  ]
+}

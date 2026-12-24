@@ -420,6 +420,8 @@ async function createEnrolledPowerwall(gatewayAnswers: boolean) {
     dispatch_battery_power: async (...args: unknown[]) => cloudCalls.push(["dispatch_battery_power", ...args]),
     resume_battery_operation: async (...args: unknown[]) => cloudCalls.push(["resume_battery_operation", ...args]),
     set_island_mode: async (...args: unknown[]) => cloudCalls.push(["set_island_mode", ...args]),
+    schedule_backup_event: async (...args: unknown[]) => cloudCalls.push(["schedule_backup_event", ...args]),
+    cancel_backup_event: async (...args: unknown[]) => cloudCalls.push(["cancel_backup_event", ...args]),
   } as never;
   const site = await LocalPowerwallSite.start(app as never, SITE_ID, GATEWAY, KEY_PEM);
   fakeGateway.liveStatus = gatewayAnswers
@@ -521,6 +523,51 @@ test("a dispatch on a site without a local link goes to the Teslemetry client", 
   assert.deepEqual(cloudCalls, [
     ["teslemetry-api", "dispatchBatteryPower"],
     ["teslemetry-api", "resumeBatteryOperation"],
+  ]);
+  assert.deepEqual(fakeGateway.commands, []);
+  site.stop();
+});
+
+// Intent: a backup event can be started and cancelled from Homey, starting now, with or without a local link.
+test("a backup event goes to the gateway, and to the cloud when the gateway is not answering", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-24T04:00:00Z") });
+  const expected = [["schedule_backup_event", "2026-12-24T04:00:00.000Z", 5400], ["cancel_backup_event"]];
+  for (const answers of [true, false]) {
+    fakeGateway.commands.length = 0;
+    const { device, cloudCalls, site } = await createEnrolledPowerwall(answers);
+
+    await device.flowStartBackupEvent(5400);
+    await device.flowCancelBackupEvent();
+
+    assert.deepEqual(fakeGateway.commands, answers ? expected : []);
+    assert.deepEqual(cloudCalls, answers ? [] : expected);
+    site.stop();
+  }
+});
+
+test("a backup event on a site without a local link sends the Teslemetry client its start and length", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-24T04:00:00Z") });
+  const { device, site } = await createEnrolledPowerwall(true);
+  device.homey.app.localPowerwallSites = undefined;
+  const sent: unknown[][] = [];
+  const accepted = { response: { code: 201, message: "", result: true } };
+  device.site.api = {
+    scheduleBackupEvent: async (...args: unknown[]) => {
+      sent.push(["schedule", ...args]);
+      return accepted;
+    },
+    cancelBackupEvent: async (...args: unknown[]) => {
+      sent.push(["cancel", ...args]);
+      return accepted;
+    },
+  };
+
+  await device.flowStartBackupEvent(5400);
+  await device.flowCancelBackupEvent();
+
+  assert.deepEqual(sent, [
+    ["schedule", { start_time: "2026-12-24T04:00:00.000Z", duration_seconds: 5400 }],
+    ["cancel"],
   ]);
   assert.deepEqual(fakeGateway.commands, []);
   site.stop();

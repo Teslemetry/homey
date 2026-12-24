@@ -1,0 +1,126 @@
+{
+  "title": {
+    "en": "Set Keep Accessory Power On",
+    "nl": "Keep Accessory Power On instellen",
+    "da": "Indstil Keep Accessory Power On",
+    "de": "Keep Accessory Power On einstellen",
+    "es": "Ajustar Keep Accessory Power On",
+    "fr": "Régler Keep Accessory Power On",
+    "it": "Imposta Keep Accessory Power On",
+    "no": "Still inn Keep Accessory Power On",
+    "sv": "Ställ in Keep Accessory Power On",
+    "pl": "Ustaw Keep Accessory Power On",
+    "ru": "Настроить Keep Accessory Power On",
+    "ko": "Keep Accessory Power On 설정",
+    "ar": "ضبط Keep Accessory Power On"
+  },
+  "titleFormatted": {
+    "en": "Set Keep Accessory Power On on [[device]] to [[state]]",
+    "nl": "Keep Accessory Power On op [[device]] instellen op [[state]]",
+    "da": "Indstil Keep Accessory Power On på [[device]] til [[state]]",
+    "de": "Keep Accessory Power On auf [[device]] auf [[state]] setzen",
+    "es": "Ajustar Keep Accessory Power On en [[device]] a [[state]]",
+    "fr": "Régler Keep Accessory Power On sur [[device]] sur [[state]]",
+    "it": "Imposta Keep Accessory Power On su [[device]] su [[state]]",
+    "no": "Still inn Keep Accessory Power On på [[device]] til [[state]]",
+    "sv": "Ställ in Keep Accessory Power On på [[device]] till [[state]]",
+    "pl": "Ustaw Keep Accessory Power On w [[device]] na [[state]]",
+    "ru": "Настроить Keep Accessory Power On на [[device]]: [[state]]",
+    "ko": "[[device]]의 Keep Accessory Power On을(를) [[state]](으)로 설정",
+    "ar": "ضبط Keep Accessory Power On على [[device]] إلى [[state]]"
+  },
+  "hint": {
+    "en": "Keeps the car's USB ports and accessory sockets powered after you leave. This uses the car's battery.",
+    "nl": "Houdt de USB-poorten en accessoireaansluitingen van de auto onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van de auto.",
+    "da": "Holder strøm på bilens USB-porte og tilbehørsstik, når du forlader den. Det bruger af bilens batteri.",
+    "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Autos nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Autos.",
+    "es": "Mantiene la corriente en los puertos USB y las tomas del coche cuando te vas. Consume batería del coche.",
+    "fr": "Garde les ports USB et les prises de la voiture alimentés après votre départ. Cela consomme la batterie de la voiture.",
+    "it": "Mantiene alimentate le porte USB e le prese dell'auto dopo che sei uscito. Consuma la batteria dell'auto.",
+    "no": "Holder strøm på bilens USB-porter og tilbehørsuttak etter at du har gått. Det bruker av bilens batteri.",
+    "sv": "Håller bilens USB-portar och tillbehörsuttag strömsatta efter att du lämnat den. Det drar från bilens batteri.",
+    "pl": "Utrzymuje zasilanie portów USB i gniazd w samochodzie po jego opuszczeniu. Zużywa to baterię samochodu.",
+    "ru": "Оставляет питание USB-портов и розеток автомобиля после вашего ухода. Это расходует батарею автомобиля.",
+    "ko": "차에서 내린 후에도 USB 포트와 액세서리 소켓의 전원을 유지합니다. 차량 배터리를 사용합니다.",
+    "ar": "يُبقي منافذ USB ومقابس الملحقات في السيارة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية السيارة."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=signed_commands",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Status",
+        "da": "Tilstand",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "da": "Til",
+            "de": "Ein",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivo",
+            "no": "På",
+            "sv": "På",
+            "pl": "Włączone",
+            "ru": "Включено",
+            "ko": "켜기",
+            "ar": "تشغيل"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        }
+      ]
+    }
+  ]
+}

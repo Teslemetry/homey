@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "Set the power feed battery limit",
+    "nl": "Batterijlimiet stroomvoeding instellen",
+    "da": "Indstil batterigrænse for strømforsyning",
+    "de": "Batterielimit der Stromversorgung festlegen",
+    "es": "Establecer el límite de batería de la alimentación auxiliar",
+    "fr": "Définir la limite de batterie de l'alimentation auxiliaire",
+    "it": "Imposta il limite batteria dell'alimentazione ausiliaria",
+    "no": "Angi batterigrensen for strømforsyningen",
+    "sv": "Ställ in batterigränsen för strömmatningen",
+    "pl": "Ustaw limit baterii zasilania pomocniczego",
+    "ru": "Задать лимит батареи для линий питания",
+    "ko": "전원 공급 배터리 한도 설정",
+    "ar": "ضبط حد البطارية للتغذية الكهربائية"
+  },
+  "titleFormatted": {
+    "en": "Set the power feed battery limit of [[device]] to [[percentage]]",
+    "nl": "Stel de batterijlimiet voor de stroomvoeding van [[device]] in op [[percentage]]",
+    "da": "Indstil batterigrænsen for strømforsyningen i [[device]] til [[percentage]]",
+    "de": "Batterielimit der Stromversorgung von [[device]] auf [[percentage]] festlegen",
+    "es": "Establecer el límite de batería de la alimentación auxiliar de [[device]] en [[percentage]]",
+    "fr": "Définir la limite de batterie de l'alimentation auxiliaire de [[device]] à [[percentage]]",
+    "it": "Imposta il limite batteria dell'alimentazione ausiliaria di [[device]] a [[percentage]]",
+    "no": "Angi batterigrensen for strømforsyningen i [[device]] til [[percentage]]",
+    "sv": "Ställ in batterigränsen för strömmatningen i [[device]] till [[percentage]]",
+    "pl": "Ustaw limit baterii zasilania pomocniczego [[device]] na [[percentage]]",
+    "ru": "Задать лимит батареи для линий питания [[device]]: [[percentage]]",
+    "ko": "[[device]]의 전원 공급 배터리 한도를 [[percentage]](으)로 설정",
+    "ar": "ضبط حد البطارية للتغذية الكهربائية في [[device]] على [[percentage]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=windowcoverings_closed.tonneau",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "range",
+      "name": "percentage",
+      "title": {
+        "en": "Battery level",
+        "nl": "Batterijniveau",
+        "da": "Batteriniveau",
+        "de": "Batteriestand",
+        "es": "Nivel de batería",
+        "fr": "Niveau de batterie",
+        "it": "Livello batteria",
+        "no": "Batterinivå",
+        "sv": "Batterinivå",
+        "pl": "Poziom baterii",
+        "ru": "Уровень заряда",
+        "ko": "배터리 잔량",
+        "ar": "مستوى البطارية"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "%"
+    }
+  ]
+}

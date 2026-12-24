@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Stop the light show",
+    "nl": "Lichtshow stoppen",
+    "da": "Stop lysshowet",
+    "de": "Lichtshow stoppen",
+    "es": "Detener el espectáculo de luces",
+    "fr": "Arrêter le spectacle de lumière",
+    "it": "Ferma lo spettacolo di luci",
+    "no": "Stopp lysshowet",
+    "sv": "Stoppa ljusshowen",
+    "pl": "Zatrzymaj pokaz świateł",
+    "ru": "Остановить световое шоу",
+    "ko": "라이트 쇼 중지",
+    "ar": "إيقاف العرض الضوئي"
+  },
+  "titleFormatted": {
+    "en": "Stop the light show on [[device]]",
+    "nl": "Stop de lichtshow op [[device]]",
+    "da": "Stop lysshowet på [[device]]",
+    "de": "Lichtshow auf [[device]] stoppen",
+    "es": "Detener el espectáculo de luces en [[device]]",
+    "fr": "Arrêter le spectacle de lumière sur [[device]]",
+    "it": "Ferma lo spettacolo di luci su [[device]]",
+    "no": "Stopp lysshowet på [[device]]",
+    "sv": "Stoppa ljusshowen på [[device]]",
+    "pl": "Zatrzymaj pokaz świateł w [[device]]",
+    "ru": "Остановить световое шоу на [[device]]",
+    "ko": "[[device]]에서 라이트 쇼 중지",
+    "ar": "إيقاف العرض الضوئي على [[device]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=signed_commands",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    }
+  ]
+}

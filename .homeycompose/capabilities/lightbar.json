@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Light bar",
+    "nl": "Lichtbalk",
+    "da": "Lysbjælke",
+    "de": "Lichtleiste",
+    "es": "Barra de luces",
+    "fr": "Barre lumineuse",
+    "it": "Barra luminosa",
+    "no": "Lysbjelke",
+    "sv": "Ljusramp",
+    "pl": "Belka świetlna",
+    "ru": "Световая балка",
+    "ko": "라이트 바",
+    "ar": "شريط الإضاءة"
+  },
+  "getable": false,
+  "setable": false,
+  "uiComponent": null,
+  "insights": false
+}

@@ -46,9 +46,9 @@ export function hasKnownComponents(
 }
 
 /**
- * Present only while battery dispatch can reach the Powerwall, so the
- * dispatch Flow cards that filter on it are offered only then. Hidden from
- * the device UI.
+ * Present only while battery dispatch and backup events can reach the
+ * Powerwall, so the Flow cards that filter on it are offered only then.
+ * Hidden from the device UI.
  */
 export const DISPATCH_CAPABILITY = "battery_dispatch";
 

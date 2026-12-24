@@ -6908,6 +6908,61 @@
       },
       {
         "title": {
+          "en": "Cancel the backup event",
+          "nl": "Back-upgebeurtenis annuleren",
+          "da": "Annuller backuphændelsen",
+          "de": "Backup-Ereignis abbrechen",
+          "es": "Cancelar el evento de respaldo",
+          "fr": "Annuler l'événement de secours",
+          "it": "Annulla l'evento di backup",
+          "no": "Avbryt reservestrømhendelsen",
+          "sv": "Avbryt reservkraftshändelsen",
+          "pl": "Anuluj zdarzenie zasilania awaryjnego",
+          "ru": "Отменить событие резервирования",
+          "ko": "백업 이벤트 취소",
+          "ar": "إلغاء حدث النسخ الاحتياطي للطاقة"
+        },
+        "titleFormatted": {
+          "en": "Cancel the backup event on [[device]]",
+          "nl": "Annuleer de back-upgebeurtenis op [[device]]",
+          "da": "Annuller backuphændelsen på [[device]]",
+          "de": "Backup-Ereignis auf [[device]] abbrechen",
+          "es": "Cancelar el evento de respaldo en [[device]]",
+          "fr": "Annuler l'événement de secours sur [[device]]",
+          "it": "Annulla l'evento di backup su [[device]]",
+          "no": "Avbryt reservestrømhendelsen på [[device]]",
+          "sv": "Avbryt reservkraftshändelsen på [[device]]",
+          "pl": "Anuluj zdarzenie zasilania awaryjnego w [[device]]",
+          "ru": "Отменить событие резервирования на [[device]]",
+          "ko": "[[device]]에서 백업 이벤트 취소",
+          "ar": "إلغاء حدث النسخ الاحتياطي للطاقة على [[device]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=battery_dispatch",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          }
+        ],
+        "id": "cancel_backup_event"
+      },
+      {
+        "title": {
           "en": "Cancel software update",
           "nl": "Softwareupdate annuleren",
           "da": "Annuller softwareopdatering",
@@ -8223,6 +8278,446 @@
       },
       {
         "title": {
+          "en": "Navigate to coordinates",
+          "nl": "Naar coördinaten navigeren",
+          "da": "Naviger til koordinater",
+          "de": "Zu Koordinaten navigieren",
+          "es": "Navegar a unas coordenadas",
+          "fr": "Naviguer vers des coordonnées",
+          "it": "Naviga verso coordinate",
+          "no": "Naviger til koordinater",
+          "sv": "Navigera till koordinater",
+          "pl": "Nawiguj do współrzędnych",
+          "ru": "Проложить маршрут к координатам",
+          "ko": "좌표로 내비게이션",
+          "ar": "التنقل إلى إحداثيات"
+        },
+        "titleFormatted": {
+          "en": "Navigate [[device]] to [[lat]], [[lon]]",
+          "nl": "Navigeer [[device]] naar [[lat]], [[lon]]",
+          "da": "Naviger [[device]] til [[lat]], [[lon]]",
+          "de": "[[device]] zu [[lat]], [[lon]] navigieren",
+          "es": "Navegar con [[device]] a [[lat]], [[lon]]",
+          "fr": "Naviguer avec [[device]] vers [[lat]], [[lon]]",
+          "it": "Naviga con [[device]] verso [[lat]], [[lon]]",
+          "no": "Naviger [[device]] til [[lat]], [[lon]]",
+          "sv": "Navigera [[device]] till [[lat]], [[lon]]",
+          "pl": "Nawiguj [[device]] do [[lat]], [[lon]]",
+          "ru": "Проложить маршрут [[device]] к [[lat]], [[lon]]",
+          "ko": "[[device]]을(를) [[lat]], [[lon]](으)로 안내",
+          "ar": "توجيه [[device]] إلى [[lat]]، [[lon]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=navigation_destination",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "number",
+            "name": "lat",
+            "title": {
+              "en": "Latitude",
+              "nl": "Breedtegraad",
+              "da": "Breddegrad",
+              "de": "Breitengrad",
+              "es": "Latitud",
+              "fr": "Latitude",
+              "it": "Latitudine",
+              "no": "Breddegrad",
+              "sv": "Latitud",
+              "pl": "Szerokość geograficzna",
+              "ru": "Широта",
+              "ko": "위도",
+              "ar": "خط العرض"
+            },
+            "min": -90,
+            "max": 90,
+            "step": 0.000001
+          },
+          {
+            "type": "number",
+            "name": "lon",
+            "title": {
+              "en": "Longitude",
+              "nl": "Lengtegraad",
+              "da": "Længdegrad",
+              "de": "Längengrad",
+              "es": "Longitud",
+              "fr": "Longitude",
+              "it": "Longitudine",
+              "no": "Lengdegrad",
+              "sv": "Longitud",
+              "pl": "Długość geograficzna",
+              "ru": "Долгота",
+              "ko": "경도",
+              "ar": "خط الطول"
+            },
+            "min": -180,
+            "max": 180,
+            "step": 0.000001
+          }
+        ],
+        "id": "navigate_to_coordinates"
+      },
+      {
+        "title": {
+          "en": "Play a sound outside the car",
+          "nl": "Geluid buiten de auto afspelen",
+          "da": "Afspil en lyd uden for bilen",
+          "de": "Ton außerhalb des Autos abspielen",
+          "es": "Reproducir un sonido fuera del coche",
+          "fr": "Émettre un son à l'extérieur de la voiture",
+          "it": "Riproduci un suono fuori dall'auto",
+          "no": "Spill av en lyd utenfor bilen",
+          "sv": "Spela ett ljud utanför bilen",
+          "pl": "Odtwórz dźwięk na zewnątrz samochodu",
+          "ru": "Воспроизвести звук снаружи автомобиля",
+          "ko": "차량 외부로 소리 재생",
+          "ar": "تشغيل صوت خارج السيارة"
+        },
+        "titleFormatted": {
+          "en": "Play [[sound]] outside [[device]]",
+          "nl": "Speel [[sound]] af buiten [[device]]",
+          "da": "Afspil [[sound]] uden for [[device]]",
+          "de": "[[sound]] außerhalb von [[device]] abspielen",
+          "es": "Reproducir [[sound]] fuera de [[device]]",
+          "fr": "Émettre [[sound]] à l'extérieur de [[device]]",
+          "it": "Riproduci [[sound]] fuori da [[device]]",
+          "no": "Spill av [[sound]] utenfor [[device]]",
+          "sv": "Spela [[sound]] utanför [[device]]",
+          "pl": "Odtwórz [[sound]] na zewnątrz [[device]]",
+          "ru": "Воспроизвести [[sound]] снаружи [[device]]",
+          "ko": "[[device]] 외부로 [[sound]] 재생",
+          "ar": "تشغيل [[sound]] خارج [[device]]"
+        },
+        "hint": {
+          "en": "Needs a car with an outside speaker.",
+          "nl": "Vereist een auto met een luidspreker aan de buitenkant.",
+          "da": "Kræver en bil med udvendig højttaler.",
+          "de": "Erfordert ein Auto mit Außenlautsprecher.",
+          "es": "Requiere un coche con altavoz exterior.",
+          "fr": "Nécessite une voiture avec haut-parleur extérieur.",
+          "it": "Richiede un'auto con altoparlante esterno.",
+          "no": "Krever en bil med utvendig høyttaler.",
+          "sv": "Kräver en bil med yttre högtalare.",
+          "pl": "Wymaga samochodu z zewnętrznym głośnikiem.",
+          "ru": "Требуется автомобиль с внешним динамиком.",
+          "ko": "외부 스피커가 있는 차량이 필요합니다.",
+          "ar": "يتطلب سيارة بها مكبر صوت خارجي."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=button.honk",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "sound",
+            "title": {
+              "en": "Sound",
+              "nl": "Geluid",
+              "da": "Lyd",
+              "de": "Ton",
+              "es": "Sonido",
+              "fr": "Son",
+              "it": "Suono",
+              "no": "Lyd",
+              "sv": "Ljud",
+              "pl": "Dźwięk",
+              "ru": "Звук",
+              "ko": "소리",
+              "ar": "الصوت"
+            },
+            "values": [
+              {
+                "id": "2000",
+                "label": {
+                  "en": "Locate ping",
+                  "nl": "Zoekgeluid",
+                  "da": "Findelyd",
+                  "de": "Suchton",
+                  "es": "Sonido de localización",
+                  "fr": "Son de localisation",
+                  "it": "Suono di localizzazione",
+                  "no": "Finnelyd",
+                  "sv": "Sökljud",
+                  "pl": "Dźwięk lokalizacji",
+                  "ru": "Звук поиска",
+                  "ko": "위치 확인음",
+                  "ar": "صوت تحديد الموقع"
+                }
+              },
+              {
+                "id": "0",
+                "label": {
+                  "en": "Random fart",
+                  "nl": "Willekeurige scheet",
+                  "da": "Tilfældig prut",
+                  "de": "Zufälliger Furz",
+                  "es": "Pedo aleatorio",
+                  "fr": "Pet aléatoire",
+                  "it": "Peto casuale",
+                  "no": "Tilfeldig promp",
+                  "sv": "Slumpmässig prutt",
+                  "pl": "Losowe pierdnięcie",
+                  "ru": "Случайный пук",
+                  "ko": "무작위 방귀 소리",
+                  "ar": "ضرطة عشوائية"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "play_boombox_sound"
+      },
+      {
+        "title": {
+          "en": "Play the next favorite",
+          "nl": "Volgende favoriet afspelen",
+          "da": "Afspil næste favorit",
+          "de": "Nächsten Favoriten abspielen",
+          "es": "Reproducir el siguiente favorito",
+          "fr": "Lire le favori suivant",
+          "it": "Riproduci il preferito successivo",
+          "no": "Spill av neste favoritt",
+          "sv": "Spela nästa favorit",
+          "pl": "Odtwórz następny ulubiony",
+          "ru": "Включить следующее избранное",
+          "ko": "다음 즐겨찾기 재생",
+          "ar": "تشغيل المفضلة التالية"
+        },
+        "titleFormatted": {
+          "en": "Play the next favorite on [[device]]",
+          "nl": "Speel de volgende favoriet af op [[device]]",
+          "da": "Afspil næste favorit på [[device]]",
+          "de": "Nächsten Favoriten auf [[device]] abspielen",
+          "es": "Reproducir el siguiente favorito en [[device]]",
+          "fr": "Lire le favori suivant sur [[device]]",
+          "it": "Riproduci il preferito successivo su [[device]]",
+          "no": "Spill av neste favoritt på [[device]]",
+          "sv": "Spela nästa favorit på [[device]]",
+          "pl": "Odtwórz następny ulubiony w [[device]]",
+          "ru": "Включить следующее избранное на [[device]]",
+          "ko": "[[device]]에서 다음 즐겨찾기 재생",
+          "ar": "تشغيل المفضلة التالية على [[device]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=speaker_next",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          }
+        ],
+        "id": "play_next_favorite"
+      },
+      {
+        "title": {
+          "en": "Play the previous favorite",
+          "nl": "Vorige favoriet afspelen",
+          "da": "Afspil forrige favorit",
+          "de": "Vorherigen Favoriten abspielen",
+          "es": "Reproducir el favorito anterior",
+          "fr": "Lire le favori précédent",
+          "it": "Riproduci il preferito precedente",
+          "no": "Spill av forrige favoritt",
+          "sv": "Spela föregående favorit",
+          "pl": "Odtwórz poprzedni ulubiony",
+          "ru": "Включить предыдущее избранное",
+          "ko": "이전 즐겨찾기 재생",
+          "ar": "تشغيل المفضلة السابقة"
+        },
+        "titleFormatted": {
+          "en": "Play the previous favorite on [[device]]",
+          "nl": "Speel de vorige favoriet af op [[device]]",
+          "da": "Afspil forrige favorit på [[device]]",
+          "de": "Vorherigen Favoriten auf [[device]] abspielen",
+          "es": "Reproducir el favorito anterior en [[device]]",
+          "fr": "Lire le favori précédent sur [[device]]",
+          "it": "Riproduci il preferito precedente su [[device]]",
+          "no": "Spill av forrige favoritt på [[device]]",
+          "sv": "Spela föregående favorit på [[device]]",
+          "pl": "Odtwórz poprzedni ulubiony w [[device]]",
+          "ru": "Включить предыдущее избранное на [[device]]",
+          "ko": "[[device]]에서 이전 즐겨찾기 재생",
+          "ar": "تشغيل المفضلة السابقة على [[device]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=speaker_next",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          }
+        ],
+        "id": "play_previous_favorite"
+      },
+      {
+        "title": {
+          "en": "Play a video",
+          "nl": "Video afspelen",
+          "da": "Afspil en video",
+          "de": "Video abspielen",
+          "es": "Reproducir un vídeo",
+          "fr": "Lire une vidéo",
+          "it": "Riproduci un video",
+          "no": "Spill av en video",
+          "sv": "Spela en video",
+          "pl": "Odtwórz film",
+          "ru": "Воспроизвести видео",
+          "ko": "동영상 재생",
+          "ar": "تشغيل فيديو"
+        },
+        "titleFormatted": {
+          "en": "Play [[url]] on the screen of [[device]]",
+          "nl": "Speel [[url]] af op het scherm van [[device]]",
+          "da": "Afspil [[url]] på skærmen i [[device]]",
+          "de": "[[url]] auf dem Bildschirm von [[device]] abspielen",
+          "es": "Reproducir [[url]] en la pantalla de [[device]]",
+          "fr": "Lire [[url]] sur l'écran de [[device]]",
+          "it": "Riproduci [[url]] sullo schermo di [[device]]",
+          "no": "Spill av [[url]] på skjermen i [[device]]",
+          "sv": "Spela [[url]] på skärmen i [[device]]",
+          "pl": "Odtwórz [[url]] na ekranie [[device]]",
+          "ru": "Воспроизвести [[url]] на экране [[device]]",
+          "ko": "[[device]] 화면에서 [[url]] 재생",
+          "ar": "تشغيل [[url]] على شاشة [[device]]"
+        },
+        "hint": {
+          "en": "Works with links from video services the car supports, such as YouTube and Netflix.",
+          "nl": "Werkt met links van videodiensten die de auto ondersteunt, zoals YouTube en Netflix.",
+          "da": "Virker med links fra videotjenester, som bilen understøtter, f.eks. YouTube og Netflix.",
+          "de": "Funktioniert mit Links von Videodiensten, die das Auto unterstützt, etwa YouTube und Netflix.",
+          "es": "Funciona con enlaces de servicios de vídeo compatibles con el coche, como YouTube y Netflix.",
+          "fr": "Fonctionne avec les liens des services vidéo pris en charge par la voiture, comme YouTube et Netflix.",
+          "it": "Funziona con i link dei servizi video supportati dall'auto, come YouTube e Netflix.",
+          "no": "Fungerer med lenker fra videotjenester bilen støtter, som YouTube og Netflix.",
+          "sv": "Fungerar med länkar från videotjänster som bilen stöder, som YouTube och Netflix.",
+          "pl": "Działa z linkami z serwisów wideo obsługiwanych przez samochód, takich jak YouTube i Netflix.",
+          "ru": "Работает со ссылками видеосервисов, которые поддерживает автомобиль, например YouTube и Netflix.",
+          "ko": "YouTube, Netflix 등 차량이 지원하는 동영상 서비스의 링크로 작동합니다.",
+          "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها السيارة، مثل YouTube وNetflix."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "title": {
+              "en": "Video link",
+              "nl": "Videolink",
+              "da": "Videolink",
+              "de": "Videolink",
+              "es": "Enlace del vídeo",
+              "fr": "Lien de la vidéo",
+              "it": "Link del video",
+              "no": "Videolenke",
+              "sv": "Videolänk",
+              "pl": "Link do filmu",
+              "ru": "Ссылка на видео",
+              "ko": "동영상 링크",
+              "ar": "رابط الفيديو"
+            },
+            "placeholder": {
+              "en": "https://www.youtube.com/watch?v=...",
+              "nl": "https://www.youtube.com/watch?v=...",
+              "da": "https://www.youtube.com/watch?v=...",
+              "de": "https://www.youtube.com/watch?v=...",
+              "es": "https://www.youtube.com/watch?v=...",
+              "fr": "https://www.youtube.com/watch?v=...",
+              "it": "https://www.youtube.com/watch?v=...",
+              "no": "https://www.youtube.com/watch?v=...",
+              "sv": "https://www.youtube.com/watch?v=...",
+              "pl": "https://www.youtube.com/watch?v=...",
+              "ru": "https://www.youtube.com/watch?v=...",
+              "ko": "https://www.youtube.com/watch?v=...",
+              "ar": "https://www.youtube.com/watch?v=..."
+            }
+          }
+        ],
+        "id": "play_video"
+      },
+      {
+        "title": {
           "en": "Remove a charge schedule"
         },
         "titleFormatted": {
@@ -8342,6 +8837,188 @@
           }
         ],
         "id": "resume_battery_operation"
+      },
+      {
+        "title": {
+          "en": "Save a dashcam clip",
+          "nl": "Dashcamclip opslaan",
+          "da": "Gem et dashcamklip",
+          "de": "Dashcam-Clip speichern",
+          "es": "Guardar un clip de la dashcam",
+          "fr": "Enregistrer un clip de la dashcam",
+          "it": "Salva un clip della dashcam",
+          "no": "Lagre et dashcamklipp",
+          "sv": "Spara ett dashcamklipp",
+          "pl": "Zapisz nagranie z kamery",
+          "ru": "Сохранить запись видеорегистратора",
+          "ko": "대시캠 클립 저장",
+          "ar": "حفظ مقطع من كاميرا السيارة"
+        },
+        "titleFormatted": {
+          "en": "Save a dashcam clip on [[device]]",
+          "nl": "Sla een dashcamclip op in [[device]]",
+          "da": "Gem et dashcamklip på [[device]]",
+          "de": "Dashcam-Clip auf [[device]] speichern",
+          "es": "Guardar un clip de la dashcam en [[device]]",
+          "fr": "Enregistrer un clip de la dashcam sur [[device]]",
+          "it": "Salva un clip della dashcam su [[device]]",
+          "no": "Lagre et dashcamklipp på [[device]]",
+          "sv": "Spara ett dashcamklipp på [[device]]",
+          "pl": "Zapisz nagranie z kamery w [[device]]",
+          "ru": "Сохранить запись видеорегистратора на [[device]]",
+          "ko": "[[device]]에서 대시캠 클립 저장",
+          "ar": "حفظ مقطع من كاميرا [[device]]"
+        },
+        "hint": {
+          "en": "Saves the last 10 minutes to the car's USB drive.",
+          "nl": "Slaat de laatste 10 minuten op de USB-stick van de auto op.",
+          "da": "Gemmer de seneste 10 minutter på bilens USB-drev.",
+          "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Autos.",
+          "es": "Guarda los últimos 10 minutos en la unidad USB del coche.",
+          "fr": "Enregistre les 10 dernières minutes sur la clé USB de la voiture.",
+          "it": "Salva gli ultimi 10 minuti sull'unità USB dell'auto.",
+          "no": "Lagrer de siste 10 minuttene på bilens USB-enhet.",
+          "sv": "Sparar de senaste 10 minuterna på bilens USB-enhet.",
+          "pl": "Zapisuje ostatnie 10 minut na pendrivie w samochodzie.",
+          "ru": "Сохраняет последние 10 минут на USB-накопитель автомобиля.",
+          "ko": "최근 10분을 차량의 USB 드라이브에 저장합니다.",
+          "ar": "يحفظ آخر 10 دقائق على وحدة USB في السيارة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=dashcam_clip",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          }
+        ],
+        "id": "save_dashcam_clip"
+      },
+      {
+        "title": {
+          "en": "Set air recirculation",
+          "nl": "Luchtrecirculatie instellen",
+          "da": "Indstil luftrecirkulation",
+          "de": "Umluft einstellen",
+          "es": "Ajustar la recirculación de aire",
+          "fr": "Régler la recirculation de l'air",
+          "it": "Imposta il ricircolo dell'aria",
+          "no": "Still inn luftresirkulering",
+          "sv": "Ställ in luftåtercirkulation",
+          "pl": "Ustaw recyrkulację powietrza",
+          "ru": "Настроить рециркуляцию воздуха",
+          "ko": "공기 재순환 설정",
+          "ar": "ضبط إعادة تدوير الهواء"
+        },
+        "titleFormatted": {
+          "en": "Set air recirculation on [[device]] to [[state]]",
+          "nl": "Luchtrecirculatie op [[device]] instellen op [[state]]",
+          "da": "Indstil luftrecirkulation på [[device]] til [[state]]",
+          "de": "Umluft auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar la recirculación de aire en [[device]] a [[state]]",
+          "fr": "Régler la recirculation de l'air sur [[device]] sur [[state]]",
+          "it": "Imposta il ricircolo dell'aria su [[device]] su [[state]]",
+          "no": "Still inn luftresirkulering på [[device]] til [[state]]",
+          "sv": "Ställ in luftåtercirkulation på [[device]] till [[state]]",
+          "pl": "Ustaw recyrkulację powietrza w [[device]] na [[state]]",
+          "ru": "Настроить рециркуляцию воздуха на [[device]]: [[state]]",
+          "ko": "[[device]]의 공기 재순환을(를) [[state]](으)로 설정",
+          "ar": "ضبط إعادة تدوير الهواء على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_air_recirculation"
       },
       {
         "title": {
@@ -8552,6 +9229,118 @@
           }
         ],
         "id": "set_backup_reserve"
+      },
+      {
+        "title": {
+          "en": "Set automatic bed lights",
+          "nl": "Automatische laadbakverlichting instellen",
+          "da": "Indstil automatisk ladlys",
+          "de": "Automatische Ladeflächenbeleuchtung einstellen",
+          "es": "Ajustar las luces automáticas de la caja",
+          "fr": "Régler l'éclairage automatique de la benne",
+          "it": "Imposta le luci automatiche del cassone",
+          "no": "Still inn automatisk lasteplanlys",
+          "sv": "Ställ in automatisk flakbelysning",
+          "pl": "Ustaw automatyczne oświetlenie skrzyni",
+          "ru": "Настроить автоматическую подсветку кузова",
+          "ko": "자동 적재함 조명 설정",
+          "ar": "ضبط إضاءة الصندوق التلقائية"
+        },
+        "titleFormatted": {
+          "en": "Set automatic bed lights on [[device]] to [[state]]",
+          "nl": "Automatische laadbakverlichting op [[device]] instellen op [[state]]",
+          "da": "Indstil automatisk ladlys på [[device]] til [[state]]",
+          "de": "Automatische Ladeflächenbeleuchtung auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar las luces automáticas de la caja en [[device]] a [[state]]",
+          "fr": "Régler l'éclairage automatique de la benne sur [[device]] sur [[state]]",
+          "it": "Imposta le luci automatiche del cassone su [[device]] su [[state]]",
+          "no": "Still inn automatisk lasteplanlys på [[device]] til [[state]]",
+          "sv": "Ställ in automatisk flakbelysning på [[device]] till [[state]]",
+          "pl": "Ustaw automatyczne oświetlenie skrzyni w [[device]] na [[state]]",
+          "ru": "Настроить автоматическую подсветку кузова на [[device]]: [[state]]",
+          "ko": "[[device]]의 자동 적재함 조명을(를) [[state]](으)로 설정",
+          "ar": "ضبط إضاءة الصندوق التلقائية على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_bed_light_auto"
       },
       {
         "title": {
@@ -9099,6 +9888,414 @@
       },
       {
         "title": {
+          "en": "Set Keep Accessory Power On",
+          "nl": "Keep Accessory Power On instellen",
+          "da": "Indstil Keep Accessory Power On",
+          "de": "Keep Accessory Power On einstellen",
+          "es": "Ajustar Keep Accessory Power On",
+          "fr": "Régler Keep Accessory Power On",
+          "it": "Imposta Keep Accessory Power On",
+          "no": "Still inn Keep Accessory Power On",
+          "sv": "Ställ in Keep Accessory Power On",
+          "pl": "Ustaw Keep Accessory Power On",
+          "ru": "Настроить Keep Accessory Power On",
+          "ko": "Keep Accessory Power On 설정",
+          "ar": "ضبط Keep Accessory Power On"
+        },
+        "titleFormatted": {
+          "en": "Set Keep Accessory Power On on [[device]] to [[state]]",
+          "nl": "Keep Accessory Power On op [[device]] instellen op [[state]]",
+          "da": "Indstil Keep Accessory Power On på [[device]] til [[state]]",
+          "de": "Keep Accessory Power On auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar Keep Accessory Power On en [[device]] a [[state]]",
+          "fr": "Régler Keep Accessory Power On sur [[device]] sur [[state]]",
+          "it": "Imposta Keep Accessory Power On su [[device]] su [[state]]",
+          "no": "Still inn Keep Accessory Power On på [[device]] til [[state]]",
+          "sv": "Ställ in Keep Accessory Power On på [[device]] till [[state]]",
+          "pl": "Ustaw Keep Accessory Power On w [[device]] na [[state]]",
+          "ru": "Настроить Keep Accessory Power On на [[device]]: [[state]]",
+          "ko": "[[device]]의 Keep Accessory Power On을(를) [[state]](으)로 설정",
+          "ar": "ضبط Keep Accessory Power On على [[device]] إلى [[state]]"
+        },
+        "hint": {
+          "en": "Keeps the car's USB ports and accessory sockets powered after you leave. This uses the car's battery.",
+          "nl": "Houdt de USB-poorten en accessoireaansluitingen van de auto onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van de auto.",
+          "da": "Holder strøm på bilens USB-porte og tilbehørsstik, når du forlader den. Det bruger af bilens batteri.",
+          "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Autos nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Autos.",
+          "es": "Mantiene la corriente en los puertos USB y las tomas del coche cuando te vas. Consume batería del coche.",
+          "fr": "Garde les ports USB et les prises de la voiture alimentés après votre départ. Cela consomme la batterie de la voiture.",
+          "it": "Mantiene alimentate le porte USB e le prese dell'auto dopo che sei uscito. Consuma la batteria dell'auto.",
+          "no": "Holder strøm på bilens USB-porter og tilbehørsuttak etter at du har gått. Det bruker av bilens batteri.",
+          "sv": "Håller bilens USB-portar och tillbehörsuttag strömsatta efter att du lämnat den. Det drar från bilens batteri.",
+          "pl": "Utrzymuje zasilanie portów USB i gniazd w samochodzie po jego opuszczeniu. Zużywa to baterię samochodu.",
+          "ru": "Оставляет питание USB-портов и розеток автомобиля после вашего ухода. Это расходует батарею автомобиля.",
+          "ko": "차에서 내린 후에도 USB 포트와 액세서리 소켓의 전원을 유지합니다. 차량 배터리를 사용합니다.",
+          "ar": "يُبقي منافذ USB ومقابس الملحقات في السيارة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية السيارة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_keep_accessory_power"
+      },
+      {
+        "title": {
+          "en": "Set the light bar",
+          "nl": "Lichtbalk instellen",
+          "da": "Indstil lysbjælken",
+          "de": "Lichtleiste einstellen",
+          "es": "Ajustar la barra de luces",
+          "fr": "Régler la barre lumineuse",
+          "it": "Imposta la barra luminosa",
+          "no": "Still inn lysbjelken",
+          "sv": "Ställ in ljusrampen",
+          "pl": "Ustaw belkę świetlną",
+          "ru": "Настроить световую балку",
+          "ko": "라이트 바 설정",
+          "ar": "ضبط شريط الإضاءة"
+        },
+        "titleFormatted": {
+          "en": "Set the light bar's [[light]] on [[device]] to [[state]]",
+          "nl": "Stel [[light]] van de lichtbalk op [[device]] in op [[state]]",
+          "da": "Indstil lysbjælkens [[light]] på [[device]] til [[state]]",
+          "de": "[[light]] der Lichtleiste auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar [[light]] de la barra de luces en [[device]] a [[state]]",
+          "fr": "Régler [[light]] de la barre lumineuse sur [[device]] sur [[state]]",
+          "it": "Imposta [[light]] della barra luminosa su [[device]] su [[state]]",
+          "no": "Still inn lysbjelkens [[light]] på [[device]] til [[state]]",
+          "sv": "Ställ in ljusrampens [[light]] på [[device]] till [[state]]",
+          "pl": "Ustaw [[light]] belki świetlnej w [[device]] na [[state]]",
+          "ru": "Световая балка на [[device]], [[light]]: [[state]]",
+          "ko": "[[device]]의 라이트 바 [[light]]을(를) [[state]](으)로 설정",
+          "ar": "ضبط [[light]] في شريط الإضاءة على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=lightbar",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "light",
+            "title": {
+              "en": "Lights",
+              "nl": "Lampen",
+              "da": "Lys",
+              "de": "Leuchten",
+              "es": "Luces",
+              "fr": "Feux",
+              "it": "Luci",
+              "no": "Lys",
+              "sv": "Lampor",
+              "pl": "Światła",
+              "ru": "Фары",
+              "ko": "조명",
+              "ar": "الأضواء"
+            },
+            "values": [
+              {
+                "id": "middle",
+                "label": {
+                  "en": "Middle lights",
+                  "nl": "Middelste lampen",
+                  "da": "Midterlys",
+                  "de": "Mittlere Leuchten",
+                  "es": "Luces centrales",
+                  "fr": "Feux centraux",
+                  "it": "Luci centrali",
+                  "no": "Midtlys",
+                  "sv": "Mittenlampor",
+                  "pl": "Światła środkowe",
+                  "ru": "Средние фары",
+                  "ko": "가운데 조명",
+                  "ar": "الأضواء الوسطى"
+                }
+              },
+              {
+                "id": "ditch",
+                "label": {
+                  "en": "Ditch lights",
+                  "nl": "Bermlampen",
+                  "da": "Grøftelys",
+                  "de": "Seitenleuchten",
+                  "es": "Luces laterales",
+                  "fr": "Feux latéraux",
+                  "it": "Luci laterali",
+                  "no": "Grøftelys",
+                  "sv": "Dikeslampor",
+                  "pl": "Światła boczne",
+                  "ru": "Боковые фары",
+                  "ko": "측면 조명",
+                  "ar": "الأضواء الجانبية"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_lightbar"
+      },
+      {
+        "title": {
+          "en": "Set Low Power Mode",
+          "nl": "Low Power Mode instellen",
+          "da": "Indstil Low Power Mode",
+          "de": "Low Power Mode einstellen",
+          "es": "Ajustar Low Power Mode",
+          "fr": "Régler Low Power Mode",
+          "it": "Imposta Low Power Mode",
+          "no": "Still inn Low Power Mode",
+          "sv": "Ställ in Low Power Mode",
+          "pl": "Ustaw Low Power Mode",
+          "ru": "Настроить Low Power Mode",
+          "ko": "Low Power Mode 설정",
+          "ar": "ضبط Low Power Mode"
+        },
+        "titleFormatted": {
+          "en": "Set Low Power Mode on [[device]] to [[state]]",
+          "nl": "Low Power Mode op [[device]] instellen op [[state]]",
+          "da": "Indstil Low Power Mode på [[device]] til [[state]]",
+          "de": "Low Power Mode auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar Low Power Mode en [[device]] a [[state]]",
+          "fr": "Régler Low Power Mode sur [[device]] sur [[state]]",
+          "it": "Imposta Low Power Mode su [[device]] su [[state]]",
+          "no": "Still inn Low Power Mode på [[device]] til [[state]]",
+          "sv": "Ställ in Low Power Mode på [[device]] till [[state]]",
+          "pl": "Ustaw Low Power Mode w [[device]] na [[state]]",
+          "ru": "Настроить Low Power Mode на [[device]]: [[state]]",
+          "ko": "[[device]]의 Low Power Mode을(를) [[state]](으)로 설정",
+          "ar": "ضبط Low Power Mode على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_low_power_mode"
+      },
+      {
+        "title": {
           "en": "Set off-grid vehicle charging reserve"
         },
         "titleFormatted": {
@@ -9261,6 +10458,722 @@
       },
       {
         "title": {
+          "en": "Set the outlet battery limit",
+          "nl": "Batterijlimiet stopcontacten instellen",
+          "da": "Indstil batterigrænse for stikkontakter",
+          "de": "Batterielimit der Steckdosen festlegen",
+          "es": "Establecer el límite de batería de los enchufes",
+          "fr": "Définir la limite de batterie des prises",
+          "it": "Imposta il limite batteria delle prese",
+          "no": "Angi batterigrensen for stikkontaktene",
+          "sv": "Ställ in batterigränsen för eluttagen",
+          "pl": "Ustaw limit baterii gniazdek",
+          "ru": "Задать лимит батареи для розеток",
+          "ko": "콘센트 배터리 한도 설정",
+          "ar": "ضبط حد البطارية للمقابس"
+        },
+        "titleFormatted": {
+          "en": "Set the outlet battery limit of [[device]] to [[percentage]]",
+          "nl": "Stel de batterijlimiet voor stopcontacten van [[device]] in op [[percentage]]",
+          "da": "Indstil batterigrænsen for stikkontakter i [[device]] til [[percentage]]",
+          "de": "Batterielimit der Steckdosen von [[device]] auf [[percentage]] festlegen",
+          "es": "Establecer el límite de batería de los enchufes de [[device]] en [[percentage]]",
+          "fr": "Définir la limite de batterie des prises de [[device]] à [[percentage]]",
+          "it": "Imposta il limite batteria delle prese di [[device]] a [[percentage]]",
+          "no": "Angi batterigrensen for stikkontaktene i [[device]] til [[percentage]]",
+          "sv": "Ställ in batterigränsen för eluttagen i [[device]] till [[percentage]]",
+          "pl": "Ustaw limit baterii gniazdek [[device]] na [[percentage]]",
+          "ru": "Задать лимит батареи для розеток [[device]]: [[percentage]]",
+          "ko": "[[device]]의 콘센트 배터리 한도를 [[percentage]](으)로 설정",
+          "ar": "ضبط حد البطارية لمقابس [[device]] على [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "da": "Batteriniveau",
+              "de": "Batteriestand",
+              "es": "Nivel de batería",
+              "fr": "Niveau de batterie",
+              "it": "Livello batteria",
+              "no": "Batterinivå",
+              "sv": "Batterinivå",
+              "pl": "Poziom baterii",
+              "ru": "Уровень заряда",
+              "ko": "배터리 잔량",
+              "ar": "مستوى البطارية"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ],
+        "id": "set_outlet_battery_limit"
+      },
+      {
+        "title": {
+          "en": "Set the power outlets",
+          "nl": "Stopcontacten instellen",
+          "da": "Indstil stikkontakterne",
+          "de": "Steckdosen einstellen",
+          "es": "Ajustar los enchufes",
+          "fr": "Régler les prises",
+          "it": "Imposta le prese",
+          "no": "Still inn stikkontaktene",
+          "sv": "Ställ in eluttagen",
+          "pl": "Ustaw gniazdka",
+          "ru": "Настроить розетки",
+          "ko": "전원 콘센트 설정",
+          "ar": "ضبط المقابس"
+        },
+        "titleFormatted": {
+          "en": "Set the outlets of [[device]] to [[outlets]]",
+          "nl": "Stel de stopcontacten van [[device]] in op [[outlets]]",
+          "da": "Indstil stikkontakterne i [[device]] til [[outlets]]",
+          "de": "Steckdosen von [[device]] auf [[outlets]] setzen",
+          "es": "Ajustar los enchufes de [[device]] a [[outlets]]",
+          "fr": "Régler les prises de [[device]] sur [[outlets]]",
+          "it": "Imposta le prese di [[device]] su [[outlets]]",
+          "no": "Still inn stikkontaktene i [[device]] til [[outlets]]",
+          "sv": "Ställ in eluttagen i [[device]] till [[outlets]]",
+          "pl": "Ustaw gniazdka [[device]] na [[outlets]]",
+          "ru": "Розетки [[device]]: [[outlets]]",
+          "ko": "[[device]]의 콘센트를 [[outlets]](으)로 설정",
+          "ar": "ضبط مقابس [[device]] على [[outlets]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "outlets",
+            "title": {
+              "en": "Outlets",
+              "nl": "Stopcontacten",
+              "da": "Stikkontakter",
+              "de": "Steckdosen",
+              "es": "Enchufes",
+              "fr": "Prises",
+              "it": "Prese",
+              "no": "Stikkontakter",
+              "sv": "Eluttag",
+              "pl": "Gniazdka",
+              "ru": "Розетки",
+              "ko": "콘센트",
+              "ar": "المقابس"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              },
+              {
+                "id": "cabin",
+                "label": {
+                  "en": "Cabin",
+                  "nl": "Cabine",
+                  "da": "Kabine",
+                  "de": "Innenraum",
+                  "es": "Habitáculo",
+                  "fr": "Habitacle",
+                  "it": "Abitacolo",
+                  "no": "Kupé",
+                  "sv": "Kupé",
+                  "pl": "Kabina",
+                  "ru": "Салон",
+                  "ko": "실내",
+                  "ar": "المقصورة"
+                }
+              },
+              {
+                "id": "cabin_and_bed",
+                "label": {
+                  "en": "Cabin and bed",
+                  "nl": "Cabine en laadbak",
+                  "da": "Kabine og lad",
+                  "de": "Innenraum und Ladefläche",
+                  "es": "Habitáculo y caja",
+                  "fr": "Habitacle et benne",
+                  "it": "Abitacolo e cassone",
+                  "no": "Kupé og lasteplan",
+                  "sv": "Kupé och flak",
+                  "pl": "Kabina i skrzynia",
+                  "ru": "Салон и кузов",
+                  "ko": "실내 및 적재함",
+                  "ar": "المقصورة والصندوق"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_outlets"
+      },
+      {
+        "title": {
+          "en": "Set the power feed",
+          "nl": "Stroomvoeding instellen",
+          "da": "Indstil strømforsyningen",
+          "de": "Stromversorgung einstellen",
+          "es": "Ajustar la alimentación auxiliar",
+          "fr": "Régler l'alimentation auxiliaire",
+          "it": "Imposta l'alimentazione ausiliaria",
+          "no": "Still inn strømforsyningen",
+          "sv": "Ställ in strömmatningen",
+          "pl": "Ustaw zasilanie pomocnicze",
+          "ru": "Настроить линии питания",
+          "ko": "전원 공급 설정",
+          "ar": "ضبط التغذية الكهربائية"
+        },
+        "titleFormatted": {
+          "en": "Set the power feed of [[device]] to [[feed]]",
+          "nl": "Stel de stroomvoeding van [[device]] in op [[feed]]",
+          "da": "Indstil strømforsyningen i [[device]] til [[feed]]",
+          "de": "Stromversorgung von [[device]] auf [[feed]] setzen",
+          "es": "Ajustar la alimentación auxiliar de [[device]] a [[feed]]",
+          "fr": "Régler l'alimentation auxiliaire de [[device]] sur [[feed]]",
+          "it": "Imposta l'alimentazione ausiliaria di [[device]] su [[feed]]",
+          "no": "Still inn strømforsyningen i [[device]] til [[feed]]",
+          "sv": "Ställ in strömmatningen i [[device]] till [[feed]]",
+          "pl": "Ustaw zasilanie pomocnicze [[device]] na [[feed]]",
+          "ru": "Линии питания [[device]]: [[feed]]",
+          "ko": "[[device]]의 전원 공급을 [[feed]](으)로 설정",
+          "ar": "ضبط التغذية الكهربائية في [[device]] على [[feed]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "feed",
+            "title": {
+              "en": "Power feed",
+              "nl": "Stroomvoeding",
+              "da": "Strømforsyning",
+              "de": "Stromversorgung",
+              "es": "Alimentación",
+              "fr": "Alimentation",
+              "it": "Alimentazione",
+              "no": "Strømforsyning",
+              "sv": "Strömmatning",
+              "pl": "Zasilanie",
+              "ru": "Питание",
+              "ko": "전원 공급",
+              "ar": "التغذية الكهربائية"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              },
+              {
+                "id": "feed_1",
+                "label": {
+                  "en": "Feed 1",
+                  "nl": "Voeding 1",
+                  "da": "Forsyning 1",
+                  "de": "Versorgung 1",
+                  "es": "Línea 1",
+                  "fr": "Ligne 1",
+                  "it": "Linea 1",
+                  "no": "Forsyning 1",
+                  "sv": "Matning 1",
+                  "pl": "Linia 1",
+                  "ru": "Линия 1",
+                  "ko": "공급 1",
+                  "ar": "التغذية 1"
+                }
+              },
+              {
+                "id": "feed_2",
+                "label": {
+                  "en": "Feed 2",
+                  "nl": "Voeding 2",
+                  "da": "Forsyning 2",
+                  "de": "Versorgung 2",
+                  "es": "Línea 2",
+                  "fr": "Ligne 2",
+                  "it": "Linea 2",
+                  "no": "Forsyning 2",
+                  "sv": "Matning 2",
+                  "pl": "Linia 2",
+                  "ru": "Линия 2",
+                  "ko": "공급 2",
+                  "ar": "التغذية 2"
+                }
+              },
+              {
+                "id": "feed_1_and_feed_2",
+                "label": {
+                  "en": "Feeds 1 and 2",
+                  "nl": "Voeding 1 en 2",
+                  "da": "Forsyning 1 og 2",
+                  "de": "Versorgung 1 und 2",
+                  "es": "Líneas 1 y 2",
+                  "fr": "Lignes 1 et 2",
+                  "it": "Linee 1 e 2",
+                  "no": "Forsyning 1 og 2",
+                  "sv": "Matning 1 och 2",
+                  "pl": "Linie 1 i 2",
+                  "ru": "Линии 1 и 2",
+                  "ko": "공급 1 및 2",
+                  "ar": "التغذية 1 و2"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_power_feed"
+      },
+      {
+        "title": {
+          "en": "Set the power feed battery limit",
+          "nl": "Batterijlimiet stroomvoeding instellen",
+          "da": "Indstil batterigrænse for strømforsyning",
+          "de": "Batterielimit der Stromversorgung festlegen",
+          "es": "Establecer el límite de batería de la alimentación auxiliar",
+          "fr": "Définir la limite de batterie de l'alimentation auxiliaire",
+          "it": "Imposta il limite batteria dell'alimentazione ausiliaria",
+          "no": "Angi batterigrensen for strømforsyningen",
+          "sv": "Ställ in batterigränsen för strömmatningen",
+          "pl": "Ustaw limit baterii zasilania pomocniczego",
+          "ru": "Задать лимит батареи для линий питания",
+          "ko": "전원 공급 배터리 한도 설정",
+          "ar": "ضبط حد البطارية للتغذية الكهربائية"
+        },
+        "titleFormatted": {
+          "en": "Set the power feed battery limit of [[device]] to [[percentage]]",
+          "nl": "Stel de batterijlimiet voor de stroomvoeding van [[device]] in op [[percentage]]",
+          "da": "Indstil batterigrænsen for strømforsyningen i [[device]] til [[percentage]]",
+          "de": "Batterielimit der Stromversorgung von [[device]] auf [[percentage]] festlegen",
+          "es": "Establecer el límite de batería de la alimentación auxiliar de [[device]] en [[percentage]]",
+          "fr": "Définir la limite de batterie de l'alimentation auxiliaire de [[device]] à [[percentage]]",
+          "it": "Imposta il limite batteria dell'alimentazione ausiliaria di [[device]] a [[percentage]]",
+          "no": "Angi batterigrensen for strømforsyningen i [[device]] til [[percentage]]",
+          "sv": "Ställ in batterigränsen för strömmatningen i [[device]] till [[percentage]]",
+          "pl": "Ustaw limit baterii zasilania pomocniczego [[device]] na [[percentage]]",
+          "ru": "Задать лимит батареи для линий питания [[device]]: [[percentage]]",
+          "ko": "[[device]]의 전원 공급 배터리 한도를 [[percentage]](으)로 설정",
+          "ar": "ضبط حد البطارية للتغذية الكهربائية في [[device]] على [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "da": "Batteriniveau",
+              "de": "Batteriestand",
+              "es": "Nivel de batería",
+              "fr": "Niveau de batterie",
+              "it": "Livello batteria",
+              "no": "Batterinivå",
+              "sv": "Batterinivå",
+              "pl": "Poziom baterii",
+              "ru": "Уровень заряда",
+              "ko": "배터리 잔량",
+              "ar": "مستوى البطارية"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ],
+        "id": "set_power_feed_battery_limit"
+      },
+      {
+        "title": {
+          "en": "Set Powershare",
+          "nl": "Powershare instellen",
+          "da": "Indstil Powershare",
+          "de": "Powershare einstellen",
+          "es": "Ajustar Powershare",
+          "fr": "Régler Powershare",
+          "it": "Imposta Powershare",
+          "no": "Still inn Powershare",
+          "sv": "Ställ in Powershare",
+          "pl": "Ustaw Powershare",
+          "ru": "Настроить Powershare",
+          "ko": "Powershare 설정",
+          "ar": "ضبط Powershare"
+        },
+        "titleFormatted": {
+          "en": "Set Powershare on [[device]] to [[state]]",
+          "nl": "Powershare op [[device]] instellen op [[state]]",
+          "da": "Indstil Powershare på [[device]] til [[state]]",
+          "de": "Powershare auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar Powershare en [[device]] a [[state]]",
+          "fr": "Régler Powershare sur [[device]] sur [[state]]",
+          "it": "Imposta Powershare su [[device]] su [[state]]",
+          "no": "Still inn Powershare på [[device]] til [[state]]",
+          "sv": "Ställ in Powershare på [[device]] till [[state]]",
+          "pl": "Ustaw Powershare w [[device]] na [[state]]",
+          "ru": "Настроить Powershare на [[device]]: [[state]]",
+          "ko": "[[device]]의 Powershare을(를) [[state]](으)로 설정",
+          "ar": "ضبط Powershare على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=powershare_status",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_powershare"
+      },
+      {
+        "title": {
+          "en": "Set the Powershare discharge limit",
+          "nl": "Powershare-ontlaadlimiet instellen",
+          "da": "Indstil afladegrænsen for Powershare",
+          "de": "Powershare-Entladelimit festlegen",
+          "es": "Establecer el límite de descarga de Powershare",
+          "fr": "Définir la limite de décharge Powershare",
+          "it": "Imposta il limite di scarica Powershare",
+          "no": "Angi utladingsgrensen for Powershare",
+          "sv": "Ställ in urladdningsgränsen för Powershare",
+          "pl": "Ustaw limit rozładowania Powershare",
+          "ru": "Задать предел разрядки Powershare",
+          "ko": "Powershare 방전 한도 설정",
+          "ar": "ضبط حد تفريغ Powershare"
+        },
+        "titleFormatted": {
+          "en": "Set the Powershare discharge limit of [[device]] to [[percentage]]",
+          "nl": "Stel de Powershare-ontlaadlimiet van [[device]] in op [[percentage]]",
+          "da": "Indstil afladegrænsen for Powershare i [[device]] til [[percentage]]",
+          "de": "Powershare-Entladelimit von [[device]] auf [[percentage]] festlegen",
+          "es": "Establecer el límite de descarga de Powershare de [[device]] en [[percentage]]",
+          "fr": "Définir la limite de décharge Powershare de [[device]] à [[percentage]]",
+          "it": "Imposta il limite di scarica Powershare di [[device]] a [[percentage]]",
+          "no": "Angi utladingsgrensen for Powershare i [[device]] til [[percentage]]",
+          "sv": "Ställ in urladdningsgränsen för Powershare i [[device]] till [[percentage]]",
+          "pl": "Ustaw limit rozładowania Powershare [[device]] na [[percentage]]",
+          "ru": "Задать предел разрядки Powershare для [[device]]: [[percentage]]",
+          "ko": "[[device]]의 Powershare 방전 한도를 [[percentage]](으)로 설정",
+          "ar": "ضبط حد تفريغ Powershare في [[device]] على [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=powershare_status",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "da": "Batteriniveau",
+              "de": "Batteriestand",
+              "es": "Nivel de batería",
+              "fr": "Niveau de batterie",
+              "it": "Livello batteria",
+              "no": "Batterinivå",
+              "sv": "Batterinivå",
+              "pl": "Poziom baterii",
+              "ru": "Уровень заряда",
+              "ko": "배터리 잔량",
+              "ar": "مستوى البطارية"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ],
+        "id": "set_powershare_discharge_limit"
+      },
+      {
+        "title": {
+          "en": "Set the speed limit",
+          "nl": "Snelheidslimiet instellen",
+          "da": "Indstil hastighedsgrænsen",
+          "de": "Geschwindigkeitslimit festlegen",
+          "es": "Establecer el límite de velocidad",
+          "fr": "Définir la limite de vitesse",
+          "it": "Imposta il limite di velocità",
+          "no": "Angi fartsgrensen",
+          "sv": "Ställ in hastighetsgränsen",
+          "pl": "Ustaw limit prędkości",
+          "ru": "Задать ограничение скорости",
+          "ko": "속도 제한 설정",
+          "ar": "ضبط حد السرعة"
+        },
+        "titleFormatted": {
+          "en": "Set the speed limit of [[device]] to [[speed]] km/h",
+          "nl": "Stel de snelheidslimiet van [[device]] in op [[speed]] km/u",
+          "da": "Indstil hastighedsgrænsen for [[device]] til [[speed]] km/t",
+          "de": "Geschwindigkeitslimit von [[device]] auf [[speed]] km/h festlegen",
+          "es": "Establecer el límite de velocidad de [[device]] en [[speed]] km/h",
+          "fr": "Définir la limite de vitesse de [[device]] à [[speed]] km/h",
+          "it": "Imposta il limite di velocità di [[device]] a [[speed]] km/h",
+          "no": "Angi fartsgrensen for [[device]] til [[speed]] km/t",
+          "sv": "Ställ in hastighetsgränsen för [[device]] till [[speed]] km/h",
+          "pl": "Ustaw limit prędkości [[device]] na [[speed]] km/h",
+          "ru": "Задать ограничение скорости [[device]]: [[speed]] км/ч",
+          "ko": "[[device]]의 속도 제한을 [[speed]] km/h로 설정",
+          "ar": "ضبط حد سرعة [[device]] على [[speed]] كم/س"
+        },
+        "hint": {
+          "en": "Sets the speed for Speed Limit Mode, rounded to a whole mph. Use Activate speed limit to turn the mode on.",
+          "nl": "Stelt de snelheid voor de snelheidslimietmodus in, afgerond op hele mph. Gebruik Snelheidslimiet activeren om de modus aan te zetten.",
+          "da": "Indstiller hastigheden for hastighedsgrænsetilstand, afrundet til hele mph. Brug kortet til at aktivere hastighedsgrænsen for at slå tilstanden til.",
+          "de": "Legt die Geschwindigkeit für den Limit-Modus fest, gerundet auf ganze mph. Schalte den Modus mit der Karte zum Aktivieren des Geschwindigkeitslimits ein.",
+          "es": "Establece la velocidad del modo de límite de velocidad, redondeada a mph enteras. Usa la tarjeta para activar el límite de velocidad para encender el modo.",
+          "fr": "Définit la vitesse du mode limite de vitesse, arrondie au mph entier. Utilisez la carte d'activation de la limite de vitesse pour activer le mode.",
+          "it": "Imposta la velocità della modalità limite di velocità, arrotondata a mph interi. Usa la scheda di attivazione del limite di velocità per attivare la modalità.",
+          "no": "Angir hastigheten for fartsgrensemodus, avrundet til hele mph. Bruk kortet for å aktivere fartsgrensen for å slå på modusen.",
+          "sv": "Ställer in hastigheten för hastighetsgränsläget, avrundad till hela mph. Använd kortet för att aktivera hastighetsgränsen för att slå på läget.",
+          "pl": "Ustawia prędkość trybu limitu prędkości, zaokrągloną do pełnych mph. Aby włączyć tryb, użyj karty aktywacji limitu prędkości.",
+          "ru": "Задаёт скорость для режима ограничения, округляя до целых миль в час. Чтобы включить режим, используйте карточку активации ограничения скорости.",
+          "ko": "속도 제한 모드의 속도를 정수 mph로 반올림하여 설정합니다. 모드를 켜려면 속도 제한 활성화 카드를 사용하세요.",
+          "ar": "يضبط سرعة وضع حد السرعة مقرّبة إلى أقرب ميل في الساعة. استخدم بطاقة تفعيل حد السرعة لتشغيل الوضع."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=measure_speed",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "number",
+            "name": "speed",
+            "title": {
+              "en": "Speed",
+              "nl": "Snelheid",
+              "da": "Hastighed",
+              "de": "Geschwindigkeit",
+              "es": "Velocidad",
+              "fr": "Vitesse",
+              "it": "Velocità",
+              "no": "Hastighet",
+              "sv": "Hastighet",
+              "pl": "Prędkość",
+              "ru": "Скорость",
+              "ko": "속도",
+              "ar": "السرعة"
+            },
+            "min": 80,
+            "max": 193,
+            "step": 1
+          }
+        ],
+        "id": "set_speed_limit"
+      },
+      {
+        "title": {
           "en": "Set steering wheel heater",
           "nl": "Zet stuurwielverwarming aan",
           "da": "Indstil ratvarmer",
@@ -9391,6 +11304,210 @@
       },
       {
         "title": {
+          "en": "Set Tent Mode",
+          "nl": "Tent Mode instellen",
+          "da": "Indstil Tent Mode",
+          "de": "Tent Mode einstellen",
+          "es": "Ajustar Tent Mode",
+          "fr": "Régler Tent Mode",
+          "it": "Imposta Tent Mode",
+          "no": "Still inn Tent Mode",
+          "sv": "Ställ in Tent Mode",
+          "pl": "Ustaw Tent Mode",
+          "ru": "Настроить Tent Mode",
+          "ko": "Tent Mode 설정",
+          "ar": "ضبط Tent Mode"
+        },
+        "titleFormatted": {
+          "en": "Set Tent Mode on [[device]] to [[state]]",
+          "nl": "Tent Mode op [[device]] instellen op [[state]]",
+          "da": "Indstil Tent Mode på [[device]] til [[state]]",
+          "de": "Tent Mode auf [[device]] auf [[state]] setzen",
+          "es": "Ajustar Tent Mode en [[device]] a [[state]]",
+          "fr": "Régler Tent Mode sur [[device]] sur [[state]]",
+          "it": "Imposta Tent Mode su [[device]] su [[state]]",
+          "no": "Still inn Tent Mode på [[device]] til [[state]]",
+          "sv": "Ställ in Tent Mode på [[device]] till [[state]]",
+          "pl": "Ustaw Tent Mode w [[device]] na [[state]]",
+          "ru": "Настроить Tent Mode на [[device]]: [[state]]",
+          "ko": "[[device]]의 Tent Mode을(를) [[state]](으)로 설정",
+          "ar": "ضبط Tent Mode على [[device]] إلى [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=windowcoverings_closed.tonneau",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "da": "Tilstand",
+              "de": "Status",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "no": "Tilstand",
+              "sv": "Läge",
+              "pl": "Stan",
+              "ru": "Состояние",
+              "ko": "상태",
+              "ar": "الحالة"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "da": "Til",
+                  "de": "Ein",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivo",
+                  "no": "På",
+                  "sv": "På",
+                  "pl": "Włączone",
+                  "ru": "Включено",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivo",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выключено",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_tent_mode"
+      },
+      {
+        "title": {
+          "en": "Start a backup event",
+          "nl": "Back-upgebeurtenis starten",
+          "da": "Start en backuphændelse",
+          "de": "Backup-Ereignis starten",
+          "es": "Iniciar un evento de respaldo",
+          "fr": "Démarrer un événement de secours",
+          "it": "Avvia un evento di backup",
+          "no": "Start en reservestrømhendelse",
+          "sv": "Starta en reservkraftshändelse",
+          "pl": "Rozpocznij zdarzenie zasilania awaryjnego",
+          "ru": "Запустить событие резервирования",
+          "ko": "백업 이벤트 시작",
+          "ar": "بدء حدث نسخ احتياطي للطاقة"
+        },
+        "titleFormatted": {
+          "en": "Start a backup event on [[device]] for [[duration]] minutes",
+          "nl": "Start een back-upgebeurtenis op [[device]] van [[duration]] minuten",
+          "da": "Start en backuphændelse på [[device]] i [[duration]] minutter",
+          "de": "Backup-Ereignis auf [[device]] für [[duration]] Minuten starten",
+          "es": "Iniciar un evento de respaldo en [[device]] durante [[duration]] minutos",
+          "fr": "Démarrer un événement de secours sur [[device]] pendant [[duration]] minutes",
+          "it": "Avvia un evento di backup su [[device]] per [[duration]] minuti",
+          "no": "Start en reservestrømhendelse på [[device]] i [[duration]] minutter",
+          "sv": "Starta en reservkraftshändelse på [[device]] i [[duration]] minuter",
+          "pl": "Rozpocznij zdarzenie zasilania awaryjnego w [[device]] na [[duration]] min",
+          "ru": "Запустить событие резервирования на [[device]] на [[duration]] мин",
+          "ko": "[[device]]에서 [[duration]]분 동안 백업 이벤트 시작",
+          "ar": "بدء حدث نسخ احتياطي للطاقة على [[device]] لمدة [[duration]] دقيقة"
+        },
+        "hint": {
+          "en": "Puts the Powerwall in backup mode from now for this long, for example before a storm.",
+          "nl": "Zet de Powerwall vanaf nu zo lang in de back-upmodus, bijvoorbeeld voor een storm.",
+          "da": "Sætter Powerwall i backuptilstand fra nu af i så lang tid, for eksempel før en storm.",
+          "de": "Versetzt die Powerwall ab jetzt für diese Dauer in den Backup-Modus, zum Beispiel vor einem Sturm.",
+          "es": "Pone el Powerwall en modo de respaldo desde ahora y durante este tiempo, por ejemplo antes de una tormenta.",
+          "fr": "Met le Powerwall en mode secours dès maintenant pendant cette durée, par exemple avant une tempête.",
+          "it": "Mette il Powerwall in modalità backup da adesso per questo tempo, per esempio prima di un temporale.",
+          "no": "Setter Powerwall i reservemodus fra nå av så lenge, for eksempel før en storm.",
+          "sv": "Sätter Powerwall i reservläge från och med nu så länge, till exempel före en storm.",
+          "pl": "Przełącza Powerwall w tryb zasilania awaryjnego od teraz na ten czas, na przykład przed burzą.",
+          "ru": "Переводит Powerwall в режим резервирования с этого момента на указанное время, например перед бурей.",
+          "ko": "지금부터 이 시간 동안 Powerwall을 백업 모드로 둡니다. 예: 폭풍이 오기 전.",
+          "ar": "يضع Powerwall في وضع الاحتياطي من الآن طوال هذه المدة، مثلاً قبل عاصفة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=battery_dispatch",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "number",
+            "name": "duration",
+            "title": {
+              "en": "Duration in minutes",
+              "nl": "Duur in minuten",
+              "da": "Varighed i minutter",
+              "de": "Dauer in Minuten",
+              "es": "Duración en minutos",
+              "fr": "Durée en minutes",
+              "it": "Durata in minuti",
+              "no": "Varighet i minutter",
+              "sv": "Varaktighet i minuter",
+              "pl": "Czas trwania w minutach",
+              "ru": "Длительность в минутах",
+              "ko": "지속 시간(분)",
+              "ar": "المدة بالدقائق"
+            },
+            "min": 1,
+            "max": 10080,
+            "step": 1
+          }
+        ],
+        "id": "start_backup_event"
+      },
+      {
+        "title": {
           "en": "Start charging"
         },
         "titleFormatted": {
@@ -9407,6 +11524,117 @@
           }
         ],
         "id": "start_charging"
+      },
+      {
+        "title": {
+          "en": "Start a light show",
+          "nl": "Lichtshow starten",
+          "da": "Start et lysshow",
+          "de": "Lichtshow starten",
+          "es": "Iniciar un espectáculo de luces",
+          "fr": "Lancer un spectacle de lumière",
+          "it": "Avvia uno spettacolo di luci",
+          "no": "Start et lysshow",
+          "sv": "Starta en ljusshow",
+          "pl": "Uruchom pokaz świateł",
+          "ru": "Запустить световое шоу",
+          "ko": "라이트 쇼 시작",
+          "ar": "بدء عرض ضوئي"
+        },
+        "titleFormatted": {
+          "en": "Start light show [[show]] on [[device]], move doors and windows: [[dance]]",
+          "nl": "Start lichtshow [[show]] op [[device]], deuren en ramen bewegen: [[dance]]",
+          "da": "Start lysshow [[show]] på [[device]], bevæg døre og vinduer: [[dance]]",
+          "de": "Lichtshow [[show]] auf [[device]] starten, Türen und Fenster bewegen: [[dance]]",
+          "es": "Iniciar el espectáculo de luces [[show]] en [[device]], mover puertas y ventanas: [[dance]]",
+          "fr": "Lancer le spectacle de lumière [[show]] sur [[device]], bouger portes et vitres : [[dance]]",
+          "it": "Avvia lo spettacolo di luci [[show]] su [[device]], muovi porte e finestrini: [[dance]]",
+          "no": "Start lysshow [[show]] på [[device]], beveg dører og vinduer: [[dance]]",
+          "sv": "Starta ljusshow [[show]] på [[device]], rör dörrar och fönster: [[dance]]",
+          "pl": "Uruchom pokaz świateł [[show]] w [[device]], ruch drzwi i szyb: [[dance]]",
+          "ru": "Запустить световое шоу [[show]] на [[device]], двигать двери и окна: [[dance]]",
+          "ko": "[[device]]에서 라이트 쇼 [[show]] 시작, 도어 및 창문 움직임: [[dance]]",
+          "ar": "بدء العرض الضوئي [[show]] على [[device]]، تحريك الأبواب والنوافذ: [[dance]]"
+        },
+        "hint": {
+          "en": "The number is the show's place in the car's own Light Show list. If the wrong show plays, try the next number. Park the car first, and keep people and objects clear if doors and windows move.",
+          "nl": "Het nummer is de plaats van de show in de lichtshowlijst van de auto. Speelt de verkeerde show, probeer dan het volgende nummer. Parkeer de auto eerst en houd mensen en voorwerpen uit de buurt als deuren en ramen bewegen.",
+          "da": "Nummeret er showets plads på bilens egen lysshowliste. Afspilles det forkerte show, så prøv næste nummer. Parkér bilen først, og hold personer og genstande væk, hvis døre og vinduer bevæger sig.",
+          "de": "Die Nummer ist der Platz der Show in der Lichtshow-Liste des Autos. Läuft die falsche Show, versuche die nächste Nummer. Parke das Auto zuerst und halte Personen und Gegenstände fern, wenn sich Türen und Fenster bewegen.",
+          "es": "El número es la posición del espectáculo en la lista del coche. Si se reproduce otro, prueba el número siguiente. Aparca antes el coche y mantén alejadas a las personas y los objetos si se mueven puertas y ventanas.",
+          "fr": "Le numéro est la place du spectacle dans la liste de la voiture. Si le mauvais spectacle se lance, essayez le numéro suivant. Garez d'abord la voiture et éloignez personnes et objets si les portes et les vitres bougent.",
+          "it": "Il numero è la posizione dello spettacolo nell'elenco dell'auto. Se parte quello sbagliato, prova il numero successivo. Parcheggia prima l'auto e tieni lontane persone e oggetti se porte e finestrini si muovono.",
+          "no": "Nummeret er showets plass i bilens egen lysshowliste. Spilles feil show av, prøv neste nummer. Parker bilen først, og hold personer og gjenstander unna hvis dører og vinduer beveger seg.",
+          "sv": "Numret är showens plats i bilens egen ljusshowlista. Spelas fel show, prova nästa nummer. Parkera bilen först och håll personer och föremål borta om dörrar och fönster rör sig.",
+          "pl": "Numer to miejsce pokazu na liście pokazów w samochodzie. Jeśli odtworzy się inny pokaz, spróbuj następnego numeru. Najpierw zaparkuj samochód i odsuń ludzi oraz przedmioty, jeśli drzwi i szyby mają się poruszać.",
+          "ru": "Номер — это место шоу в списке автомобиля. Если запустилось другое шоу, попробуйте следующий номер. Сначала припаркуйте автомобиль и уберите людей и предметы, если двери и окна будут двигаться.",
+          "ko": "번호는 차량의 라이트 쇼 목록에서 쇼의 순서입니다. 다른 쇼가 재생되면 다음 번호를 시도하세요. 먼저 차량을 주차하고, 도어와 창문이 움직이면 사람과 물건을 멀리하세요.",
+          "ar": "الرقم هو موضع العرض في قائمة العروض الضوئية في السيارة. إذا عُرض عرض آخر فجرّب الرقم التالي. أوقف السيارة أولاً وأبعد الأشخاص والأشياء إذا كانت الأبواب والنوافذ ستتحرك."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          },
+          {
+            "type": "number",
+            "name": "show",
+            "title": {
+              "en": "Show number",
+              "nl": "Shownummer",
+              "da": "Shownummer",
+              "de": "Shownummer",
+              "es": "Número de espectáculo",
+              "fr": "Numéro du spectacle",
+              "it": "Numero dello spettacolo",
+              "no": "Shownummer",
+              "sv": "Shownummer",
+              "pl": "Numer pokazu",
+              "ru": "Номер шоу",
+              "ko": "쇼 번호",
+              "ar": "رقم العرض"
+            },
+            "min": 0,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "checkbox",
+            "name": "dance",
+            "title": {
+              "en": "Move doors and windows",
+              "nl": "Deuren en ramen bewegen",
+              "da": "Bevæg døre og vinduer",
+              "de": "Türen und Fenster bewegen",
+              "es": "Mover puertas y ventanas",
+              "fr": "Bouger portes et vitres",
+              "it": "Muovi porte e finestrini",
+              "no": "Beveg dører og vinduer",
+              "sv": "Rör dörrar och fönster",
+              "pl": "Ruch drzwi i szyb",
+              "ru": "Двигать двери и окна",
+              "ko": "도어 및 창문 움직임",
+              "ar": "تحريك الأبواب والنوافذ"
+            }
+          }
+        ],
+        "id": "start_light_show"
       },
       {
         "title": {
@@ -9496,6 +11724,61 @@
           }
         ],
         "id": "stop_charging"
+      },
+      {
+        "title": {
+          "en": "Stop the light show",
+          "nl": "Lichtshow stoppen",
+          "da": "Stop lysshowet",
+          "de": "Lichtshow stoppen",
+          "es": "Detener el espectáculo de luces",
+          "fr": "Arrêter le spectacle de lumière",
+          "it": "Ferma lo spettacolo di luci",
+          "no": "Stopp lysshowet",
+          "sv": "Stoppa ljusshowen",
+          "pl": "Zatrzymaj pokaz świateł",
+          "ru": "Остановить световое шоу",
+          "ko": "라이트 쇼 중지",
+          "ar": "إيقاف العرض الضوئي"
+        },
+        "titleFormatted": {
+          "en": "Stop the light show on [[device]]",
+          "nl": "Stop de lichtshow op [[device]]",
+          "da": "Stop lysshowet på [[device]]",
+          "de": "Lichtshow auf [[device]] stoppen",
+          "es": "Detener el espectáculo de luces en [[device]]",
+          "fr": "Arrêter le spectacle de lumière sur [[device]]",
+          "it": "Ferma lo spettacolo di luci su [[device]]",
+          "no": "Stopp lysshowet på [[device]]",
+          "sv": "Stoppa ljusshowen på [[device]]",
+          "pl": "Zatrzymaj pokaz świateł w [[device]]",
+          "ru": "Остановить световое шоу на [[device]]",
+          "ko": "[[device]]에서 라이트 쇼 중지",
+          "ar": "إيقاف العرض الضوئي على [[device]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "capabilities=signed_commands",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "no": "Enhet",
+              "sv": "Enhet",
+              "pl": "Urządzenie",
+              "ru": "Устройство",
+              "ko": "장치",
+              "ar": "الجهاز"
+            }
+          }
+        ],
+        "id": "stop_light_show"
       },
       {
         "title": {
@@ -11740,6 +14023,9 @@
         "measure_temperature.module_min",
         "driver_seat_occupied",
         "alarm_generic.driver_unbuckled",
+        "signed_commands",
+        "dashcam_clip",
+        "lightbar",
         "measure_latitude",
         "measure_longitude",
         "measure_distance.home"
@@ -13583,6 +15869,28 @@
         }
       ]
     },
+    "dashcam_clip": {
+      "type": "boolean",
+      "title": {
+        "en": "Dashcam clips",
+        "nl": "Dashcamclips",
+        "da": "Dashcamklip",
+        "de": "Dashcam-Clips",
+        "es": "Clips de la dashcam",
+        "fr": "Clips de la dashcam",
+        "it": "Clip della dashcam",
+        "no": "Dashcamklipp",
+        "sv": "Dashcamklipp",
+        "pl": "Nagrania z kamery",
+        "ru": "Записи видеорегистратора",
+        "ko": "대시캠 클립",
+        "ar": "مقاطع كاميرا السيارة"
+      },
+      "getable": false,
+      "setable": false,
+      "uiComponent": null,
+      "insights": false
+    },
     "driver_seat_occupied": {
       "type": "boolean",
       "title": {
@@ -13883,6 +16191,28 @@
           }
         }
       ]
+    },
+    "lightbar": {
+      "type": "boolean",
+      "title": {
+        "en": "Light bar",
+        "nl": "Lichtbalk",
+        "da": "Lysbjælke",
+        "de": "Lichtleiste",
+        "es": "Barra de luces",
+        "fr": "Barre lumineuse",
+        "it": "Barra luminosa",
+        "no": "Lysbjelke",
+        "sv": "Ljusramp",
+        "pl": "Belka świetlna",
+        "ru": "Световая балка",
+        "ko": "라이트 바",
+        "ar": "شريط الإضاءة"
+      },
+      "getable": false,
+      "setable": false,
+      "uiComponent": null,
+      "insights": false
     },
     "measure_latitude": {
       "type": "number",
@@ -14857,6 +17187,28 @@
           }
         }
       ]
+    },
+    "signed_commands": {
+      "type": "boolean",
+      "title": {
+        "en": "Signed commands",
+        "nl": "Ondertekende opdrachten",
+        "da": "Signerede kommandoer",
+        "de": "Signierte Befehle",
+        "es": "Comandos firmados",
+        "fr": "Commandes signées",
+        "it": "Comandi firmati",
+        "no": "Signerte kommandoer",
+        "sv": "Signerade kommandon",
+        "pl": "Podpisane polecenia",
+        "ru": "Подписанные команды",
+        "ko": "서명된 명령",
+        "ar": "أوامر موقّعة"
+      },
+      "getable": false,
+      "setable": false,
+      "uiComponent": null,
+      "insights": false
     },
     "software_update_progress": {
       "icon": "/assets/capabilities/software_update_progress.svg",

@@ -347,3 +347,18 @@ test("the go off-grid and reconnect cards ask the Gateway to open and close the 
 
   assert.deepEqual(calls, [true, false]);
 });
+
+// Intent: each command Homey lacked gets a Flow card that sends what the card says.
+test("the backup event card sends its minutes as seconds, and cancel sends nothing else", async () => {
+  const { actionListeners } = createAppStub();
+  const calls: unknown[][] = [];
+  const device = {
+    flowStartBackupEvent: async (...args: unknown[]) => { calls.push(["start", ...args]); },
+    flowCancelBackupEvent: async (...args: unknown[]) => { calls.push(["cancel", ...args]); },
+  };
+
+  await actionListeners["start_backup_event"]({ device, duration: 90 });
+  await actionListeners["cancel_backup_event"]({ device });
+
+  assert.deepEqual(calls, [["start", 5400], ["cancel"]]);
+});

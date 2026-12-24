@@ -1,0 +1,69 @@
+{
+  "title": {
+    "en": "Save a dashcam clip",
+    "nl": "Dashcamclip opslaan",
+    "da": "Gem et dashcamklip",
+    "de": "Dashcam-Clip speichern",
+    "es": "Guardar un clip de la dashcam",
+    "fr": "Enregistrer un clip de la dashcam",
+    "it": "Salva un clip della dashcam",
+    "no": "Lagre et dashcamklipp",
+    "sv": "Spara ett dashcamklipp",
+    "pl": "Zapisz nagranie z kamery",
+    "ru": "Сохранить запись видеорегистратора",
+    "ko": "대시캠 클립 저장",
+    "ar": "حفظ مقطع من كاميرا السيارة"
+  },
+  "titleFormatted": {
+    "en": "Save a dashcam clip on [[device]]",
+    "nl": "Sla een dashcamclip op in [[device]]",
+    "da": "Gem et dashcamklip på [[device]]",
+    "de": "Dashcam-Clip auf [[device]] speichern",
+    "es": "Guardar un clip de la dashcam en [[device]]",
+    "fr": "Enregistrer un clip de la dashcam sur [[device]]",
+    "it": "Salva un clip della dashcam su [[device]]",
+    "no": "Lagre et dashcamklipp på [[device]]",
+    "sv": "Spara ett dashcamklipp på [[device]]",
+    "pl": "Zapisz nagranie z kamery w [[device]]",
+    "ru": "Сохранить запись видеорегистратора на [[device]]",
+    "ko": "[[device]]에서 대시캠 클립 저장",
+    "ar": "حفظ مقطع من كاميرا [[device]]"
+  },
+  "hint": {
+    "en": "Saves the last 10 minutes to the car's USB drive.",
+    "nl": "Slaat de laatste 10 minuten op de USB-stick van de auto op.",
+    "da": "Gemmer de seneste 10 minutter på bilens USB-drev.",
+    "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Autos.",
+    "es": "Guarda los últimos 10 minutos en la unidad USB del coche.",
+    "fr": "Enregistre les 10 dernières minutes sur la clé USB de la voiture.",
+    "it": "Salva gli ultimi 10 minuti sull'unità USB dell'auto.",
+    "no": "Lagrer de siste 10 minuttene på bilens USB-enhet.",
+    "sv": "Sparar de senaste 10 minuterna på bilens USB-enhet.",
+    "pl": "Zapisuje ostatnie 10 minut na pendrivie w samochodzie.",
+    "ru": "Сохраняет последние 10 минут на USB-накопитель автомобиля.",
+    "ko": "최근 10분을 차량의 USB 드라이브에 저장합니다.",
+    "ar": "يحفظ آخر 10 دقائق على وحدة USB في السيارة."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=dashcam_clip",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    }
+  ]
+}

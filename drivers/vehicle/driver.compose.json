@@ -123,6 +123,9 @@
     "measure_temperature.module_min",
     "driver_seat_occupied",
     "alarm_generic.driver_unbuckled",
+    "signed_commands",
+    "dashcam_clip",
+    "lightbar",
     "measure_latitude",
     "measure_longitude",
     "measure_distance.home"

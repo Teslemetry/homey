@@ -1,0 +1,103 @@
+{
+  "title": {
+    "en": "Play a video",
+    "nl": "Video afspelen",
+    "da": "Afspil en video",
+    "de": "Video abspielen",
+    "es": "Reproducir un vídeo",
+    "fr": "Lire une vidéo",
+    "it": "Riproduci un video",
+    "no": "Spill av en video",
+    "sv": "Spela en video",
+    "pl": "Odtwórz film",
+    "ru": "Воспроизвести видео",
+    "ko": "동영상 재생",
+    "ar": "تشغيل فيديو"
+  },
+  "titleFormatted": {
+    "en": "Play [[url]] on the screen of [[device]]",
+    "nl": "Speel [[url]] af op het scherm van [[device]]",
+    "da": "Afspil [[url]] på skærmen i [[device]]",
+    "de": "[[url]] auf dem Bildschirm von [[device]] abspielen",
+    "es": "Reproducir [[url]] en la pantalla de [[device]]",
+    "fr": "Lire [[url]] sur l'écran de [[device]]",
+    "it": "Riproduci [[url]] sullo schermo di [[device]]",
+    "no": "Spill av [[url]] på skjermen i [[device]]",
+    "sv": "Spela [[url]] på skärmen i [[device]]",
+    "pl": "Odtwórz [[url]] na ekranie [[device]]",
+    "ru": "Воспроизвести [[url]] на экране [[device]]",
+    "ko": "[[device]] 화면에서 [[url]] 재생",
+    "ar": "تشغيل [[url]] على شاشة [[device]]"
+  },
+  "hint": {
+    "en": "Works with links from video services the car supports, such as YouTube and Netflix.",
+    "nl": "Werkt met links van videodiensten die de auto ondersteunt, zoals YouTube en Netflix.",
+    "da": "Virker med links fra videotjenester, som bilen understøtter, f.eks. YouTube og Netflix.",
+    "de": "Funktioniert mit Links von Videodiensten, die das Auto unterstützt, etwa YouTube und Netflix.",
+    "es": "Funciona con enlaces de servicios de vídeo compatibles con el coche, como YouTube y Netflix.",
+    "fr": "Fonctionne avec les liens des services vidéo pris en charge par la voiture, comme YouTube et Netflix.",
+    "it": "Funziona con i link dei servizi video supportati dall'auto, come YouTube e Netflix.",
+    "no": "Fungerer med lenker fra videotjenester bilen støtter, som YouTube og Netflix.",
+    "sv": "Fungerar med länkar från videotjänster som bilen stöder, som YouTube och Netflix.",
+    "pl": "Działa z linkami z serwisów wideo obsługiwanych przez samochód, takich jak YouTube i Netflix.",
+    "ru": "Работает со ссылками видеосервисов, которые поддерживает автомобиль, например YouTube и Netflix.",
+    "ko": "YouTube, Netflix 등 차량이 지원하는 동영상 서비스의 링크로 작동합니다.",
+    "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها السيارة، مثل YouTube وNetflix."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=signed_commands",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "text",
+      "name": "url",
+      "title": {
+        "en": "Video link",
+        "nl": "Videolink",
+        "da": "Videolink",
+        "de": "Videolink",
+        "es": "Enlace del vídeo",
+        "fr": "Lien de la vidéo",
+        "it": "Link del video",
+        "no": "Videolenke",
+        "sv": "Videolänk",
+        "pl": "Link do filmu",
+        "ru": "Ссылка на видео",
+        "ko": "동영상 링크",
+        "ar": "رابط الفيديو"
+      },
+      "placeholder": {
+        "en": "https://www.youtube.com/watch?v=...",
+        "nl": "https://www.youtube.com/watch?v=...",
+        "da": "https://www.youtube.com/watch?v=...",
+        "de": "https://www.youtube.com/watch?v=...",
+        "es": "https://www.youtube.com/watch?v=...",
+        "fr": "https://www.youtube.com/watch?v=...",
+        "it": "https://www.youtube.com/watch?v=...",
+        "no": "https://www.youtube.com/watch?v=...",
+        "sv": "https://www.youtube.com/watch?v=...",
+        "pl": "https://www.youtube.com/watch?v=...",
+        "ru": "https://www.youtube.com/watch?v=...",
+        "ko": "https://www.youtube.com/watch?v=...",
+        "ar": "https://www.youtube.com/watch?v=..."
+      }
+    }
+  ]
+}

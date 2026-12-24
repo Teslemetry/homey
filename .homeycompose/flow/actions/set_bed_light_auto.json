@@ -1,0 +1,111 @@
+{
+  "title": {
+    "en": "Set automatic bed lights",
+    "nl": "Automatische laadbakverlichting instellen",
+    "da": "Indstil automatisk ladlys",
+    "de": "Automatische Ladeflächenbeleuchtung einstellen",
+    "es": "Ajustar las luces automáticas de la caja",
+    "fr": "Régler l'éclairage automatique de la benne",
+    "it": "Imposta le luci automatiche del cassone",
+    "no": "Still inn automatisk lasteplanlys",
+    "sv": "Ställ in automatisk flakbelysning",
+    "pl": "Ustaw automatyczne oświetlenie skrzyni",
+    "ru": "Настроить автоматическую подсветку кузова",
+    "ko": "자동 적재함 조명 설정",
+    "ar": "ضبط إضاءة الصندوق التلقائية"
+  },
+  "titleFormatted": {
+    "en": "Set automatic bed lights on [[device]] to [[state]]",
+    "nl": "Automatische laadbakverlichting op [[device]] instellen op [[state]]",
+    "da": "Indstil automatisk ladlys på [[device]] til [[state]]",
+    "de": "Automatische Ladeflächenbeleuchtung auf [[device]] auf [[state]] setzen",
+    "es": "Ajustar las luces automáticas de la caja en [[device]] a [[state]]",
+    "fr": "Régler l'éclairage automatique de la benne sur [[device]] sur [[state]]",
+    "it": "Imposta le luci automatiche del cassone su [[device]] su [[state]]",
+    "no": "Still inn automatisk lasteplanlys på [[device]] til [[state]]",
+    "sv": "Ställ in automatisk flakbelysning på [[device]] till [[state]]",
+    "pl": "Ustaw automatyczne oświetlenie skrzyni w [[device]] na [[state]]",
+    "ru": "Настроить автоматическую подсветку кузова на [[device]]: [[state]]",
+    "ko": "[[device]]의 자동 적재함 조명을(를) [[state]](으)로 설정",
+    "ar": "ضبط إضاءة الصندوق التلقائية على [[device]] إلى [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=windowcoverings_closed.tonneau",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Status",
+        "da": "Tilstand",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "da": "Til",
+            "de": "Ein",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivo",
+            "no": "På",
+            "sv": "På",
+            "pl": "Włączone",
+            "ru": "Включено",
+            "ko": "켜기",
+            "ar": "تشغيل"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        }
+      ]
+    }
+  ]
+}

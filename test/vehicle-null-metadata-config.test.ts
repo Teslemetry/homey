@@ -40,6 +40,8 @@ const METADATA_GATED = [
   "seat_heater.rear_center",
   "windowcoverings_closed.sunroof",
   "cop_temperature_limit",
+  "dashcam_clip",
+  "signed_commands",
 ];
 
 function createStream() {
@@ -56,6 +58,7 @@ function createStream() {
 function createDevice(
   config: Record<string, unknown>,
   existing: string[] = vehicleManifest.capabilities,
+  { vin = VIN, fleet }: { vin?: string; fleet?: Record<string, unknown> } = {},
 ) {
   const stream = createStream();
   const capabilities: Record<string, unknown> = Object.fromEntries(
@@ -64,15 +67,15 @@ function createDevice(
   const removed: string[] = [];
   const options: Array<[string, Record<string, unknown>]> = [];
   const vehicle = {
-    vin: VIN,
+    vin,
     name: "Sonic",
     api: {},
-    sse: stream.getVehicle(VIN),
-    metadata: { access: true, fleet_telemetry: "1.0", polling: false, config },
+    sse: stream.getVehicle(vin),
+    metadata: { access: true, fleet_telemetry: "1.0", polling: false, config, fleet },
   };
   const stub = Object.assign(new VehicleDevice(), {
     homey: {
-      app: { products: { vehicles: { [VIN]: vehicle } }, isReady: () => true },
+      app: { products: { vehicles: { [vin]: vehicle } }, isReady: () => true },
       __: (k: string) => k,
       flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
       geolocation: {
@@ -81,7 +84,7 @@ function createDevice(
       },
     },
     driver: { manifest: vehicleManifest, getDevices: () => [] as unknown[] },
-    getData: () => ({ vin: VIN }),
+    getData: () => ({ vin }),
     getName: () => "Sonic",
     getCapabilities: () => Object.keys(capabilities),
     getCapabilityValue: (c: string) => capabilities[c],
@@ -108,7 +111,7 @@ function createDevice(
   stub.driver.getDevices = () => [stub];
 
   const dispatch = async (data: Record<string, unknown>) => {
-    stream._dispatch({ createdAt: new Date().toISOString(), vin: VIN, data });
+    stream._dispatch({ createdAt: new Date().toISOString(), vin, data });
     await new Promise((r) => setImmediate(r));
   };
   return { stub, capabilities, removed, options, dispatch };
@@ -265,4 +268,40 @@ test("pairing with an all-null config writes no setable:null and adds no metadat
   for (const cap of METADATA_GATED) {
     assert.ok(!candidate.capabilities.includes(cap), cap);
   }
+});
+
+// Intent: a car paired before the command cards existed gets them as soon as its support is known.
+test("a car already paired gains the cards its metadata supports when its products arrive", async () => {
+  const { stub, capabilities } = createDevice(
+    { ...NULL_CONFIG, dashcam_clip_save_supported: true },
+    [],
+    { fleet: { vehicle_command_protocol_required: true } },
+  );
+  const { app } = stub.homey;
+  const { products } = app;
+  app.products = undefined as never;
+  await stub.onInit();
+  assert.ok(!("dashcam_clip" in capabilities) && !("signed_commands" in capabilities));
+
+  app.products = products;
+  stub.rebindProduct();
+  await new Promise((r) => setImmediate(r));
+
+  assert.ok("dashcam_clip" in capabilities);
+  assert.ok("signed_commands" in capabilities);
+});
+
+test("a Cybertruck gains the light bar when it reports one and loses it when it reports none", async () => {
+  const { stub, capabilities, dispatch } = createDevice(NULL_CONFIG, [], { vin: "7G2CEHED0RA000001" });
+  await stub.onInit();
+  assert.ok(!("lightbar" in capabilities), "not reported yet");
+
+  await dispatch({ OffroadLightbarPresent: true });
+  assert.ok("lightbar" in capabilities);
+
+  await dispatch({ OffroadLightbarPresent: null });
+  assert.ok("lightbar" in capabilities, "an unknown report changes nothing");
+
+  await dispatch({ OffroadLightbarPresent: false });
+  assert.ok(!("lightbar" in capabilities));
 });

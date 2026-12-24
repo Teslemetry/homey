@@ -26,6 +26,36 @@ const SSE_DATA_EVENTS = ['state', 'data', 'connectivity', 'live_status'] as cons
 
 const METERS_PER_SECOND_TO_KMH = 3.6;
 
+interface CustomCommandArgs {
+  state: string;
+  light: string;
+  outlets: string;
+  feed: string;
+  percentage: number;
+}
+
+/** Each card that sends a command the SDK's vehicle client has no method for: its command and body. */
+const CUSTOM_COMMAND_CARDS: Record<
+  string,
+  (args: CustomCommandArgs) => [command: string, body: Record<string, unknown>]
+> = {
+  set_low_power_mode: ({ state }) => ['set_low_power_mode', { on: state === 'on' }],
+  set_keep_accessory_power: ({ state }) => ['set_keep_accessory_power_mode', { on: state === 'on' }],
+  set_air_recirculation: ({ state }) => ['hvac_recirculation', { on: state === 'on' }],
+  set_lightbar: ({ light, state }) => [
+    light === 'ditch' ? 'set_lightbar_ditch' : 'set_lightbar_middle',
+    { on: state === 'on' },
+  ],
+  set_outlets: ({ outlets }) => ['set_outlets', { outlet_request: outlets }],
+  set_outlet_battery_limit: ({ percentage }) => ['set_outlet_soc_limit', { percent: percentage }],
+  set_power_feed: ({ feed }) => ['set_power_feed', { power_feed_request: feed }],
+  set_power_feed_battery_limit: ({ percentage }) => ['set_power_feed_soc_limit', { percent: percentage }],
+  set_bed_light_auto: ({ state }) => ['set_truck_bed_light_auto', { on: state === 'on' }],
+  set_tent_mode: ({ state }) => ['set_tent_mode', { on: state === 'on' }],
+  set_powershare: ({ state }) => ['set_powershare_request', { request: state }],
+  set_powershare_discharge_limit: ({ percentage }) => ['set_powershare_discharge_limit', { percent: percentage }],
+};
+
 /** The four tire pressure subcapabilities the shared tire_pressure condition scans. */
 const TIRE_PRESSURE_CAPABILITIES = [
   'measure_pressure.fl',
@@ -634,6 +664,84 @@ export default class TeslemetryApp extends Homey.App {
       .registerRunListener(async (args: { device?: GatewayDevice }) => {
         await this.requireFlowDevice(args.device).flowSetIslandMode(false);
       });
+
+    this.homey.flow
+      .getActionCard('start_backup_event')
+      .registerRunListener(async (args: { device?: PowerwallDevice; duration: number }) => {
+        await this.requireFlowDevice(args.device).flowStartBackupEvent(
+          Math.round(args.duration * 60),
+        );
+      });
+
+    this.homey.flow
+      .getActionCard('cancel_backup_event')
+      .registerRunListener(async (args: { device?: PowerwallDevice }) => {
+        await this.requireFlowDevice(args.device).flowCancelBackupEvent();
+      });
+
+    this.homey.flow
+      .getActionCard('start_light_show')
+      .registerRunListener(
+        async (args: { device?: VehicleDevice; show: number; dance: boolean }) => {
+          await this.requireFlowDevice(args.device).flowStartLightShow(args.show, args.dance);
+        },
+      );
+
+    this.homey.flow
+      .getActionCard('stop_light_show')
+      .registerRunListener(async (args: { device?: VehicleDevice }) => {
+        await this.requireFlowDevice(args.device).flowStopLightShow();
+      });
+
+    this.homey.flow
+      .getActionCard('save_dashcam_clip')
+      .registerRunListener(async (args: { device?: VehicleDevice }) => {
+        await this.requireFlowDevice(args.device).flowSaveDashcamClip();
+      });
+
+    this.homey.flow
+      .getActionCard('play_video')
+      .registerRunListener(async (args: { device?: VehicleDevice; url: string }) => {
+        await this.requireFlowDevice(args.device).flowPlayVideo(args.url);
+      });
+
+    this.homey.flow
+      .getActionCard('play_boombox_sound')
+      .registerRunListener(async (args: { device?: VehicleDevice; sound: string }) => {
+        await this.requireFlowDevice(args.device).flowPlayBoomboxSound(Number(args.sound));
+      });
+
+    for (const direction of ['next', 'previous'] as const) {
+      this.homey.flow
+        .getActionCard(`play_${direction}_favorite`)
+        .registerRunListener(async (args: { device?: VehicleDevice }) => {
+          await this.requireFlowDevice(args.device).flowPlayFavorite(direction);
+        });
+    }
+
+    this.homey.flow
+      .getActionCard('navigate_to_coordinates')
+      .registerRunListener(
+        async (args: { device?: VehicleDevice; lat: number; lon: number }) => {
+          await this.requireFlowDevice(args.device).flowNavigateToCoordinates(args.lat, args.lon);
+        },
+      );
+
+    this.homey.flow
+      .getActionCard('set_speed_limit')
+      .registerRunListener(async (args: { device?: VehicleDevice; speed: number }) => {
+        await this.requireFlowDevice(args.device).flowSetSpeedLimit(args.speed);
+      });
+
+    for (const [cardId, toCommand] of Object.entries(CUSTOM_COMMAND_CARDS)) {
+      this.homey.flow
+        .getActionCard(cardId)
+        .registerRunListener(
+          async ({ device, ...args }: { device?: VehicleDevice } & CustomCommandArgs) => {
+            await this.requireFlowDevice(device).flowCustomCommand(...toCommand(args));
+          },
+        );
+    }
 
     // Condition cards
     this.homey.flow

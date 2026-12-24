@@ -1,0 +1,147 @@
+{
+  "title": {
+    "en": "Set the power feed",
+    "nl": "Stroomvoeding instellen",
+    "da": "Indstil strømforsyningen",
+    "de": "Stromversorgung einstellen",
+    "es": "Ajustar la alimentación auxiliar",
+    "fr": "Régler l'alimentation auxiliaire",
+    "it": "Imposta l'alimentazione ausiliaria",
+    "no": "Still inn strømforsyningen",
+    "sv": "Ställ in strömmatningen",
+    "pl": "Ustaw zasilanie pomocnicze",
+    "ru": "Настроить линии питания",
+    "ko": "전원 공급 설정",
+    "ar": "ضبط التغذية الكهربائية"
+  },
+  "titleFormatted": {
+    "en": "Set the power feed of [[device]] to [[feed]]",
+    "nl": "Stel de stroomvoeding van [[device]] in op [[feed]]",
+    "da": "Indstil strømforsyningen i [[device]] til [[feed]]",
+    "de": "Stromversorgung von [[device]] auf [[feed]] setzen",
+    "es": "Ajustar la alimentación auxiliar de [[device]] a [[feed]]",
+    "fr": "Régler l'alimentation auxiliaire de [[device]] sur [[feed]]",
+    "it": "Imposta l'alimentazione ausiliaria di [[device]] su [[feed]]",
+    "no": "Still inn strømforsyningen i [[device]] til [[feed]]",
+    "sv": "Ställ in strömmatningen i [[device]] till [[feed]]",
+    "pl": "Ustaw zasilanie pomocnicze [[device]] na [[feed]]",
+    "ru": "Линии питания [[device]]: [[feed]]",
+    "ko": "[[device]]의 전원 공급을 [[feed]](으)로 설정",
+    "ar": "ضبط التغذية الكهربائية في [[device]] على [[feed]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=windowcoverings_closed.tonneau",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "feed",
+      "title": {
+        "en": "Power feed",
+        "nl": "Stroomvoeding",
+        "da": "Strømforsyning",
+        "de": "Stromversorgung",
+        "es": "Alimentación",
+        "fr": "Alimentation",
+        "it": "Alimentazione",
+        "no": "Strømforsyning",
+        "sv": "Strömmatning",
+        "pl": "Zasilanie",
+        "ru": "Питание",
+        "ko": "전원 공급",
+        "ar": "التغذية الكهربائية"
+      },
+      "values": [
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        },
+        {
+          "id": "feed_1",
+          "label": {
+            "en": "Feed 1",
+            "nl": "Voeding 1",
+            "da": "Forsyning 1",
+            "de": "Versorgung 1",
+            "es": "Línea 1",
+            "fr": "Ligne 1",
+            "it": "Linea 1",
+            "no": "Forsyning 1",
+            "sv": "Matning 1",
+            "pl": "Linia 1",
+            "ru": "Линия 1",
+            "ko": "공급 1",
+            "ar": "التغذية 1"
+          }
+        },
+        {
+          "id": "feed_2",
+          "label": {
+            "en": "Feed 2",
+            "nl": "Voeding 2",
+            "da": "Forsyning 2",
+            "de": "Versorgung 2",
+            "es": "Línea 2",
+            "fr": "Ligne 2",
+            "it": "Linea 2",
+            "no": "Forsyning 2",
+            "sv": "Matning 2",
+            "pl": "Linia 2",
+            "ru": "Линия 2",
+            "ko": "공급 2",
+            "ar": "التغذية 2"
+          }
+        },
+        {
+          "id": "feed_1_and_feed_2",
+          "label": {
+            "en": "Feeds 1 and 2",
+            "nl": "Voeding 1 en 2",
+            "da": "Forsyning 1 og 2",
+            "de": "Versorgung 1 und 2",
+            "es": "Líneas 1 y 2",
+            "fr": "Lignes 1 et 2",
+            "it": "Linee 1 e 2",
+            "no": "Forsyning 1 og 2",
+            "sv": "Matning 1 och 2",
+            "pl": "Linie 1 i 2",
+            "ru": "Линии 1 и 2",
+            "ko": "공급 1 및 2",
+            "ar": "التغذية 1 و2"
+          }
+        }
+      ]
+    }
+  ]
+}

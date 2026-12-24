@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Dashcam clips",
+    "nl": "Dashcamclips",
+    "da": "Dashcamklip",
+    "de": "Dashcam-Clips",
+    "es": "Clips de la dashcam",
+    "fr": "Clips de la dashcam",
+    "it": "Clip della dashcam",
+    "no": "Dashcamklipp",
+    "sv": "Dashcamklipp",
+    "pl": "Nagrania z kamery",
+    "ru": "Записи видеорегистратора",
+    "ko": "대시캠 클립",
+    "ar": "مقاطع كاميرا السيارة"
+  },
+  "getable": false,
+  "setable": false,
+  "uiComponent": null,
+  "insights": false
+}

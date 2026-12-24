@@ -95,6 +95,14 @@ export class PowerwallEnergySite {
     return this.#command("set_island_mode", args);
   }
 
+  schedule_backup_event(...args) {
+    return this.#command("schedule_backup_event", args);
+  }
+
+  cancel_backup_event(...args) {
+    return this.#command("cancel_backup_event", args);
+  }
+
   async #command(name, args) {
     fakeGateway.commands.push([name, ...args]);
     await fakeGateway.command(name, args);
