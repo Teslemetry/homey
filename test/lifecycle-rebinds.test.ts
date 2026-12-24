@@ -241,6 +241,7 @@ async function createWorld(t: TestContext, options: { tokenExpiresInMs: number }
       setCapabilityOptions: async () => {},
       registerCapabilityListener: () => {},
       getStoreValue: (key: string) => store[key] ?? null,
+      getSetting: () => null,
       setStoreValue: async (key: string, value: unknown) => {
         store[key] = value;
       },

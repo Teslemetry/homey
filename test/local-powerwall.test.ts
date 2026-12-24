@@ -100,6 +100,7 @@ test.beforeEach(() => {
   fakeGateway.liveStatus = async () => ({ response: {} });
   fakeGateway.verify = async () => {};
   fakeGateway.localConfig = async () => ({});
+  fakeGateway.status = async () => ({});
   fakeGateway.firmware = async () => "26.42.2 1c2a3b4d";
   fakeGateway.command = async () => {};
   fakeGateway.commands.length = 0;
@@ -274,6 +275,8 @@ function createPowerwall(opts: { store?: Record<string, unknown>; settings?: Rec
         },
       },
     },
+    driver: { manifest: { capabilities: [] } },
+    getCapabilities: () => [],
     getData: () => ({ id: SITE_ID }),
     getName: () => "Powerwall",
     getSetting: (key: string) => opts.settings?.[key],
@@ -987,4 +990,137 @@ test("every island refusal has its message", () => {
     assert.ok(key && en.error[key.slice("error.".length)], String(result));
   }
   for (const result of [0, 1, 6, undefined, "OUT_OF_RANGE"]) assert.equal(islandRefusal(result), undefined);
+});
+
+/** A gateway status as DeviceControllerQuery answers it, cut to what the app reads. */
+const gatewayStatus = (active: string[] | null, battery = 1910, load = 1930) => ({
+  control: {
+    meterAggregates: [
+      { location: "SITE", realPowerW: load - battery },
+      { location: "BATTERY", realPowerW: battery },
+      { location: "LOAD", realPowerW: load },
+    ],
+    alerts: { active },
+  },
+});
+
+/** An enrolled Powerwall whose shown calibration state starts as `shown`, as after a restart. */
+async function createCalibrationPowerwall(t: { mock: typeof test.mock }, shown: string | null) {
+  const timers = createIntervals();
+  let now = 5_000_000;
+  t.mock.method(performance, "now", () => now);
+  const capabilities: Record<string, unknown> = { battery_calibration: shown };
+  const fired: Array<[string, unknown]> = [];
+  const powerwall = Object.assign(Object.create(PowerwallDevice.prototype), {
+    driver: { manifest: { capabilities: ["battery_calibration"], capabilitiesOptions: {} }, getDevices: () => [powerwall] },
+    getData: () => ({ id: SITE_ID }),
+    getSetting: (key: string) => key === "local_enabled",
+    getStoreValue: (key: string) => (key === "local_gateway" ? GATEWAY : null),
+    getCapabilities: () => Object.keys(capabilities),
+    getCapabilityValue: (capability: string) => capabilities[capability] ?? null,
+    setCapabilityValue: async (capability: string, value: unknown) => {
+      capabilities[capability] = value;
+    },
+    addCapability: async (capability: string) => {
+      capabilities[capability] = null;
+    },
+    removeCapability: async (capability: string) => {
+      delete capabilities[capability];
+    },
+    setCapabilityOptions: async () => {},
+    registerCapabilityListener: () => {},
+    log: () => {},
+    error: () => {},
+  });
+  const app = Object.assign(Object.create(TeslemetryApp.prototype), {
+    products: {
+      energySites: { [SITE_ID]: { id: Number(SITE_ID), sse: new FakeEnergySiteStream(), metadata: { access: true }, api: {} } },
+    },
+    homey: {
+      setInterval: timers.setInterval,
+      clearInterval: timers.clearInterval,
+      drivers: { getDrivers: () => ({ battery: { getDevices: () => [powerwall] } }) },
+    },
+    oauth: { getAccessToken: async () => "token" },
+    log: () => {},
+    error: () => {},
+  });
+  powerwall.homey = {
+    app,
+    __: (key: string) => key,
+    flow: {
+      getDeviceTriggerCard: (id: string) => ({
+        trigger: async (_device: unknown, tokens: unknown) => fired.push([id, tokens]),
+      }),
+    },
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+  };
+  /** One 30 s reading of `status`, returning the state then shown. */
+  const read = async (status: () => Promise<unknown>) => {
+    fakeGateway.status = status as never;
+    now += 30_000;
+    await timers.tickEvery(30_000);
+    return capabilities.battery_calibration;
+  };
+  return { app, powerwall, capabilities, fired, read };
+}
+
+// Intent: the approved plan's calibration state on the battery device, with a
+// Flow trigger for a change, no value while the gateway says nothing, and the
+// project's rule that a trigger fires only on a change from a known value.
+test("an enrolled Powerwall shows its gateway's calibration state and fires the changed card once per change", async (t) => {
+  const { app, fired, read } = await createCalibrationPowerwall(t, null);
+  await app.enableLocalPowerwall(SITE_ID, GATEWAY, KEY_PEM);
+
+  assert.equal(await read(async () => gatewayStatus([])), "not_requested");
+  assert.deepEqual(fired, [], "the first state is a baseline");
+  assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"])), "requested");
+  for (let i = 0; i < 6; i++) {
+    assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"], 8210, 640)), "requested");
+  }
+  assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"], 8210, 640)), "likely_running");
+  assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"], -4980, 610)), "requested");
+
+  assert.deepEqual(fired, [
+    ["battery_calibration_changed", { battery_calibration: "requested" }],
+    ["battery_calibration_changed", { battery_calibration: "likely_running" }],
+    ["battery_calibration_changed", { battery_calibration: "requested" }],
+  ]);
+  app.disableLocalPowerwall(SITE_ID);
+});
+
+test("an unknown calibration shows no value and fires nothing until the state is known to differ", async (t) => {
+  const { app, fired, read } = await createCalibrationPowerwall(t, "requested");
+  await app.enableLocalPowerwall(SITE_ID, GATEWAY, KEY_PEM);
+  const unreachable = async () => {
+    throw new PowerwallConnectionError("unreachable");
+  };
+
+  assert.equal(await read(unreachable), null);
+  assert.equal(await read(async () => gatewayStatus(null)), null);
+  assert.equal(await read(async () => ({})), null);
+  assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"])), "requested");
+  assert.deepEqual(fired, []);
+
+  assert.equal(await read(unreachable), null);
+  assert.equal(await read(async () => gatewayStatus(["BatteryCalibration"])), "likely_running");
+  assert.deepEqual(fired, [["battery_calibration_changed", { battery_calibration: "likely_running" }]]);
+  app.disableLocalPowerwall(SITE_ID);
+});
+
+test("without a running link the calibration shows no value, and turning local off removes it", async (t) => {
+  const { app, powerwall, capabilities, fired, read } = await createCalibrationPowerwall(t, "requested");
+  powerwall.rebindProduct();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(capabilities.battery_calibration, null, "enrolled, but the link did not start");
+
+  await app.enableLocalPowerwall(SITE_ID, GATEWAY, KEY_PEM);
+  powerwall.localLink = true;
+  assert.equal(await read(async () => gatewayStatus(["CalibrationRequested"])), "requested");
+  await powerwall.onSettings({ newSettings: { local_enabled: false }, changedKeys: ["local_enabled"] });
+  await powerwall.capabilityReconcile;
+
+  assert.ok(!("battery_calibration" in capabilities));
+  assert.deepEqual(fired, []);
 });
