@@ -24,8 +24,8 @@ const MAX_DISCHARGE_GAP_MS = 75_000;
  * from the battery sending out well more than the home uses. Discharge alone
  * is no sign of it: a battery serves the home most evenings.
  *
- * The Home Assistant integration applies the same rule, so the two must give
- * the same state for the same readings.
+ * This rule must match CalibrationTracker in python-tesla-fleet-api, so that
+ * Homey and Home Assistant give the same state for the same readings.
  */
 export class PowerwallCalibration {
   /** The lists in a row that have left each alert out since it was last seen. */

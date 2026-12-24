@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import { PowerwallCalibration } from "../.homeybuild/lib/powerwallCalibration.js";
 
-// Intent: the approved three-state Powerwall calibration rule, which the Home
-// Assistant integration must reach from the same readings. Tesla starts a
+// Intent: the approved three-state Powerwall calibration rule, which must give
+// the same states as CalibrationTracker in python-tesla-fleet-api. Tesla starts a
 // calibration about every 90 days; owners report 7 to 9 kW leaving the battery.
 
 const REQUESTED = ["CalibrationRequested"];
