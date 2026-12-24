@@ -166,22 +166,14 @@
                     <span class="status-text">Connected to Teslemetry</span>
                 </div>
                 <p class="description">
-                    Your Homey is connected to Teslemetry. Disconnecting removes
-                    your Teslemetry sign-in from this Homey.
+                    Your Homey is connected to Teslemetry. Disconnect
+                    removes your Teslemetry sign-in.
                 </p>
                 <button id="disconnect-btn" class="btn-danger">
                     Disconnect
                 </button>
                 <div class="info-box">
-                    If you set them up, your car's Bluetooth key and your
-                    Powerwall's local key and password stay, so you don't have
-                    to pair again after signing back in.
-                    <br /><br />
-                    To sign back in, repair one of your Teslemetry devices in
-                    Homey, or add a new one.
-                    <br /><br />
-                    To stop using the keys too, delete the devices from Homey
-                    and remove Homey's key from your car's Locks list.
+                    Note: Any car and Powerwall keys stay on this Homey.
                 </div>
             </div>
 
@@ -243,7 +235,7 @@
 
             function disconnect(Homey) {
                 Homey.confirm(
-                    "Are you sure you want to disconnect? This removes your Teslemetry sign-in from this Homey. If you set them up, your car's Bluetooth key and your Powerwall's local key and password stay, so you don't have to pair again after signing back in.",
+                    "Are you sure you want to disconnect? This removes your Teslemetry sign-in, but any car and Powerwall keys stay.",
                     "warning",
                     function (err, confirmed) {
                         if (err || !confirmed) {
