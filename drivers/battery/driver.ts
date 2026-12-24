@@ -52,6 +52,12 @@ export function hasKnownComponents(
  */
 export const DISPATCH_CAPABILITY = "battery_dispatch";
 
+/**
+ * Present only on a site with the local Powerwall connection turned on,
+ * because Teslemetry's cloud data has no calibration signal.
+ */
+export const CALIBRATION_CAPABILITY = "battery_calibration";
+
 export function isComponentGatedCapability(capability: string): boolean {
   return capability in COMPONENT_GATES;
 }
@@ -82,12 +88,14 @@ export default class PowerwallDriver extends TeslemetryDriver {
               id: site.id,
             },
             class: "battery",
-            // No local link exists before pairing, so only the cloud can dispatch.
+            // No local link exists before pairing, so only the cloud can
+            // dispatch, and nothing can read the calibration state.
             capabilities: (this.manifest.capabilities as string[]).filter(
-              (capability) =>
-                capability === DISPATCH_CAPABILITY
-                  ? site.metadata.paired === true
-                  : isPowerwallCapabilitySupported(capability, components),
+              (capability) => {
+                if (capability === CALIBRATION_CAPABILITY) return false;
+                if (capability === DISPATCH_CAPABILITY) return site.metadata.paired === true;
+                return isPowerwallCapabilitySupported(capability, components);
+              },
             ),
           },
         ];

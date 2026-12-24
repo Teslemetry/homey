@@ -5,6 +5,7 @@ import type { EnergyDetails, SseLiveStatus, TeslemetryEnergySiteStream } from "@
 import type { LiveStatusMerge, PowerwallClient, SiteInfoMerge } from "tesla-fleet-api/powerwall";
 import type { LiveStatusResponse, SiteInfoResponse } from "tesla-fleet-api/types";
 import type TeslemetryApp from "../app.js";
+import { type CalibrationReading, PowerwallCalibration } from "./powerwallCalibration.js";
 
 /** A verified gateway, as the Powerwall device stores it once enrolment succeeds. */
 export interface LocalGateway {
@@ -91,7 +92,9 @@ function refused(result: unknown): boolean {
  * cloud live_status, so the site's Powerwall, Gateway and Solar devices get
  * one merged view. Every other key keeps its cloud value, and a failed read
  * falls back to the cloud values (LiveStatusMerge). Every 30 s it does the
- * same for the backup reserve and operation mode in site_info (SiteInfoMerge).
+ * same for the backup reserve and operation mode in site_info (SiteInfoMerge),
+ * and emits "calibration" with the calibration state, or null when a read
+ * failed or carried no alert list.
  *
  * `island_status` is never overlaid: the gateway only knows "off grid", and
  * the grid outage and island test Flow cards need the cloud's reason.
@@ -103,6 +106,9 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
   private cloudEvent?: SseLiveStatus;
   private latest?: SseLiveStatus;
   private lastHealth: boolean | null = null;
+  private readonly calibration = new PowerwallCalibration();
+  private readingCalibration = false;
+  private calibrationReadFailed = false;
   private stopped = false;
   private readonly timer: NodeJS.Timeout;
 
@@ -117,6 +123,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     const {
       ENERGY_CONFIG_INTERVAL_MS,
       ENERGY_LIVE_INTERVAL_MS,
+      current_power,
       LiveStatusMerge,
       PowerwallClient,
       PowerwallEnergySite,
@@ -155,7 +162,13 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
       app.log(`Local Powerwall ${siteId}: dispatch route for firmware ${firmware}: ${route} (${reason})`);
       return route === "local" ? commands : cloud;
     };
-    return new LocalPowerwallSite(app, siteId, client, merge, info, commands, dispatchCommands, {
+    // PowerwallEnergySite.live_status() leaves the alerts out.
+    const readCalibration = async (): Promise<CalibrationReading> => {
+      const status = await client.get_status();
+      const { BATTERY: batteryPower, LOAD: homePower } = current_power(status);
+      return { alerts: status.control?.alerts?.active, batteryPower, homePower };
+    };
+    return new LocalPowerwallSite(app, siteId, client, merge, info, commands, dispatchCommands, readCalibration, {
       live: ENERGY_LIVE_INTERVAL_MS,
       config: ENERGY_CONFIG_INTERVAL_MS,
     });
@@ -170,6 +183,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     private readonly router: LocalPowerwallCommands,
     /** Where a dispatch and its resume go, given site_info's firmware for when the gateway's cannot be read. */
     private readonly dispatchCommands: (siteInfoVersion: string | undefined) => Promise<LocalPowerwallCommands>,
+    private readonly readCalibration: () => Promise<CalibrationReading>,
     intervalMs: { live: number; config: number },
   ) {
     super();
@@ -186,6 +200,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     }, intervalMs.live);
     this.configTimer = app.homey.setInterval(() => {
       this.pollConfig().catch((error) => this.app.error(`Local Powerwall ${siteId}: config poll failed`, error));
+      this.pollCalibration();
     }, intervalMs.config);
   }
 
@@ -320,6 +335,22 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
 
   private async pollConfig(): Promise<void> {
     if ((await this.info.poll()) !== null && this.cloudInfo) this.emit("site_info");
+  }
+
+  private async pollCalibration(): Promise<void> {
+    if (this.readingCalibration) return;
+    this.readingCalibration = true;
+    try {
+      const reading = await this.readCalibration();
+      this.calibrationReadFailed = false;
+      this.emit("calibration", this.calibration.read(reading, performance.now()));
+    } catch (error) {
+      if (!this.calibrationReadFailed) this.app.error(`Local Powerwall ${this.siteId}: calibration read failed`, error);
+      this.calibrationReadFailed = true;
+      this.emit("calibration", null);
+    } finally {
+      this.readingCalibration = false;
+    }
   }
 
   /** Keeps a command's value through a config read that started before it. */

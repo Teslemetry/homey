@@ -1,0 +1,105 @@
+{
+  "title": {
+    "en": "Battery calibration has changed",
+    "nl": "Batterijkalibratie is gewijzigd",
+    "da": "Batterikalibrering er ændret",
+    "de": "Batteriekalibrierung hat sich geändert",
+    "es": "La calibración de la batería ha cambiado",
+    "fr": "L'étalonnage de la batterie a changé",
+    "it": "La calibrazione della batteria è cambiata",
+    "no": "Batterikalibrering er endret",
+    "sv": "Batterikalibrering har ändrats",
+    "pl": "Kalibracja baterii uległa zmianie",
+    "ru": "Калибровка батареи изменилась",
+    "ko": "배터리 보정 상태가 변경되었습니다",
+    "ar": "تغيرت معايرة البطارية"
+  },
+  "titleFormatted": {
+    "en": "Battery calibration has changed on [[device]]",
+    "nl": "Batterijkalibratie is gewijzigd op [[device]]",
+    "da": "Batterikalibrering er ændret på [[device]]",
+    "de": "Batteriekalibrierung hat sich auf [[device]] geändert",
+    "es": "La calibración de la batería ha cambiado en [[device]]",
+    "fr": "L'étalonnage de la batterie a changé sur [[device]]",
+    "it": "La calibrazione della batteria è cambiata su [[device]]",
+    "no": "Batterikalibrering er endret på [[device]]",
+    "sv": "Batterikalibrering har ändrats på [[device]]",
+    "pl": "Kalibracja baterii uległa zmianie na [[device]]",
+    "ru": "Калибровка батареи изменилась на [[device]]",
+    "ko": "[[device]]의 배터리 보정 상태가 변경되었습니다",
+    "ar": "تغيرت معايرة البطارية على [[device]]"
+  },
+  "hint": {
+    "en": "Requested means Tesla has asked for a battery calibration, which can be postponed, under way or already finished. Likely running is an estimate: the battery has sent out at least 1 kW more than your home uses for 3 minutes, which your own export can also cause. This is not an early warning.",
+    "nl": "Aangevraagd betekent dat Tesla om een batterijkalibratie heeft gevraagd, die uitgesteld, bezig of al voltooid kan zijn. Waarschijnlijk bezig is een schatting: de batterij levert al 3 minuten minstens 1 kW meer dan je woning verbruikt, wat ook door je eigen teruglevering kan komen. Dit is geen vroegtijdige waarschuwing.",
+    "da": "Anmodet betyder, at Tesla har bedt om en batterikalibrering, som kan være udskudt, i gang eller allerede afsluttet. Kører sandsynligvis er et skøn: batteriet har i 3 minutter leveret mindst 1 kW mere, end dit hjem bruger, hvilket din egen eksport også kan forårsage. Dette er ikke en tidlig advarsel.",
+    "de": "Angefordert bedeutet, dass Tesla eine Batteriekalibrierung angefordert hat, die verschoben, im Gange oder bereits abgeschlossen sein kann. Läuft wahrscheinlich ist eine Schätzung: Die Batterie gibt seit 3 Minuten mindestens 1 kW mehr ab, als dein Zuhause verbraucht, was auch an deiner eigenen Einspeisung liegen kann. Dies ist keine Frühwarnung.",
+    "es": "Solicitada significa que Tesla ha pedido una calibración de la batería, que puede estar aplazada, en curso o ya terminada. Probablemente en curso es una estimación: la batería lleva 3 minutos entregando al menos 1 kW más de lo que consume tu casa, algo que también puede causar tu propia exportación. No es un aviso anticipado.",
+    "fr": "Demandé signifie que Tesla a demandé un étalonnage de la batterie, qui peut être reporté, en cours ou déjà terminé. Probablement en cours est une estimation : la batterie fournit depuis 3 minutes au moins 1 kW de plus que la consommation de votre maison, ce que votre propre exportation peut aussi provoquer. Ce n'est pas une alerte anticipée.",
+    "it": "Richiesta significa che Tesla ha chiesto una calibrazione della batteria, che può essere rinviata, in corso o già terminata. Probabilmente in corso è una stima: da 3 minuti la batteria eroga almeno 1 kW in più di quanto consuma la casa, cosa che può dipendere anche da una tua esportazione. Non è un preavviso.",
+    "no": "Forespurt betyr at Tesla har bedt om en batterikalibrering, som kan være utsatt, i gang eller allerede ferdig. Pågår sannsynligvis er et anslag: batteriet har i 3 minutter levert minst 1 kW mer enn hjemmet ditt bruker, noe din egen eksport også kan forårsake. Dette er ikke et tidlig varsel.",
+    "sv": "Begärd betyder att Tesla har begärt en batterikalibrering, som kan vara uppskjuten, pågående eller redan klar. Pågår troligen är en uppskattning: batteriet har i 3 minuter levererat minst 1 kW mer än hemmet använder, vilket din egen export också kan orsaka. Detta är ingen förvarning.",
+    "pl": "Zażądano oznacza, że Tesla poprosiła o kalibrację baterii, która może być odroczona, w toku lub już zakończona. Prawdopodobnie trwa to szacunek: bateria od 3 minut oddaje co najmniej 1 kW więcej, niż zużywa dom, co może też wynikać z twojego własnego eksportu. To nie jest wczesne ostrzeżenie.",
+    "ru": "«Запрошена» означает, что Tesla запросила калибровку батареи: она может быть отложена, выполняться или уже завершиться. «Вероятно, выполняется» — это оценка: батарея уже 3 минуты отдаёт минимум на 1 кВт больше, чем потребляет дом, что может быть вызвано и вашим собственным экспортом. Это не раннее предупреждение.",
+    "ko": "요청됨은 Tesla가 배터리 보정을 요청했다는 뜻이며, 보정은 연기되었거나 진행 중이거나 이미 끝났을 수 있습니다. 진행 중일 가능성 높음은 추정값입니다. 배터리가 3분 동안 가정 사용량보다 1kW 이상 더 내보낸 경우이며, 직접 전력을 내보낼 때도 나타날 수 있습니다. 사전 경고가 아닙니다.",
+    "ar": "تعني «مطلوبة» أن Tesla طلبت معايرة البطارية، وقد تكون مؤجلة أو جارية أو منتهية. أما «جارية على الأرجح» فهي تقدير: أخرجت البطارية لمدة 3 دقائق ما لا يقل عن 1 كيلوواط فوق استهلاك منزلك، وقد يسبب ذلك أيضًا تصديرك للطاقة. هذا ليس إنذارًا مبكرًا."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=battery_calibration",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "جهاز"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "battery_calibration",
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "nl": "Status",
+        "da": "Status",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Status",
+        "sv": "Status",
+        "pl": "Status",
+        "ru": "Статус",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "example": {
+        "en": "requested",
+        "nl": "requested",
+        "da": "requested",
+        "de": "requested",
+        "es": "requested",
+        "fr": "requested",
+        "it": "requested",
+        "no": "requested",
+        "sv": "requested",
+        "pl": "requested",
+        "ru": "requested",
+        "ko": "requested",
+        "ar": "requested"
+      }
+    }
+  ]
+}
