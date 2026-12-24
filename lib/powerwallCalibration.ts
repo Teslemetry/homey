@@ -13,7 +13,8 @@ export interface CalibrationReading {
 const OMISSIONS_TO_CLEAR = 2;
 const DISCHARGE_ABOVE_HOME_W = 1000;
 const DISCHARGE_MS = 180_000;
-const MAX_DISCHARGE_GAP_MS = 60_000;
+/** With a reading every 30 s, one missed reading keeps the discharge and two end it. */
+const MAX_DISCHARGE_GAP_MS = 75_000;
 
 /**
  * Whether a Powerwall is calibrating, from its gateway's status readings.

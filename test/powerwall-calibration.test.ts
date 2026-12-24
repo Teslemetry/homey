@@ -78,7 +78,7 @@ test("one reading below 1 kW returns to requested and starts the 3 minutes again
   assert.deepEqual(states(every30s(240, 420, REQUESTED, DISCHARGING), calibration).slice(-2), ["requested", "likely_running"]);
 });
 
-test("a reading without usable power neither proves nor ends the discharge, up to 60 s", () => {
+test("a reading without usable power neither proves nor ends the discharge, up to 75 s", () => {
   const calibration = new PowerwallCalibration();
   states(every30s(0, 150, REQUESTED, DISCHARGING), calibration);
   assert.deepEqual(
@@ -86,16 +86,23 @@ test("a reading without usable power neither proves nor ends the discharge, up t
     ["requested", "likely_running"],
   );
   assert.deepEqual(
-    states([[240, REQUESTED, { batteryPower: null, homePower: 640 }], [270, REQUESTED], [271, REQUESTED]], calibration),
+    states([[240, REQUESTED, { batteryPower: null, homePower: 640 }], [285, REQUESTED], [286, REQUESTED]], calibration),
     ["likely_running", "likely_running", "requested"],
   );
 });
 
-test("more than 60 s between discharging readings starts the 3 minutes again", () => {
+// A real 30 s timer leaves the gap after one missed reading just over 60 s.
+test("one missed reading keeps likely running", () => {
   const calibration = new PowerwallCalibration();
   states(every30s(0, 180, REQUESTED, DISCHARGING), calibration);
-  assert.deepEqual(states([[240, REQUESTED, DISCHARGING], [301, REQUESTED, DISCHARGING]], calibration), [
-    "likely_running", "requested",
+  assert.deepEqual(states([[240.4, REQUESTED, DISCHARGING], [315.4, REQUESTED, DISCHARGING]], calibration), [
+    "likely_running", "likely_running",
   ]);
-  assert.deepEqual(states(every30s(331, 481, REQUESTED, DISCHARGING), calibration).slice(-2), ["requested", "likely_running"]);
+});
+
+test("two missed readings end likely running and start the 3 minutes again", () => {
+  const calibration = new PowerwallCalibration();
+  states(every30s(0, 180, REQUESTED, DISCHARGING), calibration);
+  assert.deepEqual(states([[270, REQUESTED, DISCHARGING]], calibration), ["requested"]);
+  assert.deepEqual(states(every30s(300, 450, REQUESTED, DISCHARGING), calibration).slice(-2), ["requested", "likely_running"]);
 });
