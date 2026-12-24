@@ -3,6 +3,7 @@ import {
   SseData,
   SseState,
   TeslemetryVehicleStream,
+  VEHICLE_COMMANDS,
   VehicleDetails,
 } from "@teslemetry/api";
 import type { BleDeviceRef } from "tesla-fleet-api/bluetooth";
@@ -23,6 +24,7 @@ import {
   isCapabilitySupported,
   isCapabilitySupportUnknown,
 } from "./capabilityGating.js";
+import isCybertruck from "./model.js";
 
 /** The key Homey adds to the car, kept even while Bluetooth is off. */
 const BLE_KEY_STORE_KEY = "ble_key";
@@ -221,6 +223,8 @@ function daysArgToDaysOfWeek(days: string): string {
 const MILES_TO_KILOMETERS = 1.609344;
 const MPH_TO_METERS_PER_SECOND = 0.44704;
 const METERS_PER_SECOND_TO_KMH = 3.6;
+/** RemoteNavTripOrder: replaces the current trip. */
+const NAVIGATION_ORDER_REPLACE = 1;
 const ATM_TO_BAR = 1.01325;
 
 const TPMS_WHEEL_FIELDS = [
@@ -750,6 +754,8 @@ export default class VehicleDevice extends TeslemetryDevice {
     } catch (e) {
       this.error("Failed to register Vehicle signal listeners", e);
     }
+    // Products usually resolve only after onInit() reconciled the capabilities.
+    if (vehicle !== standIn) this.reconcileCapabilities();
   }
 
   private registerSignalListeners(): void {
@@ -1072,6 +1078,9 @@ export default class VehicleDevice extends TeslemetryDevice {
       this.powershareStatus = value;
       this.updateEvChargingState();
     });
+    if (isCybertruck(this.getVin())) {
+      this.onSignal("OffroadLightbarPresent", () => this.reconcileCapabilities());
+    }
     this.onSignal("PowershareStopReason", (value) =>
       this.update("powershare_stop_reason", powershareStopReasonMap.get(value)),
     );
@@ -1741,22 +1750,22 @@ export default class VehicleDevice extends TeslemetryDevice {
    * heater, seat coolers) via the same predicate pairing uses. `this.vehicle`
    * isn't bound yet when this runs (called from super.onInit(), before
    * resolveAndBindVehicle()), so metadata is read directly from
-   * homey.app.products instead. A metadata-gated capability whose config key
-   * is unknown - product not resolvable yet, or the key `null` because the
-   * server couldn't read the vehicle's config - keeps whatever the device
-   * already has rather than being removed (breaking its Flows) or widened
+   * homey.app.products instead. A gated capability whose support is unknown -
+   * product not resolvable yet, a metadata key `null` because the server
+   * couldn't read it, or a light bar the car hasn't reported - keeps whatever
+   * the device already has rather than being removed (breaking its Flows) or widened
    * back to the manifest default. VIN-gated capabilities (Cybertruck hardware
    * - VIN is always known) still filter normally.
    */
   protected getExpectedCapabilities(): string[] {
     const capabilities = super.getExpectedCapabilities();
     const vin = this.getVin();
-    const config = this.homey.app.products?.vehicles?.[vin]?.metadata?.config;
+    const vehicle = this.homey.app.products?.vehicles?.[vin];
     const current = new Set(this.getCapabilities());
     return capabilities.filter((cap) =>
-      isCapabilitySupportUnknown(cap, config)
+      isCapabilitySupportUnknown(cap, vin, vehicle)
         ? current.has(cap)
-        : isCapabilitySupported(cap, vin, config),
+        : isCapabilitySupported(cap, vin, vehicle),
     );
   }
 
@@ -2521,6 +2530,75 @@ export default class VehicleDevice extends TeslemetryDevice {
     await this.vehicleAction(
       this.vehicle.api.navigationRequest({ value: address }),
     );
+  }
+
+  public async flowNavigateToCoordinates(lat: number, lon: number): Promise<void> {
+    await this.vehicleAction(
+      this.vehicle.api.navigationGpsRequest({ lat, lon, order: NAVIGATION_ORDER_REPLACE }),
+    );
+  }
+
+  public async flowSetSpeedLimit(kmh: number): Promise<void> {
+    await this.vehicleAction(
+      this.vehicle.api.speedLimitSetLimit(Math.round(kmh / MILES_TO_KILOMETERS)),
+    );
+  }
+
+  public async flowStartLightShow(show: number, danceMoves: boolean): Promise<void> {
+    await this.vehicleAction(
+      this.vehicle.api.startLightShow(show, undefined, undefined, danceMoves),
+    );
+  }
+
+  public async flowStopLightShow(): Promise<void> {
+    await this.vehicleAction(this.vehicle.api.stopLightShow());
+  }
+
+  public async flowSaveDashcamClip(): Promise<void> {
+    await this.vehicleAction(this.vehicle.api.dashcamSave());
+  }
+
+  public async flowPlayVideo(url: string): Promise<void> {
+    await this.vehicleAction(this.vehicle.api.playVideo(url.trim()));
+  }
+
+  public async flowPlayBoomboxSound(sound: number): Promise<void> {
+    await this.vehicleAction(this.vehicle.api.remoteBoombox(sound));
+  }
+
+  public async flowPlayFavorite(direction: "next" | "previous"): Promise<void> {
+    await this.vehicleAction(
+      direction === "next"
+        ? this.vehicle.api.mediaNextFavorite()
+        : this.vehicle.api.mediaPreviousFavorite(),
+    );
+  }
+
+  /**
+   * Sends one of the SDK's VEHICLE_COMMANDS that its vehicle client has no
+   * method for, through the same authenticated client.
+   */
+  public async flowCustomCommand(
+    command: string,
+    body: Record<string, unknown>,
+  ): Promise<void> {
+    await this.vehicleAction(this.postCommand(command, body));
+  }
+
+  private async postCommand(
+    command: string,
+    body: Record<string, unknown>,
+  ): Promise<{ response: { result: boolean; reason?: string } }> {
+    const { teslemetry } = this.homey.app;
+    if (!teslemetry) throw new Error(this.homey.__("error.teslemetry_connecting"));
+    const { data } = await teslemetry.client.post({
+      security: [{ scheme: "bearer", type: "http" }],
+      url: VEHICLE_COMMANDS[command].path,
+      path: { vin: this.getVin() },
+      headers: { "Content-Type": "application/json" },
+      body,
+    });
+    return data as { response: { result: boolean; reason?: string } };
   }
 
   public async flowSetCabinTemperature(temperature: number): Promise<void> {

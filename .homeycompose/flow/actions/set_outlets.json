@@ -1,0 +1,129 @@
+{
+  "title": {
+    "en": "Set the power outlets",
+    "nl": "Stopcontacten instellen",
+    "da": "Indstil stikkontakterne",
+    "de": "Steckdosen einstellen",
+    "es": "Ajustar los enchufes",
+    "fr": "Régler les prises",
+    "it": "Imposta le prese",
+    "no": "Still inn stikkontaktene",
+    "sv": "Ställ in eluttagen",
+    "pl": "Ustaw gniazdka",
+    "ru": "Настроить розетки",
+    "ko": "전원 콘센트 설정",
+    "ar": "ضبط المقابس"
+  },
+  "titleFormatted": {
+    "en": "Set the outlets of [[device]] to [[outlets]]",
+    "nl": "Stel de stopcontacten van [[device]] in op [[outlets]]",
+    "da": "Indstil stikkontakterne i [[device]] til [[outlets]]",
+    "de": "Steckdosen von [[device]] auf [[outlets]] setzen",
+    "es": "Ajustar los enchufes de [[device]] a [[outlets]]",
+    "fr": "Régler les prises de [[device]] sur [[outlets]]",
+    "it": "Imposta le prese di [[device]] su [[outlets]]",
+    "no": "Still inn stikkontaktene i [[device]] til [[outlets]]",
+    "sv": "Ställ in eluttagen i [[device]] till [[outlets]]",
+    "pl": "Ustaw gniazdka [[device]] na [[outlets]]",
+    "ru": "Розетки [[device]]: [[outlets]]",
+    "ko": "[[device]]의 콘센트를 [[outlets]](으)로 설정",
+    "ar": "ضبط مقابس [[device]] على [[outlets]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=windowcoverings_closed.tonneau",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "outlets",
+      "title": {
+        "en": "Outlets",
+        "nl": "Stopcontacten",
+        "da": "Stikkontakter",
+        "de": "Steckdosen",
+        "es": "Enchufes",
+        "fr": "Prises",
+        "it": "Prese",
+        "no": "Stikkontakter",
+        "sv": "Eluttag",
+        "pl": "Gniazdka",
+        "ru": "Розетки",
+        "ko": "콘센트",
+        "ar": "المقابس"
+      },
+      "values": [
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        },
+        {
+          "id": "cabin",
+          "label": {
+            "en": "Cabin",
+            "nl": "Cabine",
+            "da": "Kabine",
+            "de": "Innenraum",
+            "es": "Habitáculo",
+            "fr": "Habitacle",
+            "it": "Abitacolo",
+            "no": "Kupé",
+            "sv": "Kupé",
+            "pl": "Kabina",
+            "ru": "Салон",
+            "ko": "실내",
+            "ar": "المقصورة"
+          }
+        },
+        {
+          "id": "cabin_and_bed",
+          "label": {
+            "en": "Cabin and bed",
+            "nl": "Cabine en laadbak",
+            "da": "Kabine og lad",
+            "de": "Innenraum und Ladefläche",
+            "es": "Habitáculo y caja",
+            "fr": "Habitacle et benne",
+            "it": "Abitacolo e cassone",
+            "no": "Kupé og lasteplan",
+            "sv": "Kupé och flak",
+            "pl": "Kabina i skrzynia",
+            "ru": "Салон и кузов",
+            "ko": "실내 및 적재함",
+            "ar": "المقصورة والصندوق"
+          }
+        }
+      ]
+    }
+  ]
+}

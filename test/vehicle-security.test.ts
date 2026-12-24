@@ -139,6 +139,7 @@ test("registerSignalListeners maps PinToDriveEnabled/ValetModeEnabled onto their
   const { capabilities } = createDeviceStub();
   const handlers: Record<string, (value: unknown) => void> = {};
   const stub = Object.assign(new VehicleDevice(), {
+    getData: () => ({ vin: "LRW3F7EK4NC000001" }),
     onSignal: (field: string, callback: (value: unknown) => void) => {
       handlers[field] = callback;
     },

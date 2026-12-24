@@ -1,0 +1,111 @@
+{
+  "title": {
+    "en": "Set Low Power Mode",
+    "nl": "Low Power Mode instellen",
+    "da": "Indstil Low Power Mode",
+    "de": "Low Power Mode einstellen",
+    "es": "Ajustar Low Power Mode",
+    "fr": "Régler Low Power Mode",
+    "it": "Imposta Low Power Mode",
+    "no": "Still inn Low Power Mode",
+    "sv": "Ställ in Low Power Mode",
+    "pl": "Ustaw Low Power Mode",
+    "ru": "Настроить Low Power Mode",
+    "ko": "Low Power Mode 설정",
+    "ar": "ضبط Low Power Mode"
+  },
+  "titleFormatted": {
+    "en": "Set Low Power Mode on [[device]] to [[state]]",
+    "nl": "Low Power Mode op [[device]] instellen op [[state]]",
+    "da": "Indstil Low Power Mode på [[device]] til [[state]]",
+    "de": "Low Power Mode auf [[device]] auf [[state]] setzen",
+    "es": "Ajustar Low Power Mode en [[device]] a [[state]]",
+    "fr": "Régler Low Power Mode sur [[device]] sur [[state]]",
+    "it": "Imposta Low Power Mode su [[device]] su [[state]]",
+    "no": "Still inn Low Power Mode på [[device]] til [[state]]",
+    "sv": "Ställ in Low Power Mode på [[device]] till [[state]]",
+    "pl": "Ustaw Low Power Mode w [[device]] na [[state]]",
+    "ru": "Настроить Low Power Mode на [[device]]: [[state]]",
+    "ko": "[[device]]의 Low Power Mode을(를) [[state]](으)로 설정",
+    "ar": "ضبط Low Power Mode على [[device]] إلى [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=signed_commands",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Status",
+        "da": "Tilstand",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "da": "Til",
+            "de": "Ein",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivo",
+            "no": "På",
+            "sv": "På",
+            "pl": "Włączone",
+            "ru": "Включено",
+            "ko": "켜기",
+            "ar": "تشغيل"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        }
+      ]
+    }
+  ]
+}

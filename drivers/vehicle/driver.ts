@@ -58,7 +58,7 @@ export default class VehicleDriver extends TeslemetryDriver {
         const capabilities = filterVehicleCapabilities(
           this.manifest.capabilities as string[],
           data.vin,
-          data.metadata.config,
+          data,
         );
 
         // `null` means the server couldn't read the vehicle's config: keep

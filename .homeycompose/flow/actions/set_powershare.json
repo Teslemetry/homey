@@ -1,0 +1,111 @@
+{
+  "title": {
+    "en": "Set Powershare",
+    "nl": "Powershare instellen",
+    "da": "Indstil Powershare",
+    "de": "Powershare einstellen",
+    "es": "Ajustar Powershare",
+    "fr": "Régler Powershare",
+    "it": "Imposta Powershare",
+    "no": "Still inn Powershare",
+    "sv": "Ställ in Powershare",
+    "pl": "Ustaw Powershare",
+    "ru": "Настроить Powershare",
+    "ko": "Powershare 설정",
+    "ar": "ضبط Powershare"
+  },
+  "titleFormatted": {
+    "en": "Set Powershare on [[device]] to [[state]]",
+    "nl": "Powershare op [[device]] instellen op [[state]]",
+    "da": "Indstil Powershare på [[device]] til [[state]]",
+    "de": "Powershare auf [[device]] auf [[state]] setzen",
+    "es": "Ajustar Powershare en [[device]] a [[state]]",
+    "fr": "Régler Powershare sur [[device]] sur [[state]]",
+    "it": "Imposta Powershare su [[device]] su [[state]]",
+    "no": "Still inn Powershare på [[device]] til [[state]]",
+    "sv": "Ställ in Powershare på [[device]] till [[state]]",
+    "pl": "Ustaw Powershare w [[device]] na [[state]]",
+    "ru": "Настроить Powershare на [[device]]: [[state]]",
+    "ko": "[[device]]의 Powershare을(를) [[state]](으)로 설정",
+    "ar": "ضبط Powershare على [[device]] إلى [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=powershare_status",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Status",
+        "da": "Tilstand",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "da": "Til",
+            "de": "Ein",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivo",
+            "no": "På",
+            "sv": "På",
+            "pl": "Włączone",
+            "ru": "Включено",
+            "ko": "켜기",
+            "ar": "تشغيل"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выключено",
+            "ko": "끄기",
+            "ar": "إيقاف"
+          }
+        }
+      ]
+    }
+  ]
+}

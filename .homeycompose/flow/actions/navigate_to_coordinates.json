@@ -1,0 +1,98 @@
+{
+  "title": {
+    "en": "Navigate to coordinates",
+    "nl": "Naar coördinaten navigeren",
+    "da": "Naviger til koordinater",
+    "de": "Zu Koordinaten navigieren",
+    "es": "Navegar a unas coordenadas",
+    "fr": "Naviguer vers des coordonnées",
+    "it": "Naviga verso coordinate",
+    "no": "Naviger til koordinater",
+    "sv": "Navigera till koordinater",
+    "pl": "Nawiguj do współrzędnych",
+    "ru": "Проложить маршрут к координатам",
+    "ko": "좌표로 내비게이션",
+    "ar": "التنقل إلى إحداثيات"
+  },
+  "titleFormatted": {
+    "en": "Navigate [[device]] to [[lat]], [[lon]]",
+    "nl": "Navigeer [[device]] naar [[lat]], [[lon]]",
+    "da": "Naviger [[device]] til [[lat]], [[lon]]",
+    "de": "[[device]] zu [[lat]], [[lon]] navigieren",
+    "es": "Navegar con [[device]] a [[lat]], [[lon]]",
+    "fr": "Naviguer avec [[device]] vers [[lat]], [[lon]]",
+    "it": "Naviga con [[device]] verso [[lat]], [[lon]]",
+    "no": "Naviger [[device]] til [[lat]], [[lon]]",
+    "sv": "Navigera [[device]] till [[lat]], [[lon]]",
+    "pl": "Nawiguj [[device]] do [[lat]], [[lon]]",
+    "ru": "Проложить маршрут [[device]] к [[lat]], [[lon]]",
+    "ko": "[[device]]을(를) [[lat]], [[lon]](으)로 안내",
+    "ar": "توجيه [[device]] إلى [[lat]]، [[lon]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=navigation_destination",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "number",
+      "name": "lat",
+      "title": {
+        "en": "Latitude",
+        "nl": "Breedtegraad",
+        "da": "Breddegrad",
+        "de": "Breitengrad",
+        "es": "Latitud",
+        "fr": "Latitude",
+        "it": "Latitudine",
+        "no": "Breddegrad",
+        "sv": "Latitud",
+        "pl": "Szerokość geograficzna",
+        "ru": "Широта",
+        "ko": "위도",
+        "ar": "خط العرض"
+      },
+      "min": -90,
+      "max": 90,
+      "step": 1e-06
+    },
+    {
+      "type": "number",
+      "name": "lon",
+      "title": {
+        "en": "Longitude",
+        "nl": "Lengtegraad",
+        "da": "Længdegrad",
+        "de": "Längengrad",
+        "es": "Longitud",
+        "fr": "Longitude",
+        "it": "Longitudine",
+        "no": "Lengdegrad",
+        "sv": "Longitud",
+        "pl": "Długość geograficzna",
+        "ru": "Долгота",
+        "ko": "경도",
+        "ar": "خط الطول"
+      },
+      "min": -180,
+      "max": 180,
+      "step": 1e-06
+    }
+  ]
+}

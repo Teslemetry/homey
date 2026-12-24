@@ -406,6 +406,8 @@ export default class TeslemetryDevice extends Homey.Device {
 
   /** The in-flight ensureCapabilities() after init, if any. */
   private capabilityReconcile: Promise<void> | undefined;
+  /** What a running ensureCapabilities() decided on may be out of date by the time it ends. */
+  private reconcileAgain = false;
 
   /**
    * ensureCapabilities() at onInit usually runs before the stream has
@@ -413,7 +415,10 @@ export default class TeslemetryDevice extends Homey.Device {
    * is neither added nor removed yet. Re-run it once the gated set disagrees.
    */
   protected reconcileCapabilities(): void {
-    if (this.capabilityReconcile) return;
+    if (this.capabilityReconcile) {
+      this.reconcileAgain = true;
+      return;
+    }
     const current = this.getCapabilities();
     const expected = this.getExpectedCapabilities();
     const differs =
@@ -424,6 +429,9 @@ export default class TeslemetryDevice extends Homey.Device {
       .catch(this.error)
       .finally(() => {
         this.capabilityReconcile = undefined;
+        if (!this.reconcileAgain) return;
+        this.reconcileAgain = false;
+        this.reconcileCapabilities();
       });
   }
 

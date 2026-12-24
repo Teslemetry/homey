@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "Set the Powershare discharge limit",
+    "nl": "Powershare-ontlaadlimiet instellen",
+    "da": "Indstil afladegrænsen for Powershare",
+    "de": "Powershare-Entladelimit festlegen",
+    "es": "Establecer el límite de descarga de Powershare",
+    "fr": "Définir la limite de décharge Powershare",
+    "it": "Imposta il limite di scarica Powershare",
+    "no": "Angi utladingsgrensen for Powershare",
+    "sv": "Ställ in urladdningsgränsen för Powershare",
+    "pl": "Ustaw limit rozładowania Powershare",
+    "ru": "Задать предел разрядки Powershare",
+    "ko": "Powershare 방전 한도 설정",
+    "ar": "ضبط حد تفريغ Powershare"
+  },
+  "titleFormatted": {
+    "en": "Set the Powershare discharge limit of [[device]] to [[percentage]]",
+    "nl": "Stel de Powershare-ontlaadlimiet van [[device]] in op [[percentage]]",
+    "da": "Indstil afladegrænsen for Powershare i [[device]] til [[percentage]]",
+    "de": "Powershare-Entladelimit von [[device]] auf [[percentage]] festlegen",
+    "es": "Establecer el límite de descarga de Powershare de [[device]] en [[percentage]]",
+    "fr": "Définir la limite de décharge Powershare de [[device]] à [[percentage]]",
+    "it": "Imposta il limite di scarica Powershare di [[device]] a [[percentage]]",
+    "no": "Angi utladingsgrensen for Powershare i [[device]] til [[percentage]]",
+    "sv": "Ställ in urladdningsgränsen för Powershare i [[device]] till [[percentage]]",
+    "pl": "Ustaw limit rozładowania Powershare [[device]] na [[percentage]]",
+    "ru": "Задать предел разрядки Powershare для [[device]]: [[percentage]]",
+    "ko": "[[device]]의 Powershare 방전 한도를 [[percentage]](으)로 설정",
+    "ar": "ضبط حد تفريغ Powershare في [[device]] على [[percentage]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=powershare_status",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "range",
+      "name": "percentage",
+      "title": {
+        "en": "Battery level",
+        "nl": "Batterijniveau",
+        "da": "Batteriniveau",
+        "de": "Batteriestand",
+        "es": "Nivel de batería",
+        "fr": "Niveau de batterie",
+        "it": "Livello batteria",
+        "no": "Batterinivå",
+        "sv": "Batterinivå",
+        "pl": "Poziom baterii",
+        "ru": "Уровень заряда",
+        "ko": "배터리 잔량",
+        "ar": "مستوى البطارية"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "%"
+    }
+  ]
+}

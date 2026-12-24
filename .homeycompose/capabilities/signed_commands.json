@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Signed commands",
+    "nl": "Ondertekende opdrachten",
+    "da": "Signerede kommandoer",
+    "de": "Signierte Befehle",
+    "es": "Comandos firmados",
+    "fr": "Commandes signées",
+    "it": "Comandi firmati",
+    "no": "Signerte kommandoer",
+    "sv": "Signerade kommandon",
+    "pl": "Podpisane polecenia",
+    "ru": "Подписанные команды",
+    "ko": "서명된 명령",
+    "ar": "أوامر موقّعة"
+  },
+  "getable": false,
+  "setable": false,
+  "uiComponent": null,
+  "insights": false
+}

@@ -392,6 +392,8 @@ const DISPATCH_CARDS = [
   "actions:dispatch_battery_charge",
   "actions:dispatch_battery_discharge",
   "actions:resume_battery_operation",
+  "actions:start_backup_event",
+  "actions:cancel_backup_event",
 ];
 
 test("dispatch cards are offered at pairing only for a Powerwall Teslemetry is paired with", async () => {

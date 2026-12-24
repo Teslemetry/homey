@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Cancel the backup event",
+    "nl": "Back-upgebeurtenis annuleren",
+    "da": "Annuller backuphændelsen",
+    "de": "Backup-Ereignis abbrechen",
+    "es": "Cancelar el evento de respaldo",
+    "fr": "Annuler l'événement de secours",
+    "it": "Annulla l'evento di backup",
+    "no": "Avbryt reservestrømhendelsen",
+    "sv": "Avbryt reservkraftshändelsen",
+    "pl": "Anuluj zdarzenie zasilania awaryjnego",
+    "ru": "Отменить событие резервирования",
+    "ko": "백업 이벤트 취소",
+    "ar": "إلغاء حدث النسخ الاحتياطي للطاقة"
+  },
+  "titleFormatted": {
+    "en": "Cancel the backup event on [[device]]",
+    "nl": "Annuleer de back-upgebeurtenis op [[device]]",
+    "da": "Annuller backuphændelsen på [[device]]",
+    "de": "Backup-Ereignis auf [[device]] abbrechen",
+    "es": "Cancelar el evento de respaldo en [[device]]",
+    "fr": "Annuler l'événement de secours sur [[device]]",
+    "it": "Annulla l'evento di backup su [[device]]",
+    "no": "Avbryt reservestrømhendelsen på [[device]]",
+    "sv": "Avbryt reservkraftshändelsen på [[device]]",
+    "pl": "Anuluj zdarzenie zasilania awaryjnego w [[device]]",
+    "ru": "Отменить событие резервирования на [[device]]",
+    "ko": "[[device]]에서 백업 이벤트 취소",
+    "ar": "إلغاء حدث النسخ الاحتياطي للطاقة على [[device]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=battery_dispatch",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    }
+  ]
+}

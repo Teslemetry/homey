@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "Set the outlet battery limit",
+    "nl": "Batterijlimiet stopcontacten instellen",
+    "da": "Indstil batterigrænse for stikkontakter",
+    "de": "Batterielimit der Steckdosen festlegen",
+    "es": "Establecer el límite de batería de los enchufes",
+    "fr": "Définir la limite de batterie des prises",
+    "it": "Imposta il limite batteria delle prese",
+    "no": "Angi batterigrensen for stikkontaktene",
+    "sv": "Ställ in batterigränsen för eluttagen",
+    "pl": "Ustaw limit baterii gniazdek",
+    "ru": "Задать лимит батареи для розеток",
+    "ko": "콘센트 배터리 한도 설정",
+    "ar": "ضبط حد البطارية للمقابس"
+  },
+  "titleFormatted": {
+    "en": "Set the outlet battery limit of [[device]] to [[percentage]]",
+    "nl": "Stel de batterijlimiet voor stopcontacten van [[device]] in op [[percentage]]",
+    "da": "Indstil batterigrænsen for stikkontakter i [[device]] til [[percentage]]",
+    "de": "Batterielimit der Steckdosen von [[device]] auf [[percentage]] festlegen",
+    "es": "Establecer el límite de batería de los enchufes de [[device]] en [[percentage]]",
+    "fr": "Définir la limite de batterie des prises de [[device]] à [[percentage]]",
+    "it": "Imposta il limite batteria delle prese di [[device]] a [[percentage]]",
+    "no": "Angi batterigrensen for stikkontaktene i [[device]] til [[percentage]]",
+    "sv": "Ställ in batterigränsen för eluttagen i [[device]] till [[percentage]]",
+    "pl": "Ustaw limit baterii gniazdek [[device]] na [[percentage]]",
+    "ru": "Задать лимит батареи для розеток [[device]]: [[percentage]]",
+    "ko": "[[device]]의 콘센트 배터리 한도를 [[percentage]](으)로 설정",
+    "ar": "ضبط حد البطارية لمقابس [[device]] على [[percentage]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=windowcoverings_closed.tonneau",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "range",
+      "name": "percentage",
+      "title": {
+        "en": "Battery level",
+        "nl": "Batterijniveau",
+        "da": "Batteriniveau",
+        "de": "Batteriestand",
+        "es": "Nivel de batería",
+        "fr": "Niveau de batterie",
+        "it": "Livello batteria",
+        "no": "Batterinivå",
+        "sv": "Batterinivå",
+        "pl": "Poziom baterii",
+        "ru": "Уровень заряда",
+        "ko": "배터리 잔량",
+        "ar": "مستوى البطارية"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "%"
+    }
+  ]
+}

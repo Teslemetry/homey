@@ -1,0 +1,91 @@
+{
+  "title": {
+    "en": "Start a backup event",
+    "nl": "Back-upgebeurtenis starten",
+    "da": "Start en backuphændelse",
+    "de": "Backup-Ereignis starten",
+    "es": "Iniciar un evento de respaldo",
+    "fr": "Démarrer un événement de secours",
+    "it": "Avvia un evento di backup",
+    "no": "Start en reservestrømhendelse",
+    "sv": "Starta en reservkraftshändelse",
+    "pl": "Rozpocznij zdarzenie zasilania awaryjnego",
+    "ru": "Запустить событие резервирования",
+    "ko": "백업 이벤트 시작",
+    "ar": "بدء حدث نسخ احتياطي للطاقة"
+  },
+  "titleFormatted": {
+    "en": "Start a backup event on [[device]] for [[duration]] minutes",
+    "nl": "Start een back-upgebeurtenis op [[device]] van [[duration]] minuten",
+    "da": "Start en backuphændelse på [[device]] i [[duration]] minutter",
+    "de": "Backup-Ereignis auf [[device]] für [[duration]] Minuten starten",
+    "es": "Iniciar un evento de respaldo en [[device]] durante [[duration]] minutos",
+    "fr": "Démarrer un événement de secours sur [[device]] pendant [[duration]] minutes",
+    "it": "Avvia un evento di backup su [[device]] per [[duration]] minuti",
+    "no": "Start en reservestrømhendelse på [[device]] i [[duration]] minutter",
+    "sv": "Starta en reservkraftshändelse på [[device]] i [[duration]] minuter",
+    "pl": "Rozpocznij zdarzenie zasilania awaryjnego w [[device]] na [[duration]] min",
+    "ru": "Запустить событие резервирования на [[device]] на [[duration]] мин",
+    "ko": "[[device]]에서 [[duration]]분 동안 백업 이벤트 시작",
+    "ar": "بدء حدث نسخ احتياطي للطاقة على [[device]] لمدة [[duration]] دقيقة"
+  },
+  "hint": {
+    "en": "Puts the Powerwall in backup mode from now for this long, for example before a storm.",
+    "nl": "Zet de Powerwall vanaf nu zo lang in de back-upmodus, bijvoorbeeld voor een storm.",
+    "da": "Sætter Powerwall i backuptilstand fra nu af i så lang tid, for eksempel før en storm.",
+    "de": "Versetzt die Powerwall ab jetzt für diese Dauer in den Backup-Modus, zum Beispiel vor einem Sturm.",
+    "es": "Pone el Powerwall en modo de respaldo desde ahora y durante este tiempo, por ejemplo antes de una tormenta.",
+    "fr": "Met le Powerwall en mode secours dès maintenant pendant cette durée, par exemple avant une tempête.",
+    "it": "Mette il Powerwall in modalità backup da adesso per questo tempo, per esempio prima di un temporale.",
+    "no": "Setter Powerwall i reservemodus fra nå av så lenge, for eksempel før en storm.",
+    "sv": "Sätter Powerwall i reservläge från och med nu så länge, till exempel före en storm.",
+    "pl": "Przełącza Powerwall w tryb zasilania awaryjnego od teraz na ten czas, na przykład przed burzą.",
+    "ru": "Переводит Powerwall в режим резервирования с этого момента на указанное время, например перед бурей.",
+    "ko": "지금부터 이 시간 동안 Powerwall을 백업 모드로 둡니다. 예: 폭풍이 오기 전.",
+    "ar": "يضع Powerwall في وضع الاحتياطي من الآن طوال هذه المدة، مثلاً قبل عاصفة."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=battery_dispatch",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "number",
+      "name": "duration",
+      "title": {
+        "en": "Duration in minutes",
+        "nl": "Duur in minuten",
+        "da": "Varighed i minutter",
+        "de": "Dauer in Minuten",
+        "es": "Duración en minutos",
+        "fr": "Durée en minutes",
+        "it": "Durata in minuti",
+        "no": "Varighet i minutter",
+        "sv": "Varaktighet i minuter",
+        "pl": "Czas trwania w minutach",
+        "ru": "Длительность в минутах",
+        "ko": "지속 시간(분)",
+        "ar": "المدة بالدقائق"
+      },
+      "min": 1,
+      "max": 10080,
+      "step": 1
+    }
+  ]
+}

@@ -41,7 +41,11 @@ const MODEL_3_CONFIG = {
   third_row_seats: false,
 };
 
-async function pairCandidate(vin: string, config: Record<string, unknown>) {
+async function pairCandidate(
+  vin: string,
+  config: Record<string, unknown>,
+  { signedCommands, streamed = {} }: { signedCommands?: boolean | null; streamed?: Record<string, unknown> } = {},
+) {
   const vehicles = {
     [vin]: {
       vin,
@@ -51,7 +55,9 @@ async function pairCandidate(vin: string, config: Record<string, unknown>) {
         fleet_telemetry: "fleet_telemetry_config_id",
         polling: false,
         config,
+        fleet: { vehicle_command_protocol_required: signedCommands },
       },
+      sse: { cache: { data: streamed } },
     },
   };
   const driver = Object.assign(new VehicleDriver(), {
@@ -86,7 +92,10 @@ function filterMatches(
   });
 }
 
-function visibleGatedCards(capabilities: string[]): string[] {
+function visibleGatedCards(
+  capabilities: string[],
+  gated = [...TONNEAU_CARDS, ...SUNROOF_CARDS],
+): string[] {
   const visible: string[] = [];
   for (const [kind, cards] of [
     ["trigger", appManifest.flow.triggers],
@@ -98,7 +107,7 @@ function visibleGatedCards(capabilities: string[]): string[] {
       args?: { type: string; filter?: string }[];
     }[]) {
       const key = `${kind}:${card.id}`;
-      if (!TONNEAU_CARDS.includes(key) && !SUNROOF_CARDS.includes(key)) {
+      if (!gated.includes(key)) {
         continue;
       }
       const deviceArg = card.args?.find((a) => a.type === "device");
@@ -140,3 +149,43 @@ test("a vehicle with a sunroof is offered the sunroof Flow cards but not the ton
     [...SUNROOF_CARDS].sort(),
   );
 });
+
+// Intent: the command cards are shown only where the vehicle supports them.
+const SIGNED_COMMAND_CARDS = [
+  "action:play_video",
+  "action:set_air_recirculation",
+  "action:set_keep_accessory_power",
+  "action:set_low_power_mode",
+  "action:start_light_show",
+  "action:stop_light_show",
+];
+const CYBERTRUCK_CARDS = [
+  "action:set_bed_light_auto",
+  "action:set_outlet_battery_limit",
+  "action:set_outlets",
+  "action:set_power_feed",
+  "action:set_power_feed_battery_limit",
+  "action:set_powershare",
+  "action:set_powershare_discharge_limit",
+  "action:set_tent_mode",
+];
+const DASHCAM_CARD = "action:save_dashcam_clip";
+const LIGHTBAR_CARD = "action:set_lightbar";
+const COMMAND_CARDS = [...SIGNED_COMMAND_CARDS, ...CYBERTRUCK_CARDS, DASHCAM_CARD, LIGHTBAR_CARD];
+
+const MODEL_3 = "LRW3F7EK4NC000001";
+const CYBERTRUCK = "7G2CEHED0RA000001";
+for (const [name, vin, config, reported, expected] of [
+  ["a Model 3 is offered the signed command and dashcam cards", MODEL_3, {}, { signedCommands: true }, [...SIGNED_COMMAND_CARDS, DASHCAM_CARD]],
+  ["a car that cannot save dashcam clips is not offered the dashcam card", MODEL_3, { dashcam_clip_save_supported: false }, { signedCommands: true }, SIGNED_COMMAND_CARDS],
+  ["a legacy Model S that takes no signed commands is offered none of their cards", "5YJSA1E2XJF000001", { dashcam_clip_save_supported: false }, { signedCommands: false }, []],
+  ["a car whose signed command support is unknown is not offered their cards", MODEL_3, {}, { signedCommands: null }, [DASHCAM_CARD]],
+  ["a Cybertruck without a light bar is offered every Cybertruck card but that one", CYBERTRUCK, {}, { signedCommands: true, streamed: { OffroadLightbarPresent: false } }, [...SIGNED_COMMAND_CARDS, ...CYBERTRUCK_CARDS, DASHCAM_CARD]],
+  ["a Cybertruck reporting a light bar is offered the light bar card too", CYBERTRUCK, {}, { signedCommands: true, streamed: { OffroadLightbarPresent: true } }, COMMAND_CARDS],
+] as const) {
+  test(name, async () => {
+    const { capabilities } = await pairCandidate(vin, { ...MODEL_3_CONFIG, ...config }, reported);
+
+    assert.deepEqual(visibleGatedCards(capabilities, COMMAND_CARDS).sort(), [...expected].sort());
+  });
+}

@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Play the previous favorite",
+    "nl": "Vorige favoriet afspelen",
+    "da": "Afspil forrige favorit",
+    "de": "Vorherigen Favoriten abspielen",
+    "es": "Reproducir el favorito anterior",
+    "fr": "Lire le favori précédent",
+    "it": "Riproduci il preferito precedente",
+    "no": "Spill av forrige favoritt",
+    "sv": "Spela föregående favorit",
+    "pl": "Odtwórz poprzedni ulubiony",
+    "ru": "Включить предыдущее избранное",
+    "ko": "이전 즐겨찾기 재생",
+    "ar": "تشغيل المفضلة السابقة"
+  },
+  "titleFormatted": {
+    "en": "Play the previous favorite on [[device]]",
+    "nl": "Speel de vorige favoriet af op [[device]]",
+    "da": "Afspil forrige favorit på [[device]]",
+    "de": "Vorherigen Favoriten auf [[device]] abspielen",
+    "es": "Reproducir el favorito anterior en [[device]]",
+    "fr": "Lire le favori précédent sur [[device]]",
+    "it": "Riproduci il preferito precedente su [[device]]",
+    "no": "Spill av forrige favoritt på [[device]]",
+    "sv": "Spela föregående favorit på [[device]]",
+    "pl": "Odtwórz poprzedni ulubiony w [[device]]",
+    "ru": "Включить предыдущее избранное на [[device]]",
+    "ko": "[[device]]에서 이전 즐겨찾기 재생",
+    "ar": "تشغيل المفضلة السابقة على [[device]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=speaker_next",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    }
+  ]
+}

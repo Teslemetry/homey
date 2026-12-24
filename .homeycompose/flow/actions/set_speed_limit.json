@@ -1,0 +1,91 @@
+{
+  "title": {
+    "en": "Set the speed limit",
+    "nl": "Snelheidslimiet instellen",
+    "da": "Indstil hastighedsgrænsen",
+    "de": "Geschwindigkeitslimit festlegen",
+    "es": "Establecer el límite de velocidad",
+    "fr": "Définir la limite de vitesse",
+    "it": "Imposta il limite di velocità",
+    "no": "Angi fartsgrensen",
+    "sv": "Ställ in hastighetsgränsen",
+    "pl": "Ustaw limit prędkości",
+    "ru": "Задать ограничение скорости",
+    "ko": "속도 제한 설정",
+    "ar": "ضبط حد السرعة"
+  },
+  "titleFormatted": {
+    "en": "Set the speed limit of [[device]] to [[speed]] km/h",
+    "nl": "Stel de snelheidslimiet van [[device]] in op [[speed]] km/u",
+    "da": "Indstil hastighedsgrænsen for [[device]] til [[speed]] km/t",
+    "de": "Geschwindigkeitslimit von [[device]] auf [[speed]] km/h festlegen",
+    "es": "Establecer el límite de velocidad de [[device]] en [[speed]] km/h",
+    "fr": "Définir la limite de vitesse de [[device]] à [[speed]] km/h",
+    "it": "Imposta il limite di velocità di [[device]] a [[speed]] km/h",
+    "no": "Angi fartsgrensen for [[device]] til [[speed]] km/t",
+    "sv": "Ställ in hastighetsgränsen för [[device]] till [[speed]] km/h",
+    "pl": "Ustaw limit prędkości [[device]] na [[speed]] km/h",
+    "ru": "Задать ограничение скорости [[device]]: [[speed]] км/ч",
+    "ko": "[[device]]의 속도 제한을 [[speed]] km/h로 설정",
+    "ar": "ضبط حد سرعة [[device]] على [[speed]] كم/س"
+  },
+  "hint": {
+    "en": "Sets the speed for Speed Limit Mode, rounded to a whole mph. Use Activate speed limit to turn the mode on.",
+    "nl": "Stelt de snelheid voor de snelheidslimietmodus in, afgerond op hele mph. Gebruik Snelheidslimiet activeren om de modus aan te zetten.",
+    "da": "Indstiller hastigheden for hastighedsgrænsetilstand, afrundet til hele mph. Brug kortet til at aktivere hastighedsgrænsen for at slå tilstanden til.",
+    "de": "Legt die Geschwindigkeit für den Limit-Modus fest, gerundet auf ganze mph. Schalte den Modus mit der Karte zum Aktivieren des Geschwindigkeitslimits ein.",
+    "es": "Establece la velocidad del modo de límite de velocidad, redondeada a mph enteras. Usa la tarjeta para activar el límite de velocidad para encender el modo.",
+    "fr": "Définit la vitesse du mode limite de vitesse, arrondie au mph entier. Utilisez la carte d'activation de la limite de vitesse pour activer le mode.",
+    "it": "Imposta la velocità della modalità limite di velocità, arrotondata a mph interi. Usa la scheda di attivazione del limite di velocità per attivare la modalità.",
+    "no": "Angir hastigheten for fartsgrensemodus, avrundet til hele mph. Bruk kortet for å aktivere fartsgrensen for å slå på modusen.",
+    "sv": "Ställer in hastigheten för hastighetsgränsläget, avrundad till hela mph. Använd kortet för att aktivera hastighetsgränsen för att slå på läget.",
+    "pl": "Ustawia prędkość trybu limitu prędkości, zaokrągloną do pełnych mph. Aby włączyć tryb, użyj karty aktywacji limitu prędkości.",
+    "ru": "Задаёт скорость для режима ограничения, округляя до целых миль в час. Чтобы включить режим, используйте карточку активации ограничения скорости.",
+    "ko": "속도 제한 모드의 속도를 정수 mph로 반올림하여 설정합니다. 모드를 켜려면 속도 제한 활성화 카드를 사용하세요.",
+    "ar": "يضبط سرعة وضع حد السرعة مقرّبة إلى أقرب ميل في الساعة. استخدم بطاقة تفعيل حد السرعة لتشغيل الوضع."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "capabilities=measure_speed",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "no": "Enhet",
+        "sv": "Enhet",
+        "pl": "Urządzenie",
+        "ru": "Устройство",
+        "ko": "장치",
+        "ar": "الجهاز"
+      }
+    },
+    {
+      "type": "number",
+      "name": "speed",
+      "title": {
+        "en": "Speed",
+        "nl": "Snelheid",
+        "da": "Hastighed",
+        "de": "Geschwindigkeit",
+        "es": "Velocidad",
+        "fr": "Vitesse",
+        "it": "Velocità",
+        "no": "Hastighet",
+        "sv": "Hastighet",
+        "pl": "Prędkość",
+        "ru": "Скорость",
+        "ko": "속도",
+        "ar": "السرعة"
+      },
+      "min": 80,
+      "max": 193,
+      "step": 1
+    }
+  ]
+}
