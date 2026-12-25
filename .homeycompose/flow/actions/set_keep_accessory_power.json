@@ -30,19 +30,19 @@
     "ar": "ضبط Keep Accessory Power On على [[device]] إلى [[state]]"
   },
   "hint": {
-    "en": "Keeps the car's USB ports and accessory sockets powered after you leave. This uses the car's battery.",
-    "nl": "Houdt de USB-poorten en accessoireaansluitingen van de auto onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van de auto.",
-    "da": "Holder strøm på bilens USB-porte og tilbehørsstik, når du forlader den. Det bruger af bilens batteri.",
-    "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Autos nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Autos.",
-    "es": "Mantiene la corriente en los puertos USB y las tomas del coche cuando te vas. Consume batería del coche.",
-    "fr": "Garde les ports USB et les prises de la voiture alimentés après votre départ. Cela consomme la batterie de la voiture.",
-    "it": "Mantiene alimentate le porte USB e le prese dell'auto dopo che sei uscito. Consuma la batteria dell'auto.",
-    "no": "Holder strøm på bilens USB-porter og tilbehørsuttak etter at du har gått. Det bruker av bilens batteri.",
-    "sv": "Håller bilens USB-portar och tillbehörsuttag strömsatta efter att du lämnat den. Det drar från bilens batteri.",
-    "pl": "Utrzymuje zasilanie portów USB i gniazd w samochodzie po jego opuszczeniu. Zużywa to baterię samochodu.",
+    "en": "Keeps the vehicle's USB ports and accessory sockets powered after you leave. This uses the vehicle's battery.",
+    "nl": "Houdt de USB-poorten en accessoireaansluitingen van het voertuig onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van het voertuig.",
+    "da": "Holder strøm på køretøjets USB-porte og tilbehørsstik, når du forlader det. Det bruger af køretøjets batteri.",
+    "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Fahrzeugs nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Fahrzeugs.",
+    "es": "Mantiene la corriente en los puertos USB y las tomas del vehículo cuando te vas. Consume batería del vehículo.",
+    "fr": "Garde les ports USB et les prises du véhicule alimentés après votre départ. Cela consomme la batterie du véhicule.",
+    "it": "Mantiene alimentate le porte USB e le prese del veicolo dopo che sei uscito. Consuma la batteria del veicolo.",
+    "no": "Holder strøm på kjøretøyets USB-porter og tilbehørsuttak etter at du har gått. Det bruker av kjøretøyets batteri.",
+    "sv": "Håller fordonets USB-portar och tillbehörsuttag strömsatta efter att du lämnat det. Det drar från fordonets batteri.",
+    "pl": "Utrzymuje zasilanie portów USB i gniazd w pojeździe po jego opuszczeniu. Zużywa to baterię pojazdu.",
     "ru": "Оставляет питание USB-портов и розеток автомобиля после вашего ухода. Это расходует батарею автомобиля.",
     "ko": "차에서 내린 후에도 USB 포트와 액세서리 소켓의 전원을 유지합니다. 차량 배터리를 사용합니다.",
-    "ar": "يُبقي منافذ USB ومقابس الملحقات في السيارة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية السيارة."
+    "ar": "يُبقي منافذ USB ومقابس الملحقات في المركبة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية المركبة."
   },
   "args": [
     {

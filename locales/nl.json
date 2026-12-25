@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Ongeldige vernieuw token. Gelieve opnieuw in te loggen.",
     "energy_site_not_found": "Energielocatie niet gevonden.",
     "vehicle_not_found": "Voertuig niet gevonden.",
-    "charge_limit_unknown": "De laadlimiet van de auto is nog niet bekend, dus Charge on Solar kan niet worden ingesteld.",
+    "charge_limit_unknown": "De laadlimiet van het voertuig is nog niet bekend, dus Charge on Solar kan niet worden ingesteld.",
     "wall_connector_not_found": "Wall Connector niet gevonden.",
     "subscription_required": "Abonnement vereist. Controleer uw Teslemetry-abonnement.",
     "vehicle_access_required": "Dit voertuig heeft geen toegang meer tot Teslemetry. Controleer uw Teslemetry-abonnement.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "De Powerwall weigerde: het huis verbruikt meer vermogen dan hij los van het net kan leveren. Verbruik minder en probeer het opnieuw.",
     "island_low_energy": "De Powerwall weigerde: de lading is te laag om van het net los te koppelen.",
     "island_excessive_solar": "De Powerwall weigerde: de zonnepanelen leveren meer vermogen dan hij los van het net kan opnemen. Probeer het opnieuw bij minder zonneproductie.",
-    "manual_precon_low_battery": "De auto weigerde: de accu is te leeg om voor te conditioneren.",
-    "manual_precon_dc_charger_connected": "De auto weigerde: hij is aangesloten op een DC-snellader.",
-    "manual_precon_navigating_to_supercharger": "De auto weigerde: hij navigeert naar een Supercharger.",
-    "manual_precon_not_supported": "De auto weigerde: hij ondersteunt geen accuvoorconditionering.",
-    "manual_precon_not_preconditioning": "De auto weigerde: hij is de accu niet aan het voorconditioneren."
+    "manual_precon_low_battery": "Het voertuig weigerde: de accu is te leeg om voor te conditioneren.",
+    "manual_precon_dc_charger_connected": "Het voertuig weigerde: het is aangesloten op een DC-snellader.",
+    "manual_precon_navigating_to_supercharger": "Het voertuig weigerde: het navigeert naar een Supercharger.",
+    "manual_precon_not_supported": "Het voertuig weigerde: het ondersteunt geen accuvoorconditionering.",
+    "manual_precon_not_preconditioning": "Het voertuig weigerde: het is de accu niet aan het voorconditioneren."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "Energiebesparingsmodus staat aan in de auto",
-    "door_open": "Er staat een portier open op de auto",
-    "climate_keeper_active": "Klimaatbehoud staat aan in de auto",
-    "software_update_in_progress": "De auto installeert een software-update"
+    "low_power_mode_low_soc": "Energiebesparingsmodus staat aan in het voertuig",
+    "door_open": "Er staat een portier open op het voertuig",
+    "climate_keeper_active": "Klimaatbehoud staat aan in het voertuig",
+    "software_update_in_progress": "Het voertuig installeert een software-update"
   },
   "warning": {
     "no_data_since": "Geen gegevens sinds __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "De lokale verbinding heeft een Homey Pro nodig op hetzelfde netwerk als je Powerwall. Homey Cloud kan je thuisnetwerk niet bereiken."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey controleert zijn sleutel bij de auto. Als de auto om een sleutelkaart vraagt, houd die dan tegen de middenconsole.",
-    "paired": "__name__: de sleutel van Homey staat op de auto, dus Homey kan hem via Bluetooth bereiken.",
-    "not_found": "__name__: Homey kon de auto niet via Bluetooth bereiken. Parkeer hem dicht bij Homey en zet Bluetooth opnieuw aan.",
+    "tap_key_card": "Homey controleert zijn sleutel bij het voertuig. Als het voertuig om een sleutelkaart vraagt, houd die dan tegen de middenconsole.",
+    "paired": "__name__: de sleutel van Homey staat op het voertuig, dus Homey kan het via Bluetooth bereiken.",
+    "not_found": "__name__: Homey kon het voertuig niet via Bluetooth bereiken. Parkeer het dicht bij Homey en zet Bluetooth opnieuw aan.",
     "tap_timeout": "__name__: er werd niet op tijd een sleutelkaart aangeboden. Zet Bluetooth opnieuw aan om het nog eens te proberen.",
-    "declined": "__name__: de auto heeft de sleutel van Homey geweigerd.",
-    "failed": "__name__: de auto heeft de sleutel van Homey niet toegevoegd. Zet Bluetooth opnieuw aan om het nog eens te proberen."
+    "declined": "__name__: het voertuig heeft de sleutel van Homey geweigerd.",
+    "failed": "__name__: het voertuig heeft de sleutel van Homey niet toegevoegd. Zet Bluetooth opnieuw aan om het nog eens te proberen."
   }
 }

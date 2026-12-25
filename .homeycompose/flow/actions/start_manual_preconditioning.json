@@ -30,19 +30,19 @@
     "ar": "بدء التهيئة المسبقة لبطارية [[device]]"
   },
   "hint": {
-    "en": "Warms the battery for fast charging. Needs car software 2026.44 or later.",
-    "nl": "Verwarmt de accu voor snelladen. Vereist autosoftware 2026.44 of nieuwer.",
-    "da": "Varmer batteriet op til hurtigopladning. Kræver bilsoftware 2026.44 eller nyere.",
+    "en": "Warms the battery for fast charging. Needs vehicle software 2026.44 or later.",
+    "nl": "Verwarmt de accu voor snelladen. Vereist voertuigsoftware 2026.44 of nieuwer.",
+    "da": "Varmer batteriet op til hurtigopladning. Kræver køretøjssoftware 2026.44 eller nyere.",
     "de": "Wärmt die Batterie für das Schnellladen vor. Erfordert Fahrzeugsoftware 2026.44 oder neuer.",
-    "es": "Calienta la batería para la carga rápida. Requiere el software del coche 2026.44 o posterior.",
+    "es": "Calienta la batería para la carga rápida. Requiere el software del vehículo 2026.44 o posterior.",
     "fr": "Réchauffe la batterie pour la recharge rapide. Nécessite le logiciel du véhicule 2026.44 ou ultérieur.",
-    "it": "Riscalda la batteria per la ricarica rapida. Richiede il software dell'auto 2026.44 o successivo.",
-    "no": "Varmer opp batteriet for hurtiglading. Krever bilprogramvare 2026.44 eller nyere.",
-    "sv": "Värmer batteriet inför snabbladdning. Kräver bilprogramvara 2026.44 eller senare.",
-    "pl": "Podgrzewa akumulator do szybkiego ładowania. Wymaga oprogramowania samochodu 2026.44 lub nowszego.",
+    "it": "Riscalda la batteria per la ricarica rapida. Richiede il software del veicolo 2026.44 o successivo.",
+    "no": "Varmer opp batteriet for hurtiglading. Krever kjøretøyprogramvare 2026.44 eller nyere.",
+    "sv": "Värmer batteriet inför snabbladdning. Kräver fordonsprogramvara 2026.44 eller senare.",
+    "pl": "Podgrzewa akumulator do szybkiego ładowania. Wymaga oprogramowania pojazdu 2026.44 lub nowszego.",
     "ru": "Прогревает батарею для быстрой зарядки. Требуется ПО автомобиля 2026.44 или новее.",
     "ko": "급속 충전을 위해 배터리를 데웁니다. 차량 소프트웨어 2026.44 이상이 필요합니다.",
-    "ar": "تدفئة البطارية للشحن السريع. يتطلب برنامج السيارة 2026.44 أو أحدث."
+    "ar": "تدفئة البطارية للشحن السريع. يتطلب برنامج المركبة 2026.44 أو أحدث."
   },
   "args": [
     {

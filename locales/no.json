@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Ugyldig oppfriskningstoken. Vennligst logg inn på nytt.",
     "energy_site_not_found": "Energianlegg ikke funnet.",
     "vehicle_not_found": "Kjøretøy ikke funnet.",
-    "charge_limit_unknown": "Bilens ladegrense er ikke kjent ennå, så Charge on Solar kan ikke stilles inn.",
+    "charge_limit_unknown": "Kjøretøyets ladegrense er ikke kjent ennå, så Charge on Solar kan ikke stilles inn.",
     "wall_connector_not_found": "Wall Connector ikke funnet.",
     "subscription_required": "Abonnement er nødvendig. Vennligst sjekk ditt Teslemetry-abonnement.",
     "vehicle_access_required": "Dette kjøretøyet har ikke lenger tilgang til Teslemetry. Vennligst sjekk ditt Teslemetry-abonnement.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "Powerwall avslo: hjemmet bruker mer effekt enn den kan levere uten nettet. Bruk mindre strøm og prøv igjen.",
     "island_low_energy": "Powerwall avslo: ladenivået er for lavt til å koble fra nettet.",
     "island_excessive_solar": "Powerwall avslo: solcellene produserer mer effekt enn den kan ta imot uten nettet. Prøv igjen når solproduksjonen er lavere.",
-    "manual_precon_low_battery": "Bilen avviste: batteriet er for lavt til forhåndskondisjonering.",
-    "manual_precon_dc_charger_connected": "Bilen avviste: den er koblet til en DC-hurtiglader.",
-    "manual_precon_navigating_to_supercharger": "Bilen avviste: den navigerer til en Supercharger.",
-    "manual_precon_not_supported": "Bilen avviste: den støtter ikke forhåndskondisjonering av batteriet.",
-    "manual_precon_not_preconditioning": "Bilen avviste: den forhåndskondisjonerer ikke batteriet."
+    "manual_precon_low_battery": "Kjøretøyet avviste: batteriet er for lavt til forhåndskondisjonering.",
+    "manual_precon_dc_charger_connected": "Kjøretøyet avviste: det er koblet til en DC-hurtiglader.",
+    "manual_precon_navigating_to_supercharger": "Kjøretøyet avviste: det navigerer til en Supercharger.",
+    "manual_precon_not_supported": "Kjøretøyet avviste: det støtter ikke forhåndskondisjonering av batteriet.",
+    "manual_precon_not_preconditioning": "Kjøretøyet avviste: det forhåndskondisjonerer ikke batteriet."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "Lavstrømsmodus er på i bilen",
-    "door_open": "En dør er åpen på bilen",
-    "climate_keeper_active": "Klimaholder er på i bilen",
-    "software_update_in_progress": "Bilen installerer en programvareoppdatering"
+    "low_power_mode_low_soc": "Lavstrømsmodus er på i kjøretøyet",
+    "door_open": "En dør er åpen på kjøretøyet",
+    "climate_keeper_active": "Klimaholder er på i kjøretøyet",
+    "software_update_in_progress": "Kjøretøyet installerer en programvareoppdatering"
   },
   "warning": {
     "no_data_since": "Ingen data siden __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "Den lokale tilkoblingen krever en Homey Pro på samme nettverk som Powerwall. Homey Cloud når ikke hjemmenettverket ditt."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey sjekker nøkkelen sin hos bilen. Hvis bilen ber om et nøkkelkort, hold det mot midtkonsollen.",
-    "paired": "__name__: Homeys nøkkel er på bilen, så Homey kan nå den via Bluetooth.",
-    "not_found": "__name__: Homey fikk ikke kontakt med bilen via Bluetooth. Parker den nær Homey og slå på Bluetooth igjen.",
+    "tap_key_card": "Homey sjekker nøkkelen sin hos kjøretøyet. Hvis kjøretøyet ber om et nøkkelkort, hold det mot midtkonsollen.",
+    "paired": "__name__: Homeys nøkkel er på kjøretøyet, så Homey kan nå det via Bluetooth.",
+    "not_found": "__name__: Homey fikk ikke kontakt med kjøretøyet via Bluetooth. Parker det nær Homey og slå på Bluetooth igjen.",
     "tap_timeout": "__name__: Ingen nøkkelkort ble holdt mot konsollen i tide. Slå på Bluetooth igjen for å prøve på nytt.",
-    "declined": "__name__: Bilen avviste Homeys nøkkel.",
-    "failed": "__name__: Bilen la ikke til Homeys nøkkel. Slå på Bluetooth igjen for å prøve på nytt."
+    "declined": "__name__: Kjøretøyet avviste Homeys nøkkel.",
+    "failed": "__name__: Kjøretøyet la ikke til Homeys nøkkel. Slå på Bluetooth igjen for å prøve på nytt."
   }
 }

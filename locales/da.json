@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Ugyldigt fornyelsestoken. Venligst godkend igen.",
     "energy_site_not_found": "Energianlæg ikke fundet.",
     "vehicle_not_found": "Køretøj ikke fundet.",
-    "charge_limit_unknown": "Bilens opladningsgrænse er endnu ikke kendt, så Charge on Solar kan ikke indstilles.",
+    "charge_limit_unknown": "Køretøjets opladningsgrænse er endnu ikke kendt, så Charge on Solar kan ikke indstilles.",
     "wall_connector_not_found": "Wall Connector ikke fundet.",
     "subscription_required": "Abonnement kræves. Venligst tjek dit Teslemetry abonnement.",
     "vehicle_access_required": "Dette køretøj har ikke længere adgang til Teslemetry. Venligst tjek dit Teslemetry abonnement.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "Powerwall afviste: hjemmet bruger mere effekt, end den kan levere off-grid. Brug mindre strøm, og prøv igen.",
     "island_low_energy": "Powerwall afviste: opladningen er for lav til at gå off-grid.",
     "island_excessive_solar": "Powerwall afviste: solcellerne producerer mere effekt, end den kan optage off-grid. Prøv igen, når solproduktionen er lavere.",
-    "manual_precon_low_battery": "Bilen afviste: batteriet er for lavt til forkonditionering.",
-    "manual_precon_dc_charger_connected": "Bilen afviste: den er tilsluttet en DC-hurtiglader.",
-    "manual_precon_navigating_to_supercharger": "Bilen afviste: den navigerer til en Supercharger.",
-    "manual_precon_not_supported": "Bilen afviste: den understøtter ikke forkonditionering af batteriet.",
-    "manual_precon_not_preconditioning": "Bilen afviste: den forkonditionerer ikke batteriet."
+    "manual_precon_low_battery": "Køretøjet afviste: batteriet er for lavt til forkonditionering.",
+    "manual_precon_dc_charger_connected": "Køretøjet afviste: det er tilsluttet en DC-hurtiglader.",
+    "manual_precon_navigating_to_supercharger": "Køretøjet afviste: det navigerer til en Supercharger.",
+    "manual_precon_not_supported": "Køretøjet afviste: det understøtter ikke forkonditionering af batteriet.",
+    "manual_precon_not_preconditioning": "Køretøjet afviste: det forkonditionerer ikke batteriet."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "Lavstrømstilstand er slået til i bilen",
-    "door_open": "En dør er åben på bilen",
-    "climate_keeper_active": "Klimaholder er slået til i bilen",
-    "software_update_in_progress": "Bilen installerer en softwareopdatering"
+    "low_power_mode_low_soc": "Lavstrømstilstand er slået til i køretøjet",
+    "door_open": "En dør er åben på køretøjet",
+    "climate_keeper_active": "Klimaholder er slået til i køretøjet",
+    "software_update_in_progress": "Køretøjet installerer en softwareopdatering"
   },
   "warning": {
     "no_data_since": "Ingen data siden __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "Den lokale forbindelse kræver en Homey Pro på samme netværk som din Powerwall. Homey Cloud kan ikke nå dit hjemmenetværk."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey tjekker sin nøgle hos bilen. Hvis bilen beder om et nøglekort, så hold det mod midterkonsollen.",
-    "paired": "__name__: Homeys nøgle er på bilen, så Homey kan nå den via Bluetooth.",
-    "not_found": "__name__: Homey kunne ikke nå bilen via Bluetooth. Parkér den tæt på Homey, og slå Bluetooth til igen.",
+    "tap_key_card": "Homey tjekker sin nøgle hos køretøjet. Hvis køretøjet beder om et nøglekort, så hold det mod midterkonsollen.",
+    "paired": "__name__: Homeys nøgle er på køretøjet, så Homey kan nå det via Bluetooth.",
+    "not_found": "__name__: Homey kunne ikke nå køretøjet via Bluetooth. Parkér det tæt på Homey, og slå Bluetooth til igen.",
     "tap_timeout": "__name__: Der blev ikke holdt et nøglekort mod konsollen i tide. Slå Bluetooth til igen for at prøve igen.",
-    "declined": "__name__: Bilen afviste Homeys nøgle.",
-    "failed": "__name__: Bilen tilføjede ikke Homeys nøgle. Slå Bluetooth til igen for at prøve igen."
+    "declined": "__name__: Køretøjet afviste Homeys nøgle.",
+    "failed": "__name__: Køretøjet tilføjede ikke Homeys nøgle. Slå Bluetooth til igen for at prøve igen."
   }
 }

@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Token di refresh non valido. Per favore riautenticati.",
     "energy_site_not_found": "Sito energetico non trovato.",
     "vehicle_not_found": "Veicolo non trovato.",
-    "charge_limit_unknown": "Il limite di carica dell'auto non è ancora noto, quindi Charge on Solar non può essere impostato.",
+    "charge_limit_unknown": "Il limite di carica del veicolo non è ancora noto, quindi Charge on Solar non può essere impostato.",
     "wall_connector_not_found": "Wall Connector non trovato.",
     "subscription_required": "Abbonamento richiesto. Per favore controlla il tuo abbonamento a Teslemetry.",
     "vehicle_access_required": "Questo veicolo non ha più accesso a Teslemetry. Per favore controlla il tuo abbonamento a Teslemetry.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "Il Powerwall ha rifiutato: la casa consuma più potenza di quanta ne possa fornire senza rete. Riduci i consumi e riprova.",
     "island_low_energy": "Il Powerwall ha rifiutato: la carica è troppo bassa per scollegarsi dalla rete.",
     "island_excessive_solar": "Il Powerwall ha rifiutato: il solare produce più potenza di quanta ne possa assorbire senza rete. Riprova quando la produzione solare è più bassa.",
-    "manual_precon_low_battery": "L'auto ha rifiutato: la batteria è troppo scarica per il precondizionamento.",
-    "manual_precon_dc_charger_connected": "L'auto ha rifiutato: è collegata a un caricatore rapido CC.",
-    "manual_precon_navigating_to_supercharger": "L'auto ha rifiutato: sta navigando verso un Supercharger.",
-    "manual_precon_not_supported": "L'auto ha rifiutato: non supporta il precondizionamento della batteria.",
-    "manual_precon_not_preconditioning": "L'auto ha rifiutato: non sta precondizionando la batteria."
+    "manual_precon_low_battery": "Il veicolo ha rifiutato: la batteria è troppo scarica per il precondizionamento.",
+    "manual_precon_dc_charger_connected": "Il veicolo ha rifiutato: è collegato a un caricatore rapido CC.",
+    "manual_precon_navigating_to_supercharger": "Il veicolo ha rifiutato: sta navigando verso un Supercharger.",
+    "manual_precon_not_supported": "Il veicolo ha rifiutato: non supporta il precondizionamento della batteria.",
+    "manual_precon_not_preconditioning": "Il veicolo ha rifiutato: non sta precondizionando la batteria."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "La modalità a basso consumo è attiva nell'auto",
-    "door_open": "Una portiera dell'auto è aperta",
-    "climate_keeper_active": "Il mantenimento del clima è attivo nell'auto",
-    "software_update_in_progress": "L'auto sta installando un aggiornamento software"
+    "low_power_mode_low_soc": "La modalità a basso consumo è attiva nel veicolo",
+    "door_open": "Una portiera del veicolo è aperta",
+    "climate_keeper_active": "Il mantenimento del clima è attivo nel veicolo",
+    "software_update_in_progress": "Il veicolo sta installando un aggiornamento software"
   },
   "warning": {
     "no_data_since": "Nessun dato dalle __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "La connessione locale richiede un Homey Pro sulla stessa rete della tua Powerwall. Homey Cloud non può raggiungere la tua rete domestica."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey sta verificando la sua chiave con l'auto. Se l'auto chiede una tessera chiave, appoggiala sulla console centrale.",
-    "paired": "__name__: la chiave di Homey è sull'auto, quindi Homey può raggiungerla tramite Bluetooth.",
-    "not_found": "__name__: Homey non è riuscito a raggiungere l'auto tramite Bluetooth. Parcheggiala vicino a Homey e riattiva il Bluetooth.",
+    "tap_key_card": "Homey sta verificando la sua chiave con il veicolo. Se il veicolo chiede una tessera chiave, appoggiala sulla console centrale.",
+    "paired": "__name__: la chiave di Homey è sul veicolo, quindi Homey può raggiungerlo tramite Bluetooth.",
+    "not_found": "__name__: Homey non è riuscito a raggiungere il veicolo tramite Bluetooth. Parcheggialo vicino a Homey e riattiva il Bluetooth.",
     "tap_timeout": "__name__: nessuna tessera chiave è stata appoggiata in tempo. Riattiva il Bluetooth per riprovare.",
-    "declined": "__name__: l'auto ha rifiutato la chiave di Homey.",
-    "failed": "__name__: l'auto non ha aggiunto la chiave di Homey. Riattiva il Bluetooth per riprovare."
+    "declined": "__name__: il veicolo ha rifiutato la chiave di Homey.",
+    "failed": "__name__: il veicolo non ha aggiunto la chiave di Homey. Riattiva il Bluetooth per riprovare."
   }
 }

@@ -30,19 +30,19 @@
     "ar": "حفظ مقطع من كاميرا [[device]]"
   },
   "hint": {
-    "en": "Saves the last 10 minutes to the car's USB drive.",
-    "nl": "Slaat de laatste 10 minuten op de USB-stick van de auto op.",
-    "da": "Gemmer de seneste 10 minutter på bilens USB-drev.",
-    "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Autos.",
-    "es": "Guarda los últimos 10 minutos en la unidad USB del coche.",
-    "fr": "Enregistre les 10 dernières minutes sur la clé USB de la voiture.",
-    "it": "Salva gli ultimi 10 minuti sull'unità USB dell'auto.",
-    "no": "Lagrer de siste 10 minuttene på bilens USB-enhet.",
-    "sv": "Sparar de senaste 10 minuterna på bilens USB-enhet.",
-    "pl": "Zapisuje ostatnie 10 minut na pendrivie w samochodzie.",
+    "en": "Saves the last 10 minutes to the vehicle's USB drive.",
+    "nl": "Slaat de laatste 10 minuten op de USB-stick van het voertuig op.",
+    "da": "Gemmer de seneste 10 minutter på køretøjets USB-drev.",
+    "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Fahrzeugs.",
+    "es": "Guarda los últimos 10 minutos en la unidad USB del vehículo.",
+    "fr": "Enregistre les 10 dernières minutes sur la clé USB du véhicule.",
+    "it": "Salva gli ultimi 10 minuti sull'unità USB del veicolo.",
+    "no": "Lagrer de siste 10 minuttene på kjøretøyets USB-enhet.",
+    "sv": "Sparar de senaste 10 minuterna på fordonets USB-enhet.",
+    "pl": "Zapisuje ostatnie 10 minut na pendrivie w pojeździe.",
     "ru": "Сохраняет последние 10 минут на USB-накопитель автомобиля.",
     "ko": "최근 10분을 차량의 USB 드라이브에 저장합니다.",
-    "ar": "يحفظ آخر 10 دقائق على وحدة USB في السيارة."
+    "ar": "يحفظ آخر 10 دقائق على وحدة USB في المركبة."
   },
   "args": [
     {

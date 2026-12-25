@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Ogiltig uppdateringstoken. Vänligen autentisera om.",
     "energy_site_not_found": "Energianläggning hittades inte.",
     "vehicle_not_found": "Fordon hittades inte.",
-    "charge_limit_unknown": "Bilens laddgräns är ännu inte känd, så Charge on Solar kan inte ställas in.",
+    "charge_limit_unknown": "Fordonets laddgräns är ännu inte känd, så Charge on Solar kan inte ställas in.",
     "wall_connector_not_found": "Wall Connector hittades inte.",
     "subscription_required": "Prenumeration krävs. Vänligen kontrollera din Teslemetry-prenumeration.",
     "vehicle_access_required": "Detta fordon har inte längre åtkomst till Teslemetry. Vänligen kontrollera din Teslemetry-prenumeration.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "Powerwall nekade: hemmet använder mer effekt än den kan leverera utan elnätet. Använd mindre el och försök igen.",
     "island_low_energy": "Powerwall nekade: laddningen är för låg för att koppla från elnätet.",
     "island_excessive_solar": "Powerwall nekade: solcellerna producerar mer effekt än den kan ta emot utan elnätet. Försök igen när solproduktionen är lägre.",
-    "manual_precon_low_battery": "Bilen nekade: batteriet är för lågt för förkonditionering.",
-    "manual_precon_dc_charger_connected": "Bilen nekade: den är ansluten till en DC-snabbladdare.",
-    "manual_precon_navigating_to_supercharger": "Bilen nekade: den navigerar till en Supercharger.",
-    "manual_precon_not_supported": "Bilen nekade: den stöder inte förkonditionering av batteriet.",
-    "manual_precon_not_preconditioning": "Bilen nekade: den förkonditionerar inte batteriet."
+    "manual_precon_low_battery": "Fordonet nekade: batteriet är för lågt för förkonditionering.",
+    "manual_precon_dc_charger_connected": "Fordonet nekade: det är anslutet till en DC-snabbladdare.",
+    "manual_precon_navigating_to_supercharger": "Fordonet nekade: det navigerar till en Supercharger.",
+    "manual_precon_not_supported": "Fordonet nekade: det stöder inte förkonditionering av batteriet.",
+    "manual_precon_not_preconditioning": "Fordonet nekade: det förkonditionerar inte batteriet."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "Lågeffektläge är på i bilen",
-    "door_open": "En dörr är öppen på bilen",
-    "climate_keeper_active": "Klimathållning är på i bilen",
-    "software_update_in_progress": "Bilen installerar en programuppdatering"
+    "low_power_mode_low_soc": "Lågeffektläge är på i fordonet",
+    "door_open": "En dörr är öppen på fordonet",
+    "climate_keeper_active": "Klimathållning är på i fordonet",
+    "software_update_in_progress": "Fordonet installerar en programuppdatering"
   },
   "warning": {
     "no_data_since": "Inga data sedan __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "Den lokala anslutningen kräver en Homey Pro i samma nätverk som din Powerwall. Homey Cloud når inte ditt hemnätverk."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey kontrollerar sin nyckel med bilen. Om bilen ber om ett nyckelkort, håll det mot mittkonsolen.",
-    "paired": "__name__: Homeys nyckel finns på bilen, så Homey kan nå den via Bluetooth.",
-    "not_found": "__name__: Homey nådde inte bilen via Bluetooth. Parkera den nära Homey och slå på Bluetooth igen.",
+    "tap_key_card": "Homey kontrollerar sin nyckel med fordonet. Om fordonet ber om ett nyckelkort, håll det mot mittkonsolen.",
+    "paired": "__name__: Homeys nyckel finns på fordonet, så Homey kan nå det via Bluetooth.",
+    "not_found": "__name__: Homey nådde inte fordonet via Bluetooth. Parkera det nära Homey och slå på Bluetooth igen.",
     "tap_timeout": "__name__: Inget nyckelkort hölls mot konsolen i tid. Slå på Bluetooth igen för att försöka på nytt.",
-    "declined": "__name__: Bilen avböjde Homeys nyckel.",
-    "failed": "__name__: Bilen lade inte till Homeys nyckel. Slå på Bluetooth igen för att försöka på nytt."
+    "declined": "__name__: Fordonet avböjde Homeys nyckel.",
+    "failed": "__name__: Fordonet lade inte till Homeys nyckel. Slå på Bluetooth igen för att försöka på nytt."
   }
 }
