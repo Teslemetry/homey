@@ -30,19 +30,19 @@
     "ar": "تشغيل [[url]] على شاشة [[device]]"
   },
   "hint": {
-    "en": "Works with links from video services the car supports, such as YouTube and Netflix.",
-    "nl": "Werkt met links van videodiensten die de auto ondersteunt, zoals YouTube en Netflix.",
-    "da": "Virker med links fra videotjenester, som bilen understøtter, f.eks. YouTube og Netflix.",
-    "de": "Funktioniert mit Links von Videodiensten, die das Auto unterstützt, etwa YouTube und Netflix.",
-    "es": "Funciona con enlaces de servicios de vídeo compatibles con el coche, como YouTube y Netflix.",
-    "fr": "Fonctionne avec les liens des services vidéo pris en charge par la voiture, comme YouTube et Netflix.",
-    "it": "Funziona con i link dei servizi video supportati dall'auto, come YouTube e Netflix.",
-    "no": "Fungerer med lenker fra videotjenester bilen støtter, som YouTube og Netflix.",
-    "sv": "Fungerar med länkar från videotjänster som bilen stöder, som YouTube och Netflix.",
-    "pl": "Działa z linkami z serwisów wideo obsługiwanych przez samochód, takich jak YouTube i Netflix.",
+    "en": "Works with links from video services the vehicle supports, such as YouTube and Netflix.",
+    "nl": "Werkt met links van videodiensten die het voertuig ondersteunt, zoals YouTube en Netflix.",
+    "da": "Virker med links fra videotjenester, som køretøjet understøtter, f.eks. YouTube og Netflix.",
+    "de": "Funktioniert mit Links von Videodiensten, die das Fahrzeug unterstützt, etwa YouTube und Netflix.",
+    "es": "Funciona con enlaces de servicios de vídeo compatibles con el vehículo, como YouTube y Netflix.",
+    "fr": "Fonctionne avec les liens des services vidéo pris en charge par le véhicule, comme YouTube et Netflix.",
+    "it": "Funziona con i link dei servizi video supportati dal veicolo, come YouTube e Netflix.",
+    "no": "Fungerer med lenker fra videotjenester kjøretøyet støtter, som YouTube og Netflix.",
+    "sv": "Fungerar med länkar från videotjänster som fordonet stöder, som YouTube och Netflix.",
+    "pl": "Działa z linkami z serwisów wideo obsługiwanych przez pojazd, takich jak YouTube i Netflix.",
     "ru": "Работает со ссылками видеосервисов, которые поддерживает автомобиль, например YouTube и Netflix.",
     "ko": "YouTube, Netflix 등 차량이 지원하는 동영상 서비스의 링크로 작동합니다.",
-    "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها السيارة، مثل YouTube وNetflix."
+    "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها المركبة، مثل YouTube وNetflix."
   },
   "args": [
     {

@@ -1,18 +1,18 @@
 {
   "title": {
-    "en": "Play a sound outside the car",
-    "nl": "Geluid buiten de auto afspelen",
-    "da": "Afspil en lyd uden for bilen",
-    "de": "Ton außerhalb des Autos abspielen",
-    "es": "Reproducir un sonido fuera del coche",
-    "fr": "Émettre un son à l'extérieur de la voiture",
-    "it": "Riproduci un suono fuori dall'auto",
-    "no": "Spill av en lyd utenfor bilen",
-    "sv": "Spela ett ljud utanför bilen",
-    "pl": "Odtwórz dźwięk na zewnątrz samochodu",
+    "en": "Play a sound outside the vehicle",
+    "nl": "Geluid buiten het voertuig afspelen",
+    "da": "Afspil en lyd uden for køretøjet",
+    "de": "Ton außerhalb des Fahrzeugs abspielen",
+    "es": "Reproducir un sonido fuera del vehículo",
+    "fr": "Émettre un son à l'extérieur du véhicule",
+    "it": "Riproduci un suono fuori dal veicolo",
+    "no": "Spill av en lyd utenfor kjøretøyet",
+    "sv": "Spela ett ljud utanför fordonet",
+    "pl": "Odtwórz dźwięk na zewnątrz pojazdu",
     "ru": "Воспроизвести звук снаружи автомобиля",
     "ko": "차량 외부로 소리 재생",
-    "ar": "تشغيل صوت خارج السيارة"
+    "ar": "تشغيل صوت خارج المركبة"
   },
   "titleFormatted": {
     "en": "Play [[sound]] outside [[device]]",
@@ -30,19 +30,19 @@
     "ar": "تشغيل [[sound]] خارج [[device]]"
   },
   "hint": {
-    "en": "Needs a car with an outside speaker.",
-    "nl": "Vereist een auto met een luidspreker aan de buitenkant.",
-    "da": "Kræver en bil med udvendig højttaler.",
-    "de": "Erfordert ein Auto mit Außenlautsprecher.",
-    "es": "Requiere un coche con altavoz exterior.",
-    "fr": "Nécessite une voiture avec haut-parleur extérieur.",
-    "it": "Richiede un'auto con altoparlante esterno.",
-    "no": "Krever en bil med utvendig høyttaler.",
-    "sv": "Kräver en bil med yttre högtalare.",
-    "pl": "Wymaga samochodu z zewnętrznym głośnikiem.",
+    "en": "Needs a vehicle with an outside speaker.",
+    "nl": "Vereist een voertuig met een luidspreker aan de buitenkant.",
+    "da": "Kræver et køretøj med udvendig højttaler.",
+    "de": "Erfordert ein Fahrzeug mit Außenlautsprecher.",
+    "es": "Requiere un vehículo con altavoz exterior.",
+    "fr": "Nécessite un véhicule avec haut-parleur extérieur.",
+    "it": "Richiede un veicolo con altoparlante esterno.",
+    "no": "Krever et kjøretøy med utvendig høyttaler.",
+    "sv": "Kräver ett fordon med yttre högtalare.",
+    "pl": "Wymaga pojazdu z zewnętrznym głośnikiem.",
     "ru": "Требуется автомобиль с внешним динамиком.",
     "ko": "외부 스피커가 있는 차량이 필요합니다.",
-    "ar": "يتطلب سيارة بها مكبر صوت خارجي."
+    "ar": "يتطلب مركبة بها مكبر صوت خارجي."
   },
   "args": [
     {

@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Jeton de rafraîchissement invalide. Veuillez vous ré-authentifier.",
     "energy_site_not_found": "Site énergétique introuvable.",
     "vehicle_not_found": "Véhicule introuvable.",
-    "charge_limit_unknown": "La limite de charge de la voiture n'est pas encore connue, Charge on Solar ne peut donc pas être réglé.",
+    "charge_limit_unknown": "La limite de charge du véhicule n'est pas encore connue, Charge on Solar ne peut donc pas être réglé.",
     "wall_connector_not_found": "Wall Connector introuvable.",
     "subscription_required": "Abonnement requis. Veuillez vérifier votre abonnement Teslemetry.",
     "vehicle_access_required": "Ce véhicule n'a plus accès à Teslemetry. Veuillez vérifier votre abonnement Teslemetry.",
@@ -60,11 +60,11 @@
     "needs_homey_pro": "La connexion locale nécessite un Homey Pro sur le même réseau que votre Powerwall. Homey Cloud ne peut pas joindre votre réseau domestique."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey vérifie sa clé auprès de la voiture. Si la voiture demande une carte-clé, posez-la sur la console centrale.",
-    "paired": "__name__ : la clé de Homey est sur la voiture, Homey peut donc la joindre en Bluetooth.",
-    "not_found": "__name__ : Homey n'a pas pu joindre la voiture en Bluetooth. Garez-la près de Homey et réactivez le Bluetooth.",
+    "tap_key_card": "Homey vérifie sa clé auprès du véhicule. Si le véhicule demande une carte-clé, posez-la sur la console centrale.",
+    "paired": "__name__ : la clé de Homey est sur le véhicule, Homey peut donc le joindre en Bluetooth.",
+    "not_found": "__name__ : Homey n'a pas pu joindre le véhicule en Bluetooth. Garez-le près de Homey et réactivez le Bluetooth.",
     "tap_timeout": "__name__ : aucune carte-clé n'a été posée à temps. Réactivez le Bluetooth pour réessayer.",
-    "declined": "__name__ : la voiture a refusé la clé de Homey.",
-    "failed": "__name__ : la voiture n'a pas ajouté la clé de Homey. Réactivez le Bluetooth pour réessayer."
+    "declined": "__name__ : le véhicule a refusé la clé de Homey.",
+    "failed": "__name__ : le véhicule n'a pas ajouté la clé de Homey. Réactivez le Bluetooth pour réessayer."
   }
 }

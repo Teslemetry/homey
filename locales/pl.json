@@ -4,7 +4,7 @@
     "invalid_refresh_token": "Nieprawidłowy token odświeżania. Proszę ponownie uwierzytelnić się.",
     "energy_site_not_found": "Nie znaleziono instalacji energetycznej.",
     "vehicle_not_found": "Nie znaleziono pojazdu.",
-    "charge_limit_unknown": "Limit ładowania samochodu nie jest jeszcze znany, więc nie można ustawić Charge on Solar.",
+    "charge_limit_unknown": "Limit ładowania pojazdu nie jest jeszcze znany, więc nie można ustawić Charge on Solar.",
     "wall_connector_not_found": "Nie znaleziono Wall Connector.",
     "subscription_required": "Wymagana subskrypcja. Proszę sprawdzić swoją subskrypcję Teslemetry.",
     "vehicle_access_required": "Ten pojazd nie ma już dostępu do Teslemetry. Proszę sprawdzić swoją subskrypcję Teslemetry.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "Powerwall odmówił: dom pobiera więcej mocy, niż może on dostarczyć bez sieci. Zmniejsz zużycie i spróbuj ponownie.",
     "island_low_energy": "Powerwall odmówił: poziom naładowania jest zbyt niski, aby odłączyć się od sieci.",
     "island_excessive_solar": "Powerwall odmówił: fotowoltaika wytwarza więcej mocy, niż może on przyjąć bez sieci. Spróbuj ponownie, gdy produkcja będzie niższa.",
-    "manual_precon_low_battery": "Samochód odmówił: poziom akumulatora jest za niski do wstępnego przygotowania.",
-    "manual_precon_dc_charger_connected": "Samochód odmówił: jest podłączony do szybkiej ładowarki DC.",
-    "manual_precon_navigating_to_supercharger": "Samochód odmówił: nawiguje do Superchargera.",
-    "manual_precon_not_supported": "Samochód odmówił: nie obsługuje wstępnego przygotowania akumulatora.",
-    "manual_precon_not_preconditioning": "Samochód odmówił: nie przygotowuje akumulatora."
+    "manual_precon_low_battery": "Pojazd odmówił: poziom akumulatora jest za niski do wstępnego przygotowania.",
+    "manual_precon_dc_charger_connected": "Pojazd odmówił: jest podłączony do szybkiej ładowarki DC.",
+    "manual_precon_navigating_to_supercharger": "Pojazd odmówił: nawiguje do Superchargera.",
+    "manual_precon_not_supported": "Pojazd odmówił: nie obsługuje wstępnego przygotowania akumulatora.",
+    "manual_precon_not_preconditioning": "Pojazd odmówił: nie przygotowuje akumulatora."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "Tryb niskiego zużycia energii jest włączony w samochodzie",
-    "door_open": "Drzwi samochodu są otwarte",
-    "climate_keeper_active": "Utrzymywanie klimatu jest włączone w samochodzie",
-    "software_update_in_progress": "Samochód instaluje aktualizację oprogramowania"
+    "low_power_mode_low_soc": "Tryb niskiego zużycia energii jest włączony w pojeździe",
+    "door_open": "Drzwi pojazdu są otwarte",
+    "climate_keeper_active": "Utrzymywanie klimatu jest włączone w pojeździe",
+    "software_update_in_progress": "Pojazd instaluje aktualizację oprogramowania"
   },
   "warning": {
     "no_data_since": "Brak danych od __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "Połączenie lokalne wymaga Homey Pro w tej samej sieci co Powerwall. Homey Cloud nie ma dostępu do sieci domowej."
   },
   "local_vehicle": {
-    "tap_key_card": "Homey sprawdza swój klucz w aucie. Jeśli auto poprosi o kartę-klucz, przyłóż ją do konsoli środkowej.",
-    "paired": "__name__: klucz Homey jest w aucie, więc Homey może się z nim łączyć przez Bluetooth.",
-    "not_found": "__name__: Homey nie mógł połączyć się z autem przez Bluetooth. Zaparkuj je blisko Homey i włącz Bluetooth ponownie.",
+    "tap_key_card": "Homey sprawdza swój klucz w pojeździe. Jeśli pojazd poprosi o kartę-klucz, przyłóż ją do konsoli środkowej.",
+    "paired": "__name__: klucz Homey jest w pojeździe, więc Homey może się z nim łączyć przez Bluetooth.",
+    "not_found": "__name__: Homey nie mógł połączyć się z pojazdem przez Bluetooth. Zaparkuj go blisko Homey i włącz Bluetooth ponownie.",
     "tap_timeout": "__name__: nie przyłożono karty-klucza na czas. Włącz Bluetooth ponownie, aby spróbować jeszcze raz.",
-    "declined": "__name__: auto odrzuciło klucz Homey.",
-    "failed": "__name__: auto nie dodało klucza Homey. Włącz Bluetooth ponownie, aby spróbować jeszcze raz."
+    "declined": "__name__: pojazd odrzucił klucz Homey.",
+    "failed": "__name__: pojazd nie dodał klucza Homey. Włącz Bluetooth ponownie, aby spróbować jeszcze raz."
   }
 }

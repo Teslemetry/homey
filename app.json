@@ -7944,7 +7944,7 @@
           "pl": "Migaj światłami pojazdu.",
           "ru": "Включите мигание огней автомобиля.",
           "ko": "차량의 불빛을 깜빡이세요.",
-          "ar": "وميض أضواء السيارة."
+          "ar": "وميض أضواء المركبة."
         },
         "args": [
           {
@@ -8377,19 +8377,19 @@
       },
       {
         "title": {
-          "en": "Play a sound outside the car",
-          "nl": "Geluid buiten de auto afspelen",
-          "da": "Afspil en lyd uden for bilen",
-          "de": "Ton außerhalb des Autos abspielen",
-          "es": "Reproducir un sonido fuera del coche",
-          "fr": "Émettre un son à l'extérieur de la voiture",
-          "it": "Riproduci un suono fuori dall'auto",
-          "no": "Spill av en lyd utenfor bilen",
-          "sv": "Spela ett ljud utanför bilen",
-          "pl": "Odtwórz dźwięk na zewnątrz samochodu",
+          "en": "Play a sound outside the vehicle",
+          "nl": "Geluid buiten het voertuig afspelen",
+          "da": "Afspil en lyd uden for køretøjet",
+          "de": "Ton außerhalb des Fahrzeugs abspielen",
+          "es": "Reproducir un sonido fuera del vehículo",
+          "fr": "Émettre un son à l'extérieur du véhicule",
+          "it": "Riproduci un suono fuori dal veicolo",
+          "no": "Spill av en lyd utenfor kjøretøyet",
+          "sv": "Spela ett ljud utanför fordonet",
+          "pl": "Odtwórz dźwięk na zewnątrz pojazdu",
           "ru": "Воспроизвести звук снаружи автомобиля",
           "ko": "차량 외부로 소리 재생",
-          "ar": "تشغيل صوت خارج السيارة"
+          "ar": "تشغيل صوت خارج المركبة"
         },
         "titleFormatted": {
           "en": "Play [[sound]] outside [[device]]",
@@ -8407,19 +8407,19 @@
           "ar": "تشغيل [[sound]] خارج [[device]]"
         },
         "hint": {
-          "en": "Needs a car with an outside speaker.",
-          "nl": "Vereist een auto met een luidspreker aan de buitenkant.",
-          "da": "Kræver en bil med udvendig højttaler.",
-          "de": "Erfordert ein Auto mit Außenlautsprecher.",
-          "es": "Requiere un coche con altavoz exterior.",
-          "fr": "Nécessite une voiture avec haut-parleur extérieur.",
-          "it": "Richiede un'auto con altoparlante esterno.",
-          "no": "Krever en bil med utvendig høyttaler.",
-          "sv": "Kräver en bil med yttre högtalare.",
-          "pl": "Wymaga samochodu z zewnętrznym głośnikiem.",
+          "en": "Needs a vehicle with an outside speaker.",
+          "nl": "Vereist een voertuig met een luidspreker aan de buitenkant.",
+          "da": "Kræver et køretøj med udvendig højttaler.",
+          "de": "Erfordert ein Fahrzeug mit Außenlautsprecher.",
+          "es": "Requiere un vehículo con altavoz exterior.",
+          "fr": "Nécessite un véhicule avec haut-parleur extérieur.",
+          "it": "Richiede un veicolo con altoparlante esterno.",
+          "no": "Krever et kjøretøy med utvendig høyttaler.",
+          "sv": "Kräver ett fordon med yttre högtalare.",
+          "pl": "Wymaga pojazdu z zewnętrznym głośnikiem.",
           "ru": "Требуется автомобиль с внешним динамиком.",
           "ko": "외부 스피커가 있는 차량이 필요합니다.",
-          "ar": "يتطلب سيارة بها مكبر صوت خارجي."
+          "ar": "يتطلب مركبة بها مكبر صوت خارجي."
         },
         "args": [
           {
@@ -8644,19 +8644,19 @@
           "ar": "تشغيل [[url]] على شاشة [[device]]"
         },
         "hint": {
-          "en": "Works with links from video services the car supports, such as YouTube and Netflix.",
-          "nl": "Werkt met links van videodiensten die de auto ondersteunt, zoals YouTube en Netflix.",
-          "da": "Virker med links fra videotjenester, som bilen understøtter, f.eks. YouTube og Netflix.",
-          "de": "Funktioniert mit Links von Videodiensten, die das Auto unterstützt, etwa YouTube und Netflix.",
-          "es": "Funciona con enlaces de servicios de vídeo compatibles con el coche, como YouTube y Netflix.",
-          "fr": "Fonctionne avec les liens des services vidéo pris en charge par la voiture, comme YouTube et Netflix.",
-          "it": "Funziona con i link dei servizi video supportati dall'auto, come YouTube e Netflix.",
-          "no": "Fungerer med lenker fra videotjenester bilen støtter, som YouTube og Netflix.",
-          "sv": "Fungerar med länkar från videotjänster som bilen stöder, som YouTube och Netflix.",
-          "pl": "Działa z linkami z serwisów wideo obsługiwanych przez samochód, takich jak YouTube i Netflix.",
+          "en": "Works with links from video services the vehicle supports, such as YouTube and Netflix.",
+          "nl": "Werkt met links van videodiensten die het voertuig ondersteunt, zoals YouTube en Netflix.",
+          "da": "Virker med links fra videotjenester, som køretøjet understøtter, f.eks. YouTube og Netflix.",
+          "de": "Funktioniert mit Links von Videodiensten, die das Fahrzeug unterstützt, etwa YouTube und Netflix.",
+          "es": "Funciona con enlaces de servicios de vídeo compatibles con el vehículo, como YouTube y Netflix.",
+          "fr": "Fonctionne avec les liens des services vidéo pris en charge par le véhicule, comme YouTube et Netflix.",
+          "it": "Funziona con i link dei servizi video supportati dal veicolo, come YouTube e Netflix.",
+          "no": "Fungerer med lenker fra videotjenester kjøretøyet støtter, som YouTube og Netflix.",
+          "sv": "Fungerar med länkar från videotjänster som fordonet stöder, som YouTube och Netflix.",
+          "pl": "Działa z linkami z serwisów wideo obsługiwanych przez pojazd, takich jak YouTube i Netflix.",
           "ru": "Работает со ссылками видеосервисов, которые поддерживает автомобиль, например YouTube и Netflix.",
           "ko": "YouTube, Netflix 등 차량이 지원하는 동영상 서비스의 링크로 작동합니다.",
-          "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها السيارة، مثل YouTube وNetflix."
+          "ar": "يعمل مع روابط خدمات الفيديو التي تدعمها المركبة، مثل YouTube وNetflix."
         },
         "args": [
           {
@@ -8870,19 +8870,19 @@
           "ar": "حفظ مقطع من كاميرا [[device]]"
         },
         "hint": {
-          "en": "Saves the last 10 minutes to the car's USB drive.",
-          "nl": "Slaat de laatste 10 minuten op de USB-stick van de auto op.",
-          "da": "Gemmer de seneste 10 minutter på bilens USB-drev.",
-          "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Autos.",
-          "es": "Guarda los últimos 10 minutos en la unidad USB del coche.",
-          "fr": "Enregistre les 10 dernières minutes sur la clé USB de la voiture.",
-          "it": "Salva gli ultimi 10 minuti sull'unità USB dell'auto.",
-          "no": "Lagrer de siste 10 minuttene på bilens USB-enhet.",
-          "sv": "Sparar de senaste 10 minuterna på bilens USB-enhet.",
-          "pl": "Zapisuje ostatnie 10 minut na pendrivie w samochodzie.",
+          "en": "Saves the last 10 minutes to the vehicle's USB drive.",
+          "nl": "Slaat de laatste 10 minuten op de USB-stick van het voertuig op.",
+          "da": "Gemmer de seneste 10 minutter på køretøjets USB-drev.",
+          "de": "Speichert die letzten 10 Minuten auf dem USB-Laufwerk des Fahrzeugs.",
+          "es": "Guarda los últimos 10 minutos en la unidad USB del vehículo.",
+          "fr": "Enregistre les 10 dernières minutes sur la clé USB du véhicule.",
+          "it": "Salva gli ultimi 10 minuti sull'unità USB del veicolo.",
+          "no": "Lagrer de siste 10 minuttene på kjøretøyets USB-enhet.",
+          "sv": "Sparar de senaste 10 minuterna på fordonets USB-enhet.",
+          "pl": "Zapisuje ostatnie 10 minut na pendrivie w pojeździe.",
           "ru": "Сохраняет последние 10 минут на USB-накопитель автомобиля.",
           "ko": "최근 10분을 차량의 USB 드라이브에 저장합니다.",
-          "ar": "يحفظ آخر 10 دقائق على وحدة USB في السيارة."
+          "ar": "يحفظ آخر 10 دقائق على وحدة USB في المركبة."
         },
         "args": [
           {
@@ -9918,19 +9918,19 @@
           "ar": "ضبط Keep Accessory Power On على [[device]] إلى [[state]]"
         },
         "hint": {
-          "en": "Keeps the car's USB ports and accessory sockets powered after you leave. This uses the car's battery.",
-          "nl": "Houdt de USB-poorten en accessoireaansluitingen van de auto onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van de auto.",
-          "da": "Holder strøm på bilens USB-porte og tilbehørsstik, når du forlader den. Det bruger af bilens batteri.",
-          "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Autos nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Autos.",
-          "es": "Mantiene la corriente en los puertos USB y las tomas del coche cuando te vas. Consume batería del coche.",
-          "fr": "Garde les ports USB et les prises de la voiture alimentés après votre départ. Cela consomme la batterie de la voiture.",
-          "it": "Mantiene alimentate le porte USB e le prese dell'auto dopo che sei uscito. Consuma la batteria dell'auto.",
-          "no": "Holder strøm på bilens USB-porter og tilbehørsuttak etter at du har gått. Det bruker av bilens batteri.",
-          "sv": "Håller bilens USB-portar och tillbehörsuttag strömsatta efter att du lämnat den. Det drar från bilens batteri.",
-          "pl": "Utrzymuje zasilanie portów USB i gniazd w samochodzie po jego opuszczeniu. Zużywa to baterię samochodu.",
+          "en": "Keeps the vehicle's USB ports and accessory sockets powered after you leave. This uses the vehicle's battery.",
+          "nl": "Houdt de USB-poorten en accessoireaansluitingen van het voertuig onder spanning nadat je bent uitgestapt. Dit verbruikt de accu van het voertuig.",
+          "da": "Holder strøm på køretøjets USB-porte og tilbehørsstik, når du forlader det. Det bruger af køretøjets batteri.",
+          "de": "Hält die USB-Anschlüsse und Zubehörsteckdosen des Fahrzeugs nach dem Aussteigen unter Strom. Das verbraucht die Batterie des Fahrzeugs.",
+          "es": "Mantiene la corriente en los puertos USB y las tomas del vehículo cuando te vas. Consume batería del vehículo.",
+          "fr": "Garde les ports USB et les prises du véhicule alimentés après votre départ. Cela consomme la batterie du véhicule.",
+          "it": "Mantiene alimentate le porte USB e le prese del veicolo dopo che sei uscito. Consuma la batteria del veicolo.",
+          "no": "Holder strøm på kjøretøyets USB-porter og tilbehørsuttak etter at du har gått. Det bruker av kjøretøyets batteri.",
+          "sv": "Håller fordonets USB-portar och tillbehörsuttag strömsatta efter att du lämnat det. Det drar från fordonets batteri.",
+          "pl": "Utrzymuje zasilanie portów USB i gniazd w pojeździe po jego opuszczeniu. Zużywa to baterię pojazdu.",
           "ru": "Оставляет питание USB-портов и розеток автомобиля после вашего ухода. Это расходует батарею автомобиля.",
           "ko": "차에서 내린 후에도 USB 포트와 액세서리 소켓의 전원을 유지합니다. 차량 배터리를 사용합니다.",
-          "ar": "يُبقي منافذ USB ومقابس الملحقات في السيارة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية السيارة."
+          "ar": "يُبقي منافذ USB ومقابس الملحقات في المركبة قيد التشغيل بعد مغادرتك. يستهلك ذلك بطارية المركبة."
         },
         "args": [
           {
@@ -11557,19 +11557,19 @@
           "ar": "بدء العرض الضوئي [[show]] على [[device]]، تحريك الأبواب والنوافذ: [[dance]]"
         },
         "hint": {
-          "en": "The number is the show's place in the car's own Light Show list. If the wrong show plays, try the next number. Park the car first, and keep people and objects clear if doors and windows move.",
-          "nl": "Het nummer is de plaats van de show in de lichtshowlijst van de auto. Speelt de verkeerde show, probeer dan het volgende nummer. Parkeer de auto eerst en houd mensen en voorwerpen uit de buurt als deuren en ramen bewegen.",
-          "da": "Nummeret er showets plads på bilens egen lysshowliste. Afspilles det forkerte show, så prøv næste nummer. Parkér bilen først, og hold personer og genstande væk, hvis døre og vinduer bevæger sig.",
-          "de": "Die Nummer ist der Platz der Show in der Lichtshow-Liste des Autos. Läuft die falsche Show, versuche die nächste Nummer. Parke das Auto zuerst und halte Personen und Gegenstände fern, wenn sich Türen und Fenster bewegen.",
-          "es": "El número es la posición del espectáculo en la lista del coche. Si se reproduce otro, prueba el número siguiente. Aparca antes el coche y mantén alejadas a las personas y los objetos si se mueven puertas y ventanas.",
-          "fr": "Le numéro est la place du spectacle dans la liste de la voiture. Si le mauvais spectacle se lance, essayez le numéro suivant. Garez d'abord la voiture et éloignez personnes et objets si les portes et les vitres bougent.",
-          "it": "Il numero è la posizione dello spettacolo nell'elenco dell'auto. Se parte quello sbagliato, prova il numero successivo. Parcheggia prima l'auto e tieni lontane persone e oggetti se porte e finestrini si muovono.",
-          "no": "Nummeret er showets plass i bilens egen lysshowliste. Spilles feil show av, prøv neste nummer. Parker bilen først, og hold personer og gjenstander unna hvis dører og vinduer beveger seg.",
-          "sv": "Numret är showens plats i bilens egen ljusshowlista. Spelas fel show, prova nästa nummer. Parkera bilen först och håll personer och föremål borta om dörrar och fönster rör sig.",
-          "pl": "Numer to miejsce pokazu na liście pokazów w samochodzie. Jeśli odtworzy się inny pokaz, spróbuj następnego numeru. Najpierw zaparkuj samochód i odsuń ludzi oraz przedmioty, jeśli drzwi i szyby mają się poruszać.",
+          "en": "The number is the show's place in the vehicle's own Light Show list. If the wrong show plays, try the next number. Park the vehicle first, and keep people and objects clear if doors and windows move.",
+          "nl": "Het nummer is de plaats van de show in de lichtshowlijst van het voertuig. Speelt de verkeerde show, probeer dan het volgende nummer. Parkeer het voertuig eerst en houd mensen en voorwerpen uit de buurt als deuren en ramen bewegen.",
+          "da": "Nummeret er showets plads på køretøjets egen lysshowliste. Afspilles det forkerte show, så prøv næste nummer. Parkér køretøjet først, og hold personer og genstande væk, hvis døre og vinduer bevæger sig.",
+          "de": "Die Nummer ist der Platz der Show in der Lichtshow-Liste des Fahrzeugs. Läuft die falsche Show, versuche die nächste Nummer. Parke das Fahrzeug zuerst und halte Personen und Gegenstände fern, wenn sich Türen und Fenster bewegen.",
+          "es": "El número es la posición del espectáculo en la lista del vehículo. Si se reproduce otro, prueba el número siguiente. Aparca antes el vehículo y mantén alejadas a las personas y los objetos si se mueven puertas y ventanas.",
+          "fr": "Le numéro est la place du spectacle dans la liste du véhicule. Si le mauvais spectacle se lance, essayez le numéro suivant. Garez d'abord le véhicule et éloignez personnes et objets si les portes et les vitres bougent.",
+          "it": "Il numero è la posizione dello spettacolo nell'elenco del veicolo. Se parte quello sbagliato, prova il numero successivo. Parcheggia prima il veicolo e tieni lontane persone e oggetti se porte e finestrini si muovono.",
+          "no": "Nummeret er showets plass i kjøretøyets egen lysshowliste. Spilles feil show av, prøv neste nummer. Parker kjøretøyet først, og hold personer og gjenstander unna hvis dører og vinduer beveger seg.",
+          "sv": "Numret är showens plats i fordonets egen ljusshowlista. Spelas fel show, prova nästa nummer. Parkera fordonet först och håll personer och föremål borta om dörrar och fönster rör sig.",
+          "pl": "Numer to miejsce pokazu na liście pokazów w pojeździe. Jeśli odtworzy się inny pokaz, spróbuj następnego numeru. Najpierw zaparkuj pojazd i odsuń ludzi oraz przedmioty, jeśli drzwi i szyby mają się poruszać.",
           "ru": "Номер — это место шоу в списке автомобиля. Если запустилось другое шоу, попробуйте следующий номер. Сначала припаркуйте автомобиль и уберите людей и предметы, если двери и окна будут двигаться.",
           "ko": "번호는 차량의 라이트 쇼 목록에서 쇼의 순서입니다. 다른 쇼가 재생되면 다음 번호를 시도하세요. 먼저 차량을 주차하고, 도어와 창문이 움직이면 사람과 물건을 멀리하세요.",
-          "ar": "الرقم هو موضع العرض في قائمة العروض الضوئية في السيارة. إذا عُرض عرض آخر فجرّب الرقم التالي. أوقف السيارة أولاً وأبعد الأشخاص والأشياء إذا كانت الأبواب والنوافذ ستتحرك."
+          "ar": "الرقم هو موضع العرض في قائمة العروض الضوئية في المركبة. إذا عُرض عرض آخر فجرّب الرقم التالي. أوقف المركبة أولاً وأبعد الأشخاص والأشياء إذا كانت الأبواب والنوافذ ستتحرك."
         },
         "args": [
           {
@@ -11668,19 +11668,19 @@
           "ar": "بدء التهيئة المسبقة لبطارية [[device]]"
         },
         "hint": {
-          "en": "Warms the battery for fast charging. Needs car software 2026.44 or later.",
-          "nl": "Verwarmt de accu voor snelladen. Vereist autosoftware 2026.44 of nieuwer.",
-          "da": "Varmer batteriet op til hurtigopladning. Kræver bilsoftware 2026.44 eller nyere.",
+          "en": "Warms the battery for fast charging. Needs vehicle software 2026.44 or later.",
+          "nl": "Verwarmt de accu voor snelladen. Vereist voertuigsoftware 2026.44 of nieuwer.",
+          "da": "Varmer batteriet op til hurtigopladning. Kræver køretøjssoftware 2026.44 eller nyere.",
           "de": "Wärmt die Batterie für das Schnellladen vor. Erfordert Fahrzeugsoftware 2026.44 oder neuer.",
-          "es": "Calienta la batería para la carga rápida. Requiere el software del coche 2026.44 o posterior.",
+          "es": "Calienta la batería para la carga rápida. Requiere el software del vehículo 2026.44 o posterior.",
           "fr": "Réchauffe la batterie pour la recharge rapide. Nécessite le logiciel du véhicule 2026.44 ou ultérieur.",
-          "it": "Riscalda la batteria per la ricarica rapida. Richiede il software dell'auto 2026.44 o successivo.",
-          "no": "Varmer opp batteriet for hurtiglading. Krever bilprogramvare 2026.44 eller nyere.",
-          "sv": "Värmer batteriet inför snabbladdning. Kräver bilprogramvara 2026.44 eller senare.",
-          "pl": "Podgrzewa akumulator do szybkiego ładowania. Wymaga oprogramowania samochodu 2026.44 lub nowszego.",
+          "it": "Riscalda la batteria per la ricarica rapida. Richiede il software del veicolo 2026.44 o successivo.",
+          "no": "Varmer opp batteriet for hurtiglading. Krever kjøretøyprogramvare 2026.44 eller nyere.",
+          "sv": "Värmer batteriet inför snabbladdning. Kräver fordonsprogramvara 2026.44 eller senare.",
+          "pl": "Podgrzewa akumulator do szybkiego ładowania. Wymaga oprogramowania pojazdu 2026.44 lub nowszego.",
           "ru": "Прогревает батарею для быстрой зарядки. Требуется ПО автомобиля 2026.44 или новее.",
           "ko": "급속 충전을 위해 배터리를 데웁니다. 차량 소프트웨어 2026.44 이상이 필요합니다.",
-          "ar": "تدفئة البطارية للشحن السريع. يتطلب برنامج السيارة 2026.44 أو أحدث."
+          "ar": "تدفئة البطارية للشحن السريع. يتطلب برنامج المركبة 2026.44 أو أحدث."
         },
         "args": [
           {
@@ -15227,19 +15227,19 @@
                 "ar": "الاتصال عبر بلوتوث"
               },
               "hint": {
-                "en": "Lets Homey reach this car directly over Bluetooth when it is parked nearby, as well as through Teslemetry. Turning it on adds Homey's key to the car: sit in the car and tap your key card on the center console when it asks.",
-                "nl": "Laat Homey deze auto rechtstreeks via Bluetooth bereiken als hij dichtbij geparkeerd staat, naast Teslemetry. Bij het inschakelen wordt de sleutel van Homey aan de auto toegevoegd: ga in de auto zitten en houd je sleutelkaart tegen de middenconsole als de auto daarom vraagt.",
-                "da": "Lader Homey nå denne bil direkte via Bluetooth, når den holder parkeret i nærheden, ud over via Teslemetry. Når det slås til, føjes Homeys nøgle til bilen: sæt dig i bilen, og hold dit nøglekort mod midterkonsollen, når bilen beder om det.",
-                "de": "Lässt Homey dieses Auto direkt über Bluetooth erreichen, wenn es in der Nähe geparkt ist, zusätzlich zu Teslemetry. Beim Einschalten wird Homeys Schlüssel zum Auto hinzugefügt: Setz dich ins Auto und halte deine Schlüsselkarte an die Mittelkonsole, wenn das Auto danach fragt.",
-                "es": "Permite que Homey llegue a este coche directamente por Bluetooth cuando está aparcado cerca, además de a través de Teslemetry. Al activarlo se añade la llave de Homey al coche: siéntate en el coche y acerca tu tarjeta llave a la consola central cuando lo pida.",
-                "fr": "Permet à Homey de joindre cette voiture directement en Bluetooth lorsqu'elle est garée à proximité, en plus de Teslemetry. L'activation ajoute la clé de Homey à la voiture : installez-vous dans la voiture et posez votre carte-clé sur la console centrale quand elle le demande.",
-                "it": "Consente a Homey di raggiungere quest'auto direttamente tramite Bluetooth quando è parcheggiata vicino, oltre che tramite Teslemetry. Attivandolo si aggiunge la chiave di Homey all'auto: siediti in auto e appoggia la tessera chiave sulla console centrale quando lo chiede.",
-                "no": "Lar Homey nå denne bilen direkte via Bluetooth når den står parkert i nærheten, i tillegg til via Teslemetry. Når det slås på, legges Homeys nøkkel til i bilen: sett deg i bilen og hold nøkkelkortet mot midtkonsollen når bilen ber om det.",
-                "sv": "Låter Homey nå bilen direkt via Bluetooth när den står parkerad i närheten, utöver via Teslemetry. När det slås på läggs Homeys nyckel till i bilen: sätt dig i bilen och håll ditt nyckelkort mot mittkonsolen när bilen ber om det.",
-                "pl": "Pozwala Homey łączyć się z tym autem bezpośrednio przez Bluetooth, gdy stoi zaparkowane w pobliżu, oprócz Teslemetry. Włączenie dodaje klucz Homey do auta: usiądź w aucie i przyłóż kartę-klucz do konsoli środkowej, gdy auto o to poprosi.",
+                "en": "Lets Homey reach this vehicle directly over Bluetooth when it is parked nearby, as well as through Teslemetry. Turning it on adds Homey's key to the vehicle: sit in the vehicle and tap your key card on the center console when it asks.",
+                "nl": "Laat Homey dit voertuig rechtstreeks via Bluetooth bereiken als het dichtbij geparkeerd staat, naast Teslemetry. Bij het inschakelen wordt de sleutel van Homey aan het voertuig toegevoegd: ga in het voertuig zitten en houd je sleutelkaart tegen de middenconsole als het voertuig daarom vraagt.",
+                "da": "Lader Homey nå dette køretøj direkte via Bluetooth, når det holder parkeret i nærheden, ud over via Teslemetry. Når det slås til, føjes Homeys nøgle til køretøjet: sæt dig i køretøjet, og hold dit nøglekort mod midterkonsollen, når køretøjet beder om det.",
+                "de": "Lässt Homey dieses Fahrzeug direkt über Bluetooth erreichen, wenn es in der Nähe geparkt ist, zusätzlich zu Teslemetry. Beim Einschalten wird Homeys Schlüssel zum Fahrzeug hinzugefügt: Setz dich ins Fahrzeug und halte deine Schlüsselkarte an die Mittelkonsole, wenn das Fahrzeug danach fragt.",
+                "es": "Permite que Homey llegue a este vehículo directamente por Bluetooth cuando está aparcado cerca, además de a través de Teslemetry. Al activarlo se añade la llave de Homey al vehículo: siéntate en el vehículo y acerca tu tarjeta llave a la consola central cuando lo pida.",
+                "fr": "Permet à Homey de joindre ce véhicule directement en Bluetooth lorsqu'il est garé à proximité, en plus de Teslemetry. L'activation ajoute la clé de Homey au véhicule : installez-vous dans le véhicule et posez votre carte-clé sur la console centrale quand il le demande.",
+                "it": "Consente a Homey di raggiungere questo veicolo direttamente tramite Bluetooth quando è parcheggiato vicino, oltre che tramite Teslemetry. Attivandolo si aggiunge la chiave di Homey al veicolo: siediti nel veicolo e appoggia la tessera chiave sulla console centrale quando lo chiede.",
+                "no": "Lar Homey nå dette kjøretøyet direkte via Bluetooth når det står parkert i nærheten, i tillegg til via Teslemetry. Når det slås på, legges Homeys nøkkel til i kjøretøyet: sett deg i kjøretøyet og hold nøkkelkortet mot midtkonsollen når kjøretøyet ber om det.",
+                "sv": "Låter Homey nå fordonet direkt via Bluetooth när det står parkerat i närheten, utöver via Teslemetry. När det slås på läggs Homeys nyckel till i fordonet: sätt dig i fordonet och håll ditt nyckelkort mot mittkonsolen när fordonet ber om det.",
+                "pl": "Pozwala Homey łączyć się z tym pojazdem bezpośrednio przez Bluetooth, gdy stoi zaparkowany w pobliżu, oprócz Teslemetry. Włączenie dodaje klucz Homey do pojazdu: usiądź w pojeździe i przyłóż kartę-klucz do konsoli środkowej, gdy pojazd o to poprosi.",
                 "ru": "Позволяет Homey связываться с этим автомобилем напрямую по Bluetooth, когда он припаркован рядом, в дополнение к Teslemetry. При включении ключ Homey добавляется в автомобиль: сядьте в машину и приложите карту-ключ к центральной консоли, когда она попросит.",
                 "ko": "차량이 가까이 주차되어 있을 때 Teslemetry와 함께 블루투스로 Homey가 이 차량에 직접 연결할 수 있습니다. 켜면 Homey의 키가 차량에 추가됩니다. 차에 앉아 요청이 나오면 키 카드를 센터 콘솔에 대세요.",
-                "ar": "يتيح لـ Homey الوصول إلى هذه السيارة مباشرة عبر بلوتوث عندما تكون متوقفة بالقرب منه، إضافة إلى Teslemetry. يؤدي التشغيل إلى إضافة مفتاح Homey إلى السيارة: اجلس في السيارة وضع بطاقة المفتاح على الكونسول الأوسط عندما تطلب ذلك."
+                "ar": "يتيح لـ Homey الوصول إلى هذه المركبة مباشرة عبر بلوتوث عندما تكون متوقفة بالقرب منه، إضافة إلى Teslemetry. يؤدي التشغيل إلى إضافة مفتاح Homey إلى المركبة: اجلس في المركبة وضع بطاقة المفتاح على الكونسول الأوسط عندما تطلب ذلك."
               }
             }
           ]

@@ -3,23 +3,23 @@
     "invalid_token": "الرمز غير صالح. يرجى المحاولة مرة أخرى.",
     "invalid_refresh_token": "رمز التحديث غير صالح. يرجى إعادة المصادقة.",
     "energy_site_not_found": "لم يتم العثور على موقع الطاقة.",
-    "vehicle_not_found": "لم يتم العثور على السيارة.",
-    "charge_limit_unknown": "حد الشحن للسيارة غير معروف بعد، لذا لا يمكن ضبط Charge on Solar.",
+    "vehicle_not_found": "لم يتم العثور على المركبة.",
+    "charge_limit_unknown": "حد الشحن للمركبة غير معروف بعد، لذا لا يمكن ضبط Charge on Solar.",
     "wall_connector_not_found": "لم يتم العثور على Wall Connector.",
     "subscription_required": "مطلوب اشتراك. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
-    "vehicle_access_required": "لم يعد لهذه السيارة وصول إلى Teslemetry. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
-    "vehicle_telemetry_unavailable": "لم يتم تكوين Fleet Telemetry لهذه السيارة.",
-    "vehicle_polling_mode": "هذه السيارة في وضع الاستطلاع القديم؛ القياس عن بُعد المباشر غير متاح.",
+    "vehicle_access_required": "لم يعد لهذه المركبة وصول إلى Teslemetry. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
+    "vehicle_telemetry_unavailable": "لم يتم تكوين Fleet Telemetry لهذه المركبة.",
+    "vehicle_polling_mode": "هذه المركبة في وضع الاستطلاع القديم؛ القياس عن بُعد المباشر غير متاح.",
     "energy_site_access_required": "لم يعد لهذا الموقع وصول إلى Teslemetry. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
     "energy_site_feature_unsupported": "أجهزة موقع الطاقة هذا لا تدعم هذه الميزة.",
-    "could_not_wake_vehicle": "لم يتمكن من إيقاظ السيارة. يرجى المحاولة مرة أخرى.",
+    "could_not_wake_vehicle": "لم يتمكن من إيقاظ المركبة. يرجى المحاولة مرة أخرى.",
     "insufficient_credits": "لا توجد نقاط كافية للأوامر. يرجى شراء نقاط إضافية لتنفيذ الأوامر.",
     "device_removed": "الجهاز المحدد لم يعد موجودًا. يرجى تعديل هذا التدفق (Flow).",
     "teslemetry_connecting": "جارٍ الاتصال بـ Teslemetry...",
     "stream_disconnected": "انقطع الاتصال بـ Teslemetry. جارٍ إعادة الاتصال...",
     "account_disconnected": "تم قطع اتصال حساب Teslemetry. يرجى إعادة المصادقة لإعادة توصيل هذا الجهاز.",
     "frunk_cannot_close": "لا يمكن إغلاق صندوق الأمتعة الأمامي عن بُعد. أغلقه يدويًا.",
-    "trunk_state_unknown": "لا يعرف Homey ما إذا كان صندوق السيارة مفتوحًا أم مغلقًا، لذلك لم يحركه. حاول مرة أخرى بعد أن تبلغ السيارة عن حالته.",
+    "trunk_state_unknown": "لا يعرف Homey ما إذا كان صندوق السيارة مفتوحًا أم مغلقًا، لذلك لم يحركه. حاول مرة أخرى بعد أن تبلغ المركبة عن حالته.",
     "command_no_result": "لم يُرجع الأمر أي نتيجة.",
     "request_failed": "فشل طلب Teslemetry.",
     "product_silent": "لا توجد بيانات حديثة من Tesla.",
@@ -31,17 +31,17 @@
     "island_load_drop_expected": "رفض Powerwall: المنزل يستهلك قدرة أكبر مما يستطيع توفيره دون الشبكة. قلّل الاستهلاك وحاول مرة أخرى.",
     "island_low_energy": "رفض Powerwall: شحنه منخفض جدًا للانفصال عن الشبكة.",
     "island_excessive_solar": "رفض Powerwall: الطاقة الشمسية تنتج قدرة أكبر مما يستطيع استيعابه دون الشبكة. حاول مرة أخرى عندما ينخفض إنتاج الطاقة الشمسية.",
-    "manual_precon_low_battery": "رفضت السيارة: البطارية منخفضة جدًا للتهيئة المسبقة.",
-    "manual_precon_dc_charger_connected": "رفضت السيارة: إنها متصلة بشاحن تيار مستمر سريع.",
-    "manual_precon_navigating_to_supercharger": "رفضت السيارة: إنها في طريقها إلى شاحن Supercharger.",
-    "manual_precon_not_supported": "رفضت السيارة: إنها لا تدعم التهيئة المسبقة للبطارية.",
-    "manual_precon_not_preconditioning": "رفضت السيارة: إنها لا تُهيّئ البطارية حاليًا."
+    "manual_precon_low_battery": "رفضت المركبة: البطارية منخفضة جدًا للتهيئة المسبقة.",
+    "manual_precon_dc_charger_connected": "رفضت المركبة: إنها متصلة بشاحن تيار مستمر سريع.",
+    "manual_precon_navigating_to_supercharger": "رفضت المركبة: إنها في طريقها إلى شاحن Supercharger.",
+    "manual_precon_not_supported": "رفضت المركبة: إنها لا تدعم التهيئة المسبقة للبطارية.",
+    "manual_precon_not_preconditioning": "رفضت المركبة: إنها لا تُهيّئ البطارية حاليًا."
   },
   "command_refusal": {
-    "low_power_mode_low_soc": "وضع الطاقة المنخفضة مفعّل في السيارة",
-    "door_open": "أحد أبواب السيارة مفتوح",
-    "climate_keeper_active": "وضع الحفاظ على المناخ مفعّل في السيارة",
-    "software_update_in_progress": "السيارة تثبّت تحديثًا للبرنامج"
+    "low_power_mode_low_soc": "وضع الطاقة المنخفضة مفعّل في المركبة",
+    "door_open": "أحد أبواب المركبة مفتوح",
+    "climate_keeper_active": "وضع الحفاظ على المناخ مفعّل في المركبة",
+    "software_update_in_progress": "المركبة تثبّت تحديثًا للبرنامج"
   },
   "warning": {
     "no_data_since": "لا توجد بيانات منذ __time__"
@@ -60,11 +60,11 @@
     "needs_homey_pro": "يتطلب الاتصال المحلي جهاز Homey Pro على الشبكة نفسها التي يتصل بها Powerwall. لا يمكن لـ Homey Cloud الوصول إلى شبكتك المنزلية."
   },
   "local_vehicle": {
-    "tap_key_card": "يتحقق Homey من مفتاحه لدى السيارة. إذا طلبت السيارة بطاقة المفتاح، فضعها على الكونسول الأوسط.",
-    "paired": "__name__: مفتاح Homey موجود في السيارة، لذا يمكن لـ Homey الوصول إليها عبر بلوتوث.",
-    "not_found": "__name__: تعذر على Homey الوصول إلى السيارة عبر بلوتوث. أوقفها بالقرب من Homey ثم شغّل بلوتوث مرة أخرى.",
+    "tap_key_card": "يتحقق Homey من مفتاحه لدى المركبة. إذا طلبت المركبة بطاقة المفتاح، فضعها على الكونسول الأوسط.",
+    "paired": "__name__: مفتاح Homey موجود في المركبة، لذا يمكن لـ Homey الوصول إليها عبر بلوتوث.",
+    "not_found": "__name__: تعذر على Homey الوصول إلى المركبة عبر بلوتوث. أوقفها بالقرب من Homey ثم شغّل بلوتوث مرة أخرى.",
     "tap_timeout": "__name__: لم توضع بطاقة المفتاح في الوقت المحدد. شغّل بلوتوث مرة أخرى لإعادة المحاولة.",
-    "declined": "__name__: رفضت السيارة مفتاح Homey.",
-    "failed": "__name__: لم تضف السيارة مفتاح Homey. شغّل بلوتوث مرة أخرى لإعادة المحاولة."
+    "declined": "__name__: رفضت المركبة مفتاح Homey.",
+    "failed": "__name__: لم تضف المركبة مفتاح Homey. شغّل بلوتوث مرة أخرى لإعادة المحاولة."
   }
 }

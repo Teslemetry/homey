@@ -30,19 +30,19 @@
     "ar": "بدء العرض الضوئي [[show]] على [[device]]، تحريك الأبواب والنوافذ: [[dance]]"
   },
   "hint": {
-    "en": "The number is the show's place in the car's own Light Show list. If the wrong show plays, try the next number. Park the car first, and keep people and objects clear if doors and windows move.",
-    "nl": "Het nummer is de plaats van de show in de lichtshowlijst van de auto. Speelt de verkeerde show, probeer dan het volgende nummer. Parkeer de auto eerst en houd mensen en voorwerpen uit de buurt als deuren en ramen bewegen.",
-    "da": "Nummeret er showets plads på bilens egen lysshowliste. Afspilles det forkerte show, så prøv næste nummer. Parkér bilen først, og hold personer og genstande væk, hvis døre og vinduer bevæger sig.",
-    "de": "Die Nummer ist der Platz der Show in der Lichtshow-Liste des Autos. Läuft die falsche Show, versuche die nächste Nummer. Parke das Auto zuerst und halte Personen und Gegenstände fern, wenn sich Türen und Fenster bewegen.",
-    "es": "El número es la posición del espectáculo en la lista del coche. Si se reproduce otro, prueba el número siguiente. Aparca antes el coche y mantén alejadas a las personas y los objetos si se mueven puertas y ventanas.",
-    "fr": "Le numéro est la place du spectacle dans la liste de la voiture. Si le mauvais spectacle se lance, essayez le numéro suivant. Garez d'abord la voiture et éloignez personnes et objets si les portes et les vitres bougent.",
-    "it": "Il numero è la posizione dello spettacolo nell'elenco dell'auto. Se parte quello sbagliato, prova il numero successivo. Parcheggia prima l'auto e tieni lontane persone e oggetti se porte e finestrini si muovono.",
-    "no": "Nummeret er showets plass i bilens egen lysshowliste. Spilles feil show av, prøv neste nummer. Parker bilen først, og hold personer og gjenstander unna hvis dører og vinduer beveger seg.",
-    "sv": "Numret är showens plats i bilens egen ljusshowlista. Spelas fel show, prova nästa nummer. Parkera bilen först och håll personer och föremål borta om dörrar och fönster rör sig.",
-    "pl": "Numer to miejsce pokazu na liście pokazów w samochodzie. Jeśli odtworzy się inny pokaz, spróbuj następnego numeru. Najpierw zaparkuj samochód i odsuń ludzi oraz przedmioty, jeśli drzwi i szyby mają się poruszać.",
+    "en": "The number is the show's place in the vehicle's own Light Show list. If the wrong show plays, try the next number. Park the vehicle first, and keep people and objects clear if doors and windows move.",
+    "nl": "Het nummer is de plaats van de show in de lichtshowlijst van het voertuig. Speelt de verkeerde show, probeer dan het volgende nummer. Parkeer het voertuig eerst en houd mensen en voorwerpen uit de buurt als deuren en ramen bewegen.",
+    "da": "Nummeret er showets plads på køretøjets egen lysshowliste. Afspilles det forkerte show, så prøv næste nummer. Parkér køretøjet først, og hold personer og genstande væk, hvis døre og vinduer bevæger sig.",
+    "de": "Die Nummer ist der Platz der Show in der Lichtshow-Liste des Fahrzeugs. Läuft die falsche Show, versuche die nächste Nummer. Parke das Fahrzeug zuerst und halte Personen und Gegenstände fern, wenn sich Türen und Fenster bewegen.",
+    "es": "El número es la posición del espectáculo en la lista del vehículo. Si se reproduce otro, prueba el número siguiente. Aparca antes el vehículo y mantén alejadas a las personas y los objetos si se mueven puertas y ventanas.",
+    "fr": "Le numéro est la place du spectacle dans la liste du véhicule. Si le mauvais spectacle se lance, essayez le numéro suivant. Garez d'abord le véhicule et éloignez personnes et objets si les portes et les vitres bougent.",
+    "it": "Il numero è la posizione dello spettacolo nell'elenco del veicolo. Se parte quello sbagliato, prova il numero successivo. Parcheggia prima il veicolo e tieni lontane persone e oggetti se porte e finestrini si muovono.",
+    "no": "Nummeret er showets plass i kjøretøyets egen lysshowliste. Spilles feil show av, prøv neste nummer. Parker kjøretøyet først, og hold personer og gjenstander unna hvis dører og vinduer beveger seg.",
+    "sv": "Numret är showens plats i fordonets egen ljusshowlista. Spelas fel show, prova nästa nummer. Parkera fordonet först och håll personer och föremål borta om dörrar och fönster rör sig.",
+    "pl": "Numer to miejsce pokazu na liście pokazów w pojeździe. Jeśli odtworzy się inny pokaz, spróbuj następnego numeru. Najpierw zaparkuj pojazd i odsuń ludzi oraz przedmioty, jeśli drzwi i szyby mają się poruszać.",
     "ru": "Номер — это место шоу в списке автомобиля. Если запустилось другое шоу, попробуйте следующий номер. Сначала припаркуйте автомобиль и уберите людей и предметы, если двери и окна будут двигаться.",
     "ko": "번호는 차량의 라이트 쇼 목록에서 쇼의 순서입니다. 다른 쇼가 재생되면 다음 번호를 시도하세요. 먼저 차량을 주차하고, 도어와 창문이 움직이면 사람과 물건을 멀리하세요.",
-    "ar": "الرقم هو موضع العرض في قائمة العروض الضوئية في السيارة. إذا عُرض عرض آخر فجرّب الرقم التالي. أوقف السيارة أولاً وأبعد الأشخاص والأشياء إذا كانت الأبواب والنوافذ ستتحرك."
+    "ar": "الرقم هو موضع العرض في قائمة العروض الضوئية في المركبة. إذا عُرض عرض آخر فجرّب الرقم التالي. أوقف المركبة أولاً وأبعد الأشخاص والأشياء إذا كانت الأبواب والنوافذ ستتحرك."
   },
   "args": [
     {

@@ -145,12 +145,12 @@ test("the car's refusal reason reads in plain words, and an unknown one as sent"
     },
   };
   await assert.rejects(listeners.thermostat_mode("auto"), {
-    message: "Low Power Mode is on in the car",
+    message: "Low Power Mode is on in the vehicle",
   });
   routes["/command/auto_conditioning_start"].body =
     '{"response":{"result":false,"reason":"low_power_mode_low_soc,door_open"}}';
   await assert.rejects(listeners.thermostat_mode("auto"), {
-    message: "Low Power Mode is on in the car; A door is open on the car",
+    message: "Low Power Mode is on in the vehicle; A door is open on the vehicle",
   });
   routes["/command/auto_conditioning_start"].body =
     '{"response":{"result":false,"reason":"cabin_too_hot"}}';
