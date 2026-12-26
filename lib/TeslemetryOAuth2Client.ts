@@ -35,8 +35,7 @@ export default class TeslemetryOAuth2Client {
   // Set by TeslemetryApp.onInit() to react to a persisted token. A plain
   // callback, not a custom event on this.app.homey - App and Homey are
   // distinct EventEmitter instances with no bridging for custom events, so a
-  // custom-event hop between them never actually fires (see AGENTS.md's
-  // connection-lifecycle notes).
+  // custom-event hop between them never actually fires.
   onTokenSaved?: (token: OAuth2Token, reason: TokenSaveReason) => void;
 
   // Set by TeslemetryApp.onInit() to tear credentials down everywhere once

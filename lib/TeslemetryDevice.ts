@@ -22,7 +22,9 @@ import type { LiveStatusSource, LocalPowerwallSite } from "./LocalPowerwall.js";
  *   eligible again.
  * - "stream": the shared SSE connection has been disconnected/erroring past
  *   the freshness grace period; clears only when this device's own product
- *   receives a genuine (non-cache) data event.
+ *   receives a genuine (non-cache) data event. A vehicle with a Bluetooth link
+ *   is marked only once Homey stops hearing it, and recovers when it hears it
+ *   again (see VehicleDevice.markStreamStale()).
  * - "auth": credentials are revoked/disconnected or the subscription has
  *   lapsed; clears only when this device's own product receives a genuine
  *   data event after reauth/renewal.
@@ -721,8 +723,10 @@ export default class TeslemetryDevice extends Homey.Device {
 
   /**
    * Converts a source system's daily running total into a monotonically
-   * increasing `meter_*` capability value. See AGENTS.md's "Cumulative
-   * Energy Meters" section for why this exists.
+   * increasing `meter_*` capability value: a `cumulative: true` meter must
+   * never go backwards. For `energy_totals`, key on energyTotalsDay()'s
+   * installation-local `date`; `createdAt` is a UTC bucket end, which
+   * double-counts days outside UTC.
    *
    * `dateKey` must be a fixed-width key that orders by plain string
    * comparison - a zero-padded ISO `YYYY-MM-DD` date for the daily totals
@@ -792,6 +796,7 @@ export default class TeslemetryDevice extends Homey.Device {
     await this.update(capability, offset + lastTotal);
   }
 
+  /** Milliseconds. Do not raise it: deliberately just under Homey's ~10s Flow-card cap. */
   private static readonly ACTION_TIMEOUT = 9000;
 
   /**
@@ -811,10 +816,10 @@ export default class TeslemetryDevice extends Homey.Device {
     const handled = promise.then(() => {}, this.handleApiError);
     const undoLateFailure = TeslemetryDevice.lateFailureUndo.getStore();
     // If the timeout already won the race (flow card reported success), a
-    // later rejection would otherwise vanish silently. Log it prominently
-    // instead of discarding it - for a Flow card it's the only trace of the
-    // failure - and undo the value Homey committed if a capability listener
-    // sent it.
+    // later rejection would otherwise vanish silently. Log it with
+    // this.error(), never removed or downgraded - for a Flow card it's the only
+    // trace of the failure - and undo the value Homey committed if a capability
+    // listener sent it.
     handled.catch((error) => {
       if (timedOut) {
         this.error(

@@ -5,6 +5,7 @@
     "outDir": ".homeybuild/",
     "sourceMap": true,
     "typeRoots": ["./node_modules/@types", "./@types"],
+    // TypeScript 7 no longer auto-includes @types/*: add any package used ambiently.
     "types": ["node", "homey"],
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
