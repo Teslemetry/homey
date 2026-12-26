@@ -754,15 +754,6 @@ export default class TeslemetryApp extends Homey.App {
       );
 
     this.homey.flow
-      .getConditionCard('battery_calibration_is')
-      .registerRunListener(
-        async (args: { device?: PowerwallDevice; state: string }) => {
-          if (!args.device) return false;
-          return args.device.getCapabilityValue('battery_calibration') === args.state;
-        },
-      );
-
-    this.homey.flow
       .getConditionCard('battery_level')
       .registerRunListener(
         async (args: { device?: PowerwallDevice; percentage: number }) => {

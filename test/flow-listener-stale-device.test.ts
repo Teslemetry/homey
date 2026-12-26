@@ -237,20 +237,6 @@ test("powershare_status_is matches the Cybertruck's current Powershare status", 
   );
 });
 
-// Intent: the approved plan's condition for the calibration state. An unknown
-// state matches none of the card's choices.
-test("battery_calibration_is matches only the state the Powerwall shows", async () => {
-  const { conditionListeners } = createAppStub();
-  for (const [shown, expected] of [["requested", true], ["likely_running", false], [null, false]] as const) {
-    const device = { getCapabilityValue: (cap: string) => (cap === "battery_calibration" ? shown : undefined) };
-    assert.equal(
-      await conditionListeners["battery_calibration_is"]({ device, state: "requested" }),
-      expected,
-      String(shown),
-    );
-  }
-});
-
 test("distance_from_home is true only when the known distance is within the requested radius", async () => {
   const { conditionListeners } = createAppStub();
   const device = {
