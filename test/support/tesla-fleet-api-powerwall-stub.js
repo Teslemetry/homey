@@ -4,7 +4,6 @@
 // replaced, with each read answered by fakeGateway.
 // oxlint-disable max-classes-per-file -- one fake per library class the app constructs
 export {
-  current_power,
   ENERGY_CONFIG_INTERVAL_MS,
   ENERGY_LIVE_INTERVAL_MS,
   LiveStatusMerge,
@@ -21,8 +20,6 @@ export const fakeGateway = {
   liveStatus: async () => ({ response: {} }),
   /** Answers PowerwallEnergySite.local_config(). */
   localConfig: async () => ({}),
-  /** Answers PowerwallClient.get_status(). */
-  status: async () => ({}),
   /** Answers PowerwallClient.get_firmware_details() with the version text alone. */
   firmware: async () => "26.42.2 1c2a3b4d",
   /** Answers verify_local_gateway(client). */
@@ -47,10 +44,6 @@ export class PowerwallClient {
 
   async get_firmware_details() {
     return { system: { version: { text: await fakeGateway.firmware(this), githash: new Uint8Array() } } };
-  }
-
-  get_status() {
-    return fakeGateway.status(this);
   }
 
   close() {

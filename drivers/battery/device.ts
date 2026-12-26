@@ -9,7 +9,6 @@ import {
 import TeslemetryDevice from "../../lib/TeslemetryDevice.js";
 import { isEnergySiteEligible } from "../../lib/TeslemetryDriver.js";
 import {
-  CALIBRATION_CAPABILITY,
   DISPATCH_CAPABILITY,
   hasKnownComponents,
   isComponentGatedCapability,
@@ -22,7 +21,6 @@ import {
   generateGatewayKey,
   isLocalGateway,
 } from "../../lib/LocalPowerwall.js";
-import type { CalibrationState } from "../../lib/powerwallCalibration.js";
 
 /** The RSA key this device registered with its gateway, kept even while local is off. */
 const LOCAL_KEY_STORE_KEY = "local_gateway_key";
@@ -110,15 +108,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
   /** Whether this device started its site's local Powerwall link. */
   private localLink = false;
 
-  /**
-   * Whether the owner has the local connection on. Homey commits the setting
-   * only after onSettings() returns, so a change is kept here meanwhile.
-   */
-  private localWanted?: boolean;
-
-  /** The last known calibration state, kept through unknown readings. */
-  private lastCalibration?: CalibrationState;
-
   async onInit() {
     await super.onInit();
     await this.startLocalLink();
@@ -156,11 +145,8 @@ export default class PowerwallDevice extends TeslemetryDevice {
     if (!changedKeys.some((key) => key.startsWith("local_"))) return;
     const siteId = this.getSiteId();
     if (!newSettings.local_enabled) {
-      this.localWanted = false;
       if (this.localLink) this.homey.app.disableLocalPowerwall(siteId);
       this.localLink = false;
-      this.lastCalibration = undefined;
-      this.reconcileCapabilities();
       return;
     }
     // Homey Cloud is not on the home network, so it could never reach the gateway.
@@ -187,7 +173,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
     const gateway = { host: result.host, password };
     await this.setStoreValue(LOCAL_GATEWAY_STORE_KEY, gateway);
     await this.homey.app.enableLocalPowerwall(siteId, gateway, keyPem);
-    this.localWanted = true;
     this.localLink = true;
     return this.homey.__("local_powerwall.connected", { host: result.host });
   }
@@ -284,7 +269,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
     const dispatch = this.gatewayCommandsReachable();
     return super.getExpectedCapabilities().filter((capability) => {
       if (capability === DISPATCH_CAPABILITY) return dispatch ?? current.has(capability);
-      if (capability === CALIBRATION_CAPABILITY) return this.usesLocalConnection();
       return (
         !isComponentGatedCapability(capability) ||
         (hasKnownComponents(components)
@@ -292,19 +276,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
           : current.has(capability))
       );
     });
-  }
-
-  /**
-   * The saved enrolment counts as well as the running link, which has not
-   * started when onInit() reconciles: removing the capability on every restart
-   * would break the Flows built on it.
-   */
-  private usesLocalConnection(): boolean {
-    if (this.localCommands()) return true;
-    return (
-      (this.localWanted ?? !!this.getSetting("local_enabled")) &&
-      isLocalGateway(this.getStoreValue(LOCAL_GATEWAY_STORE_KEY))
-    );
   }
 
   /** Read from homey.app.products, since ensureCapabilities() runs before bindSite(). */
@@ -452,15 +423,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
     // tariff/timezone can never leave this device without them.
     const live = this.liveStatusSource(site);
     live.on("live_status", onLiveStatus);
-    const link = this.localCommands();
-    const onCalibration = (state: CalibrationState | null) => {
-      this.handleCalibration(state).catch(this.error);
-    };
-    link?.on("calibration", onCalibration);
-    if (this.getCapabilities().includes(CALIBRATION_CAPABILITY)) {
-      this.lastCalibration ??= this.getCapabilityValue(CALIBRATION_CAPABILITY) ?? undefined;
-      if (!link) this.update(CALIBRATION_CAPABILITY, null);
-    }
 
     this.registerCommandListener("backup_reserve", async (value) => {
       this.log(
@@ -509,7 +471,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
 
     this.pollingCleanup = [
       () => live.off("live_status", onLiveStatus),
-      () => link?.off("calibration", onCalibration),
       () => {
         if (this.tariffTimer !== undefined) {
           this.homey.clearTimeout(this.tariffTimer);
@@ -646,22 +607,6 @@ export default class PowerwallDevice extends TeslemetryDevice {
     this.homey.flow
       .getDeviceTriggerCard("battery_below")
       .trigger(this, { battery: value }, { previous, current: value })
-      .catch(this.error);
-  }
-
-  /**
-   * Shows the state, or no value while it is unknown. The changed card compares
-   * known states only, so losing the gateway and getting it back fires nothing
-   * unless the state moved meanwhile.
-   */
-  private async handleCalibration(state: CalibrationState | null): Promise<void> {
-    if (!(await this.update(CALIBRATION_CAPABILITY, state)) || state === null) return;
-    const previous = this.lastCalibration;
-    this.lastCalibration = state;
-    if (previous === undefined || previous === state || !this.isLive()) return;
-    this.homey.flow
-      .getDeviceTriggerCard("battery_calibration_changed")
-      .trigger(this, { [CALIBRATION_CAPABILITY]: state })
       .catch(this.error);
   }
 

@@ -18,11 +18,6 @@ const driverManifest = (id: string) =>
   appManifest.drivers.find((driver: { id: string }) => driver.id === id);
 const BATTERY_MANIFEST = driverManifest("battery");
 
-/** Every capability of a Powerwall without the local connection. */
-const CLOUD_CAPABILITIES: string[] = BATTERY_MANIFEST.capabilities.filter(
-  (cap: string) => cap !== "battery_calibration",
-);
-
 const GATED = [
   "off_grid_vehicle_charging_reserve",
   "allow_export",
@@ -162,7 +157,7 @@ test("R5: every non-gated manifest capability is still offered", async () => {
   const [candidate] = await pair(PowerwallDriver, "battery", NO_SOLAR_COMPONENTS);
   assert.deepEqual(
     candidate.capabilities!.filter((cap) => !GATED.includes(cap)),
-    CLOUD_CAPABILITIES.filter((cap) => !GATED.includes(cap)),
+    BATTERY_MANIFEST.capabilities.filter((cap: string) => !GATED.includes(cap)),
   );
 });
 
@@ -241,7 +236,6 @@ function createDevice(
       capabilityListeners[cap] = listener;
     },
     getStoreValue: () => null,
-    getSetting: () => null,
     setStoreValue: async () => {},
     setUnavailable: async () => {},
     setAvailable: async () => {},
@@ -253,7 +247,7 @@ function createDevice(
 }
 
 const withoutGated = (except: string[] = []) =>
-  CLOUD_CAPABILITIES.filter(
+  BATTERY_MANIFEST.capabilities.filter(
     (cap: string) => !GATED.includes(cap) || except.includes(cap),
   );
 
@@ -291,7 +285,7 @@ test("an already-paired device loses the gated capabilities its site says are un
     [NO_SOLAR_COMPONENTS, ["allow_export", "onoff.charge_grid"]],
     [NOT_STORM_CAPABLE_COMPONENTS, ["off_grid_vehicle_charging_reserve", "onoff.storm"]],
   ] as const) {
-    const { device, added, removed } = createDevice(CLOUD_CAPABILITIES, { components });
+    const { device, added, removed } = createDevice(BATTERY_MANIFEST.capabilities, { components });
 
     await device.ensureCapabilities();
 
@@ -302,7 +296,7 @@ test("an already-paired device loses the gated capabilities its site says are un
 
 test("the real Powerwall 3 site_info, which omits the off-grid reserve flag, removes it", async () => {
   const { off_grid_vehicle_charging_reserve_supported: _, ...components } = REAL_PW3_COMPONENTS;
-  const { device, removed } = createDevice(CLOUD_CAPABILITIES, { components });
+  const { device, removed } = createDevice(BATTERY_MANIFEST.capabilities, { components });
 
   await device.ensureCapabilities();
 
@@ -317,7 +311,7 @@ test("an already-paired device keeps every gated capability while its site's com
     // Every boolean null, as when the server can't read the site (H18's shape).
     { components: { battery: null, solar: null, storm_mode_capable: null, off_grid_vehicle_charging_reserve_supported: null } },
   ]) {
-    const { device, added, removed } = createDevice(CLOUD_CAPABILITIES, siteInfo);
+    const { device, added, removed } = createDevice(BATTERY_MANIFEST.capabilities, siteInfo);
 
     await device.ensureCapabilities();
 
@@ -327,7 +321,7 @@ test("an already-paired device keeps every gated capability while its site's com
 });
 
 test("a device bound before its site_info arrived drops the unsupported capabilities when it does", async () => {
-  const { device, removed } = createDevice(CLOUD_CAPABILITIES, undefined);
+  const { device, removed } = createDevice(BATTERY_MANIFEST.capabilities, undefined);
   await device.onInit();
   assert.deepEqual(removed, []);
 
@@ -345,7 +339,7 @@ test("a device bound before its site_info arrived drops the unsupported capabili
 });
 
 test("an already-paired device rejects commands its site's hardware can't honour, without sending them", async () => {
-  const { device, apiCalls, capabilityListeners } = createDevice(CLOUD_CAPABILITIES, {
+  const { device, apiCalls, capabilityListeners } = createDevice(BATTERY_MANIFEST.capabilities, {
     components: { ...NO_SOLAR_COMPONENTS, storm_mode_capable: false, off_grid_vehicle_charging_reserve_supported: false },
   });
   await device.onInit();
@@ -378,7 +372,7 @@ test("an already-paired device rejects commands its site's hardware can't honour
 
 test("commands still go through on a site that supports them, and while components are unknown", async () => {
   for (const siteInfo of [{ components: REAL_PW3_COMPONENTS }, undefined]) {
-    const { device, apiCalls, capabilityListeners } = createDevice(CLOUD_CAPABILITIES, siteInfo);
+    const { device, apiCalls, capabilityListeners } = createDevice(BATTERY_MANIFEST.capabilities, siteInfo);
     await device.onInit();
 
     await capabilityListeners["onoff.storm"](true);
@@ -408,7 +402,7 @@ test("dispatch cards are offered at pairing only for a Powerwall Teslemetry is p
 
 test("an already-paired Powerwall gains or loses the dispatch cards as cloud pairing or its local link changes", async () => {
   const unpaired = { access: true, paired: null };
-  const { device, added, removed } = createDevice(CLOUD_CAPABILITIES, undefined, unpaired);
+  const { device, added, removed } = createDevice(BATTERY_MANIFEST.capabilities, undefined, unpaired);
   await device.ensureCapabilities();
   assert.deepEqual(removed, ["battery_dispatch"], "neither paired nor enrolled");
 
@@ -417,48 +411,22 @@ test("an already-paired Powerwall gains or loses the dispatch cards as cloud pai
   device.homey.app.localPowerwallSites = new Map([[device.getSiteId(), link]]);
   device.rebindProduct();
   await device.capabilityReconcile;
-  assert.deepEqual(added.splice(0), ["battery_dispatch", "battery_calibration"]);
+  assert.deepEqual(added, ["battery_dispatch"]);
 
   device.homey.app.localPowerwallSites = new Map();
   device.rebindProduct();
   await device.capabilityReconcile;
-  assert.deepEqual(removed, ["battery_dispatch", "battery_dispatch", "battery_calibration"]);
+  assert.deepEqual(removed, ["battery_dispatch", "battery_dispatch"]);
 
   // A new Products generation reporting the gateway paired.
   device.homey.app.products.energySites[device.getSiteId()].metadata = { access: true, paired: true };
   device.rebindProduct();
   await device.capabilityReconcile;
-  assert.deepEqual(added, ["battery_dispatch"]);
-});
-
-// Intent: only a site with the local connection shows the calibration state,
-// and a restart must not drop it, which would break the Flows built on it.
-const CALIBRATION_CARDS = ["triggers:battery_calibration_changed", "conditions:battery_calibration_is"];
-
-test("the calibration state and its cards are not offered at pairing", async () => {
-  const [candidate] = await pair(PowerwallDriver, "battery", REAL_PW3_COMPONENTS);
-  const cards = visibleBatteryCards(candidate.capabilities!);
-  for (const card of CALIBRATION_CARDS) {
-    assert.ok(!cards.includes(card), card);
-    assert.ok(visibleBatteryCards([...candidate.capabilities!, "battery_calibration"]).includes(card), card);
-  }
-});
-
-test("an enrolled Powerwall keeps its calibration state through a restart, before the link has started", async () => {
-  for (const [enabled, expected] of [[true, []], [false, ["battery_calibration"]]] as const) {
-    const { device, removed } = createDevice(BATTERY_MANIFEST.capabilities, undefined);
-    device.getSetting = (key: string) => (key === "local_enabled" ? enabled : null);
-    device.getStoreValue = (key: string) =>
-      key === "local_gateway" ? { host: "192.168.1.50", password: "ABCDE" } : null;
-
-    await device.ensureCapabilities();
-
-    assert.deepEqual(removed, expected);
-  }
+  assert.deepEqual(added, ["battery_dispatch", "battery_dispatch"]);
 });
 
 test("the dispatch cards stay as they are while there is no Products generation to say", async () => {
-  for (const initial of [CLOUD_CAPABILITIES, withoutGated().filter((cap: string) => cap !== "battery_dispatch")]) {
+  for (const initial of [BATTERY_MANIFEST.capabilities, withoutGated().filter((cap: string) => cap !== "battery_dispatch")]) {
     const { device, added, removed } = createDevice(initial, undefined);
     device.homey.app.products = undefined;
 
