@@ -7,8 +7,7 @@ const EARTH_RADIUS_KM = 6371;
 
 /**
  * Straight-line (great-circle) distance between two coordinates, in
- * kilometers. Deliberately not road distance - see AGENTS.md's Distance
- * From Home section for why.
+ * kilometers. Deliberately not road distance.
  */
 export default function haversineDistanceKm(
   a: Coordinates,

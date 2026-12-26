@@ -55,8 +55,8 @@ export default class TeslemetryDriver extends Homey.Driver {
   private static readonly MISSING_DEVICE_LOG_INTERVAL_MS = 60_000;
 
   /**
-   * Apps SDK 1.7.0 workaround for a Homey SDK defect: see AGENTS.md for the
-   * rationale. `getDeviceById` is undeclared/private, so the stock
+   * Apps SDK 1.7.0 workaround for a Homey SDK defect. `getDeviceById` is
+   * undeclared/private, so the stock
    * implementation throws synchronously when a saved Flow reference outlives
    * its device (e.g. removed and re-paired), crashing the app before any
    * listener runs. Resolving by scanning live runtime instances and

@@ -67,7 +67,8 @@ const TIRE_PRESSURE_CAPABILITIES = [
 // Exact wire topics this app consumes, passed explicitly to the stream so
 // the server only forwards what's actually used - see drivers/vehicle/device.ts
 // for the vehicle signals and drivers/battery|solar|gateway|wall-connector/device.ts
-// for the energy events.
+// for the energy events. It is an allowlist: an event from a new topic needs
+// an entry here.
 const SSE_TOPICS = [
   'state',
   'data',
@@ -1608,8 +1609,9 @@ export default class TeslemetryApp extends Homey.App {
   /**
    * Called on every SSE reconnect failure. The stream itself owns backoff,
    * auth-failure classification, and the stop-loss policy (see
-   * `auth_failure` in attachStreamHandlers). What's left for the app: name
-   * an account-level cause (no token left, a lapsed subscription) on every
+   * `auth_failure` in attachStreamHandlers). The app has no hook to bound the
+   * backoff, so change it upstream in @teslemetry/api. What's left for the app:
+   * name an account-level cause (no token left, a lapsed subscription) on every
    * device, and give the stream's single same-attempt auth retry a token
    * that's actually fresh, covering a token that was revoked early enough
    * that our proactive expiry-based refresh wouldn't have caught it.

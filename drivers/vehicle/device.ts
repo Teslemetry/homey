@@ -1095,6 +1095,9 @@ export default class VehicleDevice extends TeslemetryDevice {
     );
 
     // Tire Pressure (TPMS)
+    // TpmsLastSeenPressureTime* stay unsurfaced: their timestamps report
+    // incorrectly, coming out in the vehicle's timezone only when read as
+    // Pacific Time.
     this.onSignal("TpmsPressureFl", (value) =>
       this.handleTirePressure("fl", "Front left", value),
     );
@@ -1232,7 +1235,7 @@ export default class VehicleDevice extends TeslemetryDevice {
     // Raw coordinates, gated on the same vehicle_location scope as the
     // presence signals above - if it isn't granted, Location never arrives
     // and measure_latitude/measure_longitude just stay at their unset/null
-    // value.
+    // value. Never substitute { 0, 0 } for a missing position.
     this.onSignal("Location", (value) => {
       if (!value) return;
       this.update("measure_latitude", value.latitude);
@@ -2062,9 +2065,8 @@ export default class VehicleDevice extends TeslemetryDevice {
    * Updates alarm_generic.at_work from the vehicle's own LocatedAtWork
    * signal, mirroring handleLocatedAtHome. Its arrived/left-work triggers
    * (`alarm_generic.at_work_true`/`_false`) are auto-fired by Homey's
-   * platform straight off this update() call - see the "Boolean system
-   * capabilities" pattern in AGENTS.md - so no explicit triggerFlow() call
-   * is needed here.
+   * platform straight off this update() call, so no explicit triggerFlow()
+   * call is needed here.
    */
   private handleLocatedAtWork(value: boolean | null | undefined): void {
     if (value === undefined || value === null) return;
