@@ -756,8 +756,8 @@ export default class PowerwallDevice extends TeslemetryDevice {
     try {
       return await command;
     } catch (error) {
-      const key = dispatchRefusal(error);
-      throw key ? new Error(this.homey.__(key)) : error;
+      const refusal = dispatchRefusal(error);
+      throw refusal ? new Error(this.homey.__(refusal.key, refusal.tokens)) : error;
     }
   }
 }
