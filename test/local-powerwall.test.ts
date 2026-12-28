@@ -690,20 +690,89 @@ test("the Teslemetry client's refusal for a gateway it is not paired with says t
   assert.equal(error.message, en.error.energy_site_not_paired);
 });
 
-test("a power the gateway refuses as out of range says so, and is not retried on the cloud", async () => {
-  const { device, cloudCalls, site } = await createEnrolledPowerwall(true);
-  fakeGateway.command = async () => {
-    throw new PowerwallCommandError("dispatch_battery_power_request", 11, "OUT_OF_RANGE");
-  };
+// Intent: a dispatch refused for its duration names the time limit instead of
+// blaming the power, on the local and the cloud route, in every language. The
+// gateway's words are recorded refusals from Powerwalls.
+const LIMIT_REFUSALS = [
+  ["duration 7200 exceeds limit 3600", "dispatch_duration_limit", "60"],
+  ["power 11000.000000 exceeds discharge limit 10000", "dispatch_power_limit", "10000"],
+] as const;
+const LANGUAGES = ["ar", "da", "de", "en", "es", "fr", "it", "ko", "nl", "no", "pl", "ru", "sv"];
 
-  await assert.rejects(device.flowDispatchBatteryPower(-20000, 60), { message: "error.dispatch_out_of_range" });
+/** Homey's `__`: the locale text with each `__token__` filled in. */
+function useLocale(device: { homey: { __: unknown } }, language: string) {
+  const { error } = JSON.parse(readFileSync(new URL(`../locales/${language}.json`, import.meta.url), "utf8"));
+  device.homey.__ = (key: string, tokens: Record<string, string> = {}) =>
+    (error[key.replace("error.", "")] ?? key).replace(/__(\w+?)__/g, (all: string, token: string) => tokens[token] ?? all);
+  return error as Record<string, string>;
+}
+
+const cloudFault = (status: string) => ({
+  response: null,
+  error: "energy_signed_command_fault",
+  error_description: `Energy gateway refused the signed command: ${status}`,
+});
+
+test("a dispatch the gateway refuses as out of range names the limit it broke, and is not retried on the cloud", async () => {
+  const { device, cloudCalls, site } = await createEnrolledPowerwall(true);
+  const refuseWith = (code: number, words: string) => {
+    fakeGateway.command = async () => {
+      throw new PowerwallCommandError("dispatch_battery_power_request", code, words);
+    };
+  };
+  for (const language of LANGUAGES) {
+    const texts = useLocale(device, language);
+    for (const [words, key, limit] of LIMIT_REFUSALS) {
+      refuseWith(11, words);
+      assert.match(texts[key], /__\w+?__/, `${language} ${key} names no limit`);
+      await assert.rejects(device.flowDispatchBatteryPower(11000, 7200), {
+        message: texts[key].replace(/__\w+?__/, limit),
+      });
+    }
+    refuseWith(11, "OUT_OF_RANGE");
+    await assert.rejects(device.flowDispatchBatteryPower(11000, 7200), { message: texts.dispatch_out_of_range });
+  }
   assert.deepEqual(cloudCalls, []);
 
-  fakeGateway.command = async () => {
-    throw new PowerwallCommandError("dispatch_battery_power_request", 3, "INVALID_ARGUMENT");
-  };
+  refuseWith(3, "INVALID_ARGUMENT");
   await assert.rejects(device.flowDispatchBatteryPower(-20000, 60), PowerwallCommandError);
   site.stop();
+});
+
+test("a dispatch the cloud reports as out of range names the limit it broke, with or without a local link", async () => {
+  for (const linked of [true, false]) {
+    const { device, site } = await createEnrolledPowerwall(true);
+    const refuseWith = (status: string) => {
+      const body = cloudFault(status);
+      // The library throws an Error holding the body; the app's own client rejects with the body.
+      const refuse = async () => {
+        throw linked ? new TeslaFleetError(body, 422) : body;
+      };
+      if (linked) Object.assign(fakeCloud.site as object, { dispatch_battery_power: refuse });
+      else device.site.api = { dispatchBatteryPower: refuse };
+    };
+    fakeGateway.firmware = async () => "27.2.0 ce38fd36";
+    if (!linked) device.homey.app.localPowerwallSites = undefined;
+    const texts = useLocale(device, "en");
+
+    refuseWith("status 11: duration 7200 exceeds limit 3600");
+    await assert.rejects(device.flowDispatchBatteryPower(3000, 7200), {
+      message: "The Powerwall refused this duration: the longest it accepts is 60 minutes. Set a shorter duration.",
+    });
+    refuseWith("status 11: power 11000.000000 exceeds discharge limit 10000");
+    await assert.rejects(device.flowDispatchBatteryPower(11000, 60), {
+      message: "The Powerwall refused this power: the most it accepts is 10000 W. Set a lower power.",
+    });
+    refuseWith("status 11");
+    await assert.rejects(device.flowDispatchBatteryPower(11000, 60), { message: texts.dispatch_out_of_range });
+    // Another fault is not about limits, so it keeps its own error.
+    refuseWith("status 2: operation 1771 not granted");
+    await assert.rejects(
+      device.flowDispatchBatteryPower(3000, 60),
+      linked ? TeslaFleetError : cloudFault("status 2: operation 1771 not granted"),
+    );
+    site.stop();
+  }
 });
 
 test("a Powerwall on a site without a local link keeps every command on the Teslemetry client", async () => {

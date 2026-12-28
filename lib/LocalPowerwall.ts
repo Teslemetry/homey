@@ -58,25 +58,54 @@ export function islandRefusal(result: unknown): string | undefined {
   return refusal && `error.island_${refusal}`;
 }
 
+/** A gateway's OUT_OF_RANGE (gRPC status 11), as the cloud words it in `error_description`. */
+const CLOUD_OUT_OF_RANGE = /: status 11(?::|$)/;
+
 /**
- * The `error.*` locale key for a refused battery dispatch or resume that the
- * owner can act on: the gateway's OUT_OF_RANGE (gRPC status 11), or the
- * cloud's code, which `tesla-fleet-api` carries under `data` and
- * `@teslemetry/api` rejects with as the bare body.
+ * The locale text for a command outside the gateway's limits. Only the
+ * gateway's words tell duration from power and carry the limit, such as
+ * "duration 7200 exceeds limit 3600" or
+ * "power 11000.000000 exceeds discharge limit 10000".
  */
-export function dispatchRefusal(error: unknown): string | undefined {
-  const { name, code, data, error: bodyCode } = (error ?? {}) as {
+function outOfRange(words: unknown): { key: string; tokens?: Record<string, string> } {
+  const [, quantity, limit] =
+    /\b(duration|power) \S+ exceeds (?:\w+ )?limit -?(\d+)/.exec(String(words)) ?? [];
+  if (quantity === "duration") {
+    // The gateway counts seconds and the Flow cards minutes; rounding up would name a refused value.
+    return { key: "error.dispatch_duration_limit", tokens: { minutes: String(Math.floor(Number(limit) / 60)) } };
+  }
+  if (quantity === "power") return { key: "error.dispatch_power_limit", tokens: { watts: limit } };
+  return { key: "error.dispatch_out_of_range" };
+}
+
+/**
+ * The `error.*` locale key, and its tokens, for a refused battery dispatch,
+ * resume or backup event that the owner can act on: the gateway's
+ * OUT_OF_RANGE, or the cloud's code, which `tesla-fleet-api` carries under
+ * `data` and `@teslemetry/api` rejects with as the bare body.
+ */
+export function dispatchRefusal(
+  error: unknown,
+): { key: string; tokens?: Record<string, string> } | undefined {
+  const { name, code, status_message, data, ...body } = (error ?? {}) as {
     name?: unknown;
     code?: unknown;
-    data?: { error?: unknown };
+    status_message?: unknown;
+    data?: { error?: unknown; error_description?: unknown };
     error?: unknown;
+    error_description?: unknown;
   };
-  if (name === "PowerwallCommandError" && code === 11) return "error.dispatch_out_of_range";
-  switch (data?.error ?? bodyCode) {
+  if (name === "PowerwallCommandError" && code === 11) return outOfRange(status_message);
+  const refusal = data ?? body;
+  switch (refusal.error) {
     case "energy_site_not_paired":
-      return "error.dispatch_not_paired";
+      return { key: "error.dispatch_not_paired" };
     case "energy_remote_access_disabled":
-      return "error.energy_remote_access_disabled";
+      return { key: "error.energy_remote_access_disabled" };
+    case "energy_signed_command_fault":
+      return CLOUD_OUT_OF_RANGE.test(String(refusal.error_description))
+        ? outOfRange(refusal.error_description)
+        : undefined;
     default:
       return undefined;
   }
