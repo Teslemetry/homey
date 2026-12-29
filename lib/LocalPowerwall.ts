@@ -295,7 +295,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
 
   /**
    * The cloud's site_info document with the gateway's backup reserve and
-   * operation mode overlaid. Undefined until the cloud has sent one: the
+   * operation mode, and any held grid settings, overlaid. Undefined until the cloud has sent one: the
    * gateway alone cannot fill the rest of it.
    */
   get siteInfoDocument(): Record<string, unknown> | undefined {

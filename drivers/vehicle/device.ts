@@ -413,6 +413,8 @@ export default class VehicleDevice extends TeslemetryDevice {
 
   /** Runs while a connect-time snapshot may still be arriving. */
   private snapshotTimer?: NodeJS.Timeout;
+  /** Whether the event being handled, or a bind's replay, is a cached one. */
+  private handlingCached = false;
   /** The latest write of each tile that waits for the whole snapshot. */
   private snapshotWrites = new Map<string, () => void>();
 
@@ -423,7 +425,8 @@ export default class VehicleDevice extends TeslemetryDevice {
    * another cached one settles a vehicle that sends nothing more.
    */
   private readonly followSnapshot = (event: { isCache?: boolean }) => {
-    if (!event?.isCache) {
+    this.handlingCached = event?.isCache === true;
+    if (!this.handlingCached) {
       // After this event's own signal handlers, so each tile is written once.
       if (this.snapshotTimer !== undefined) queueMicrotask(this.settleSnapshot);
       return;
@@ -1193,10 +1196,17 @@ export default class VehicleDevice extends TeslemetryDevice {
 
     // The car nulls neither of these when navigation ends
     // (RouteTrafficMinutesDelay is not even nullable), and can still report
-    // them with no destination, so they show only while there is one. A value
-    // reported just before a new trip's destination is kept for that trip.
+    // them with no destination, so they show only while there is one. A live
+    // value reported just before a new trip's destination is kept for that
+    // trip; a cached one is the ended trip's.
     const trip: { delay?: number | null; energy?: number | null } = {};
+    const cachedValues = new Set<keyof typeof trip>();
     let ended = false;
+    const keepTripValue = (key: keyof typeof trip, value: number | null) => {
+      trip[key] = value;
+      if (this.handlingCached) cachedValues.add(key);
+      else cachedValues.delete(key);
+    };
     const tripValue = (value: number | null | undefined) =>
       this.vehicle.sse.cache?.data?.DestinationName === null ? null : value;
     const updateDelay = () =>
@@ -1220,15 +1230,18 @@ export default class VehicleDevice extends TeslemetryDevice {
         );
       });
     this.onSignal("RouteTrafficMinutesDelay", (value) => {
-      trip.delay = value;
+      keepTripValue("delay", value);
       updateDelay();
     });
     this.onSignal("ExpectedEnergyPercentAtTripArrival", (value) => {
-      trip.energy = value;
+      keepTripValue("energy", value);
       updateEnergy();
     });
     this.onSignal("DestinationName", (value) => {
       this.update("navigation_destination", value ?? "");
+      if (ended && value !== null && !this.handlingCached) {
+        for (const key of cachedValues) trip[key] = undefined;
+      }
       // Only when navigation starts or ends: another write beside a value's
       // own in the same event would fire its threshold cards twice.
       if (value === null || ended) {
@@ -1236,7 +1249,7 @@ export default class VehicleDevice extends TeslemetryDevice {
         updateEnergy();
       }
       ended = value === null;
-      // The ended trip's values may follow in the same event or cache replay.
+      // The ended trip's values may follow in the same event.
       if (ended) {
         queueMicrotask(() => {
           trip.delay = undefined;

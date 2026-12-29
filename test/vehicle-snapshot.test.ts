@@ -178,22 +178,36 @@ const ENDED_TRIP = [
 ];
 const NO_TRIP = { route_traffic_delay: null, "measure_battery.arrival": null };
 
-for (const bindFirst of [true, false]) {
-  test(`an ended trip stays empty when the device binds ${bindFirst ? "before" : "after"} the snapshot`, async () => {
-    const { device, tiles, changes, live, snapshot, quiet } = createWorld(NO_TRIP);
-    if (bindFirst) await device.onInit();
-    await snapshot(...ENDED_TRIP);
-    if (!bindFirst) await device.onInit();
-    await quiet();
-    assert.deepEqual(changes, []);
+// Fields cached at different times arrive as separate events, in either order.
+for (const [order, fields] of [["last", ENDED_TRIP], ["first", ENDED_TRIP.toReversed()]] as const) {
+  for (const bindFirst of [true, false]) {
+    for (const settledBy of ["quiet", "the next destination"]) {
+      const name = `null destination ${order}, bound ${bindFirst ? "before" : "after"} the snapshot, settled by ${settledBy}`;
+      test(`an ended trip's values never reach the next trip: ${name}`, async () => {
+        const { device, tiles, changes, cards, live, snapshot, quiet } = createWorld(NO_TRIP);
+        if (bindFirst) await device.onInit();
+        await snapshot(...fields);
+        if (!bindFirst) await device.onInit();
+        if (settledBy === "quiet") await quiet();
+        await live({ DestinationName: "Work" });
+        assert.deepEqual(changes, []);
 
-    // The next trip starts without the ended one's values.
-    await live({ DestinationName: "Work" });
-    assert.deepEqual(changes, []);
-    await live({ RouteTrafficMinutesDelay: 4, ExpectedEnergyPercentAtTripArrival: 63 });
-    assert.deepEqual(tiles, { route_traffic_delay: 4, "measure_battery.arrival": 63 });
-  });
+        await live({ RouteTrafficMinutesDelay: 4, ExpectedEnergyPercentAtTripArrival: 63 });
+        assert.deepEqual(tiles, { route_traffic_delay: 4, "measure_battery.arrival": 63 });
+        assert.deepEqual(cards, []);
+      });
+    }
+  }
 }
+
+test("a trip started while disconnected shows its cached values", async () => {
+  const { device, tiles, live, snapshot, quiet } = createWorld(NO_TRIP);
+  await device.onInit();
+  await live({ DestinationName: null });
+  await snapshot({ RouteTrafficMinutesDelay: 7 }, { DestinationName: "Work" });
+  await quiet();
+  assert.equal(tiles.route_traffic_delay, 7);
+});
 
 test("a trip value with no destination shows only once the destination arrives", async () => {
   const { device, tiles, cards, live } = createWorld(NO_TRIP);
