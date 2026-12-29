@@ -7,7 +7,7 @@ import {
   VehicleDetails,
 } from "@teslemetry/api";
 import type { BleDeviceRef } from "tesla-fleet-api/bluetooth";
-import TeslemetryDevice from "../../lib/TeslemetryDevice.js";
+import TeslemetryDevice, { SNAPSHOT_QUIET_MS } from "../../lib/TeslemetryDevice.js";
 import {
   checkVehicleEligibility,
   VEHICLE_INELIGIBILITY_MESSAGE_KEY,
@@ -411,6 +411,59 @@ export default class VehicleDevice extends TeslemetryDevice {
     return off;
   };
 
+  /** Runs while a connect-time snapshot may still be arriving. */
+  private snapshotTimer?: NodeJS.Timeout;
+  /** Whether the event being handled, or a bind's replay, is a cached one. */
+  private handlingCached = false;
+  /** The latest write of each tile that waits for the whole snapshot. */
+  private snapshotWrites = new Map<string, () => void>();
+
+  /**
+   * The server sends a connect-time snapshot one field at a time, oldest
+   * first, and holds the vehicle's live events until it has sent it all. So
+   * a live event proves the snapshot whole, and SNAPSHOT_QUIET_MS without
+   * another cached one settles a vehicle that sends nothing more.
+   */
+  private readonly followSnapshot = (event: { isCache?: boolean }) => {
+    this.handlingCached = event?.isCache === true;
+    if (!this.handlingCached) {
+      // After this event's own signal handlers, so each tile is written once.
+      if (this.snapshotTimer !== undefined) queueMicrotask(this.settleSnapshot);
+      return;
+    }
+    if (this.snapshotTimer !== undefined) this.homey.clearTimeout(this.snapshotTimer);
+    this.snapshotTimer = this.homey.setTimeout(this.settleSnapshot, SNAPSHOT_QUIET_MS);
+  };
+
+  private readonly settleSnapshot = () => {
+    if (this.snapshotTimer === undefined) return;
+    const writes = [...this.snapshotWrites.values()];
+    this.dropSnapshot();
+    for (const write of writes) {
+      try {
+        write();
+      } catch (e) {
+        this.error("Failed to apply the stream snapshot", e);
+      }
+    }
+  };
+
+  private dropSnapshot(): void {
+    if (this.snapshotTimer !== undefined) this.homey.clearTimeout(this.snapshotTimer);
+    this.snapshotTimer = undefined;
+    this.snapshotWrites?.clear();
+  }
+
+  /**
+   * Runs `write`, which derives a tile from several signals, once all of a
+   * connect-time snapshot is in: from part of one the tile would flip and
+   * fire Flow cards for values that never changed.
+   */
+  private updateFromSnapshot(tile: string, write: () => void): void {
+    if (this.snapshotTimer === undefined) write();
+    else this.snapshotWrites.set(tile, write);
+  }
+
   /**
    * The vehicle's asleep/online/offline transitions are fired as woke/slept
    * triggers independent of the specific state exited/entered into (asleep
@@ -418,6 +471,7 @@ export default class VehicleDevice extends TeslemetryDevice {
    * mirroring the grid-outage-vs-test close-trigger pattern.
    */
   private readonly handleVehicleState = (value: SseState) => {
+    this.followSnapshot(value);
     if (!value?.state) return;
     const previous = this.previousVehicleState;
     this.previousVehicleState = value.state;
@@ -621,9 +675,11 @@ export default class VehicleDevice extends TeslemetryDevice {
   public unbindProduct(): void {
     this.vehicle?.sse.off("state", this.handleVehicleState);
     this.vehicle?.sse.off("connectivity", this.handleConnectivity);
+    this.vehicle?.sse.off("data", this.followSnapshot);
     const sseCleanup = this.sseCleanup ?? [];
     this.sseCleanup = [];
     sseCleanup.forEach((off) => off());
+    this.dropSnapshot();
     this.vehicle = undefined!;
   }
 
@@ -735,6 +791,8 @@ export default class VehicleDevice extends TeslemetryDevice {
     this.vehicle.sse.on("state", this.handleVehicleState);
     this.vehicle.sse.on("connectivity", this.handleConnectivity);
     this.registerCommandCapabilityListeners();
+    // Before the signals: a cached "data" event must be seen ahead of its fields.
+    this.vehicle.sse.on("data", this.followSnapshot);
 
     // --- Signals (Incoming Data) ---
     // Optional/fallible: registering a signal handler replays any cached
@@ -876,60 +934,13 @@ export default class VehicleDevice extends TeslemetryDevice {
     );
 
     // Climate
-    const handleThermostatMode = (
-      key: "HvacPower" | "DefrostMode" | "ClimateKeeperMode",
-      value: SseData["data"][typeof key],
-    ) => {
-      // Figure out the latest states of the vehicle
-      const signals = {
-        HvacPower:
-          key === "HvacPower"
-            ? (value as SseData["data"]["HvacPower"])
-            : this.vehicle.sse.cache.data?.HvacPower,
-        DefrostMode: defrostModeMap.get(
-          key === "DefrostMode"
-            ? (value as SseData["data"]["DefrostMode"])
-            : this.vehicle.sse.cache.data?.DefrostMode,
-        ),
-        ClimateKeeperMode:
-          key === "ClimateKeeperMode"
-            ? (value as SseData["data"]["ClimateKeeperMode"])
-            : this.vehicle.sse.cache.data?.ClimateKeeperMode,
-      };
-
-      if (signals.DefrostMode) {
-        return this.update("thermostat_mode", "defrost");
-      }
-      if (signals.ClimateKeeperMode === "ClimateKeeperModeStateOn") {
-        return this.update("thermostat_mode", "keep_mode");
-      }
-      if (signals.ClimateKeeperMode === "ClimateKeeperModeStateDog") {
-        return this.update("thermostat_mode", "dog_mode");
-      }
-      if (signals.ClimateKeeperMode === "ClimateKeeperModeStateParty") {
-        return this.update("thermostat_mode", "camp_mode");
-      }
-      // Scheduled or app-started preconditioning is the climate running
-      // (vehicle_data's is_climate_on is true). OverheatProtect stays "off":
-      // cabin overheat protection owns it via cop_mode.
-      if (
-        signals.HvacPower === "HvacPowerStateOn" ||
-        signals.HvacPower === "HvacPowerStatePrecondition"
-      ) {
-        return this.update("thermostat_mode", "auto");
-      }
-      return this.update("thermostat_mode", "off");
-    };
-
-    this.onSignal("HvacPower", (value) =>
-      handleThermostatMode("HvacPower", value),
-    );
-    this.onSignal("DefrostMode", (value) =>
-      handleThermostatMode("DefrostMode", value),
-    );
-    this.onSignal("ClimateKeeperMode", (value) =>
-      handleThermostatMode("ClimateKeeperMode", value),
-    );
+    const updateThermostatMode = () =>
+      this.updateFromSnapshot("thermostat_mode", () => {
+        this.update("thermostat_mode", this.currentThermostatMode());
+      });
+    this.onSignal("HvacPower", updateThermostatMode);
+    this.onSignal("DefrostMode", updateThermostatMode);
+    this.onSignal("ClimateKeeperMode", updateThermostatMode);
     this.onSignal("RearDefrostEnabled", (value) =>
       this.update("alarm_generic.rear_defrost", value),
     );
@@ -947,19 +958,15 @@ export default class VehicleDevice extends TeslemetryDevice {
     // status enum is available here), mirroring the Teslemetry HA
     // integration's streaming update entity: download/install percentage and
     // scheduled-start-time presence, not a literal status string.
-    this.onSignal("SoftwareUpdateDownloadPercentComplete", () =>
-      this.recomputeSoftwareUpdateStatus(),
-    );
-    this.onSignal("SoftwareUpdateInstallationPercentComplete", () =>
-      this.recomputeSoftwareUpdateStatus(),
-    );
-    this.onSignal("SoftwareUpdateScheduledStartTime", () =>
-      this.recomputeSoftwareUpdateStatus(),
-    );
-    this.onSignal("SoftwareUpdateVersion", () =>
-      this.recomputeSoftwareUpdateStatus(),
-    );
-    this.onSignal("Version", () => this.recomputeSoftwareUpdateStatus());
+    const updateSoftwareUpdate = () =>
+      this.updateFromSnapshot("software_update_status", () =>
+        this.recomputeSoftwareUpdateStatus(),
+      );
+    this.onSignal("SoftwareUpdateDownloadPercentComplete", updateSoftwareUpdate);
+    this.onSignal("SoftwareUpdateInstallationPercentComplete", updateSoftwareUpdate);
+    this.onSignal("SoftwareUpdateScheduledStartTime", updateSoftwareUpdate);
+    this.onSignal("SoftwareUpdateVersion", updateSoftwareUpdate);
+    this.onSignal("Version", updateSoftwareUpdate);
 
     // Temperature requests are per physical side, not driver/passenger;
     // track both and let the current RHD reading pick the driver's.
@@ -1052,11 +1059,13 @@ export default class VehicleDevice extends TeslemetryDevice {
         windowMap.get(RpWindow);
       this.update("windowcoverings_closed", !anyOpen);
     };
+    const updateWindows = () =>
+      this.updateFromSnapshot("windowcoverings_closed", handleWindow);
 
-    this.onSignal("FdWindow", handleWindow);
-    this.onSignal("FpWindow", handleWindow);
-    this.onSignal("RdWindow", handleWindow);
-    this.onSignal("RpWindow", handleWindow);
+    this.onSignal("FdWindow", updateWindows);
+    this.onSignal("FpWindow", updateWindows);
+    this.onSignal("RdWindow", updateWindows);
+    this.onSignal("RpWindow", updateWindows);
 
     // Cybertruck Tonneau
     this.onSignal("TonneauPosition", (value) =>
@@ -1127,11 +1136,11 @@ export default class VehicleDevice extends TeslemetryDevice {
 
     this.onSignal("TpmsSoftWarnings", (value) => {
       this.lastTpmsSoftWarnings = value ?? undefined;
-      this.updateTpmsWarningLevel();
+      this.updateFromSnapshot("tpms_warning", () => this.updateTpmsWarningLevel());
     });
     this.onSignal("TpmsHardWarnings", (value) => {
       this.lastTpmsHardWarnings = value ?? undefined;
-      this.updateTpmsWarningLevel();
+      this.updateFromSnapshot("tpms_warning", () => this.updateTpmsWarningLevel());
     });
 
     // Vehicle Status
@@ -1166,27 +1175,6 @@ export default class VehicleDevice extends TeslemetryDevice {
     });
 
     // Navigation
-    this.onSignal("DestinationName", (value) => {
-      this.update("navigation_destination", value ?? "");
-      // Navigation ended: the car does not null these itself
-      // (RouteTrafficMinutesDelay is not even nullable), so clear them here.
-      if (value === null) {
-        this.updateWithThresholdTriggers(
-          "measure_battery.arrival",
-          null,
-          "energy_at_arrival_above",
-          "energy_at_arrival_below",
-          "percentage",
-        );
-        this.updateWithThresholdTriggers(
-          "route_traffic_delay",
-          null,
-          "route_traffic_delay_above",
-          "route_traffic_delay_below",
-          "minutes",
-        );
-      }
-    });
     this.onSignal("MinutesToArrival", (value) =>
       this.updateWithThresholdTriggers(
         "minutes_to_arrival",
@@ -1205,24 +1193,70 @@ export default class VehicleDevice extends TeslemetryDevice {
         "kilometers",
       ),
     );
-    this.onSignal("RouteTrafficMinutesDelay", (value) =>
-      this.updateWithThresholdTriggers(
-        "route_traffic_delay",
-        value,
-        "route_traffic_delay_above",
-        "route_traffic_delay_below",
-        "minutes",
-      ),
-    );
-    this.onSignal("ExpectedEnergyPercentAtTripArrival", (value) =>
-      this.updateWithThresholdTriggers(
-        "measure_battery.arrival",
-        value,
-        "energy_at_arrival_above",
-        "energy_at_arrival_below",
-        "percentage",
-      ),
-    );
+
+    // The car nulls neither of these when navigation ends
+    // (RouteTrafficMinutesDelay is not even nullable), and can still report
+    // them with no destination, so they show only while there is one. A live
+    // value reported just before a new trip's destination is kept for that
+    // trip; a cached one is the ended trip's.
+    const trip: { delay?: number | null; energy?: number | null } = {};
+    const cachedValues = new Set<keyof typeof trip>();
+    let ended = false;
+    const keepTripValue = (key: keyof typeof trip, value: number | null) => {
+      trip[key] = value;
+      if (this.handlingCached) cachedValues.add(key);
+      else cachedValues.delete(key);
+    };
+    const tripValue = (value: number | null | undefined) =>
+      this.vehicle.sse.cache?.data?.DestinationName === null ? null : value;
+    const updateDelay = () =>
+      this.updateFromSnapshot("route_traffic_delay", () => {
+        this.updateWithThresholdTriggers(
+          "route_traffic_delay",
+          tripValue(trip.delay),
+          "route_traffic_delay_above",
+          "route_traffic_delay_below",
+          "minutes",
+        );
+      });
+    const updateEnergy = () =>
+      this.updateFromSnapshot("measure_battery.arrival", () => {
+        this.updateWithThresholdTriggers(
+          "measure_battery.arrival",
+          tripValue(trip.energy),
+          "energy_at_arrival_above",
+          "energy_at_arrival_below",
+          "percentage",
+        );
+      });
+    this.onSignal("RouteTrafficMinutesDelay", (value) => {
+      keepTripValue("delay", value);
+      updateDelay();
+    });
+    this.onSignal("ExpectedEnergyPercentAtTripArrival", (value) => {
+      keepTripValue("energy", value);
+      updateEnergy();
+    });
+    this.onSignal("DestinationName", (value) => {
+      this.update("navigation_destination", value ?? "");
+      if (ended && value !== null && !this.handlingCached) {
+        for (const key of cachedValues) trip[key] = undefined;
+      }
+      // Only when navigation starts or ends: another write beside a value's
+      // own in the same event would fire its threshold cards twice.
+      if (value === null || ended) {
+        updateDelay();
+        updateEnergy();
+      }
+      ended = value === null;
+      // The ended trip's values may follow in the same event.
+      if (ended) {
+        queueMicrotask(() => {
+          trip.delay = undefined;
+          trip.energy = undefined;
+        });
+      }
+    });
 
     // Presence (native vehicle-reported at-home/at-work, not derived from
     // raw coordinates). Only ever updates if the account has granted the
@@ -2140,6 +2174,21 @@ export default class VehicleDevice extends TeslemetryDevice {
       this.previousDetailedChargeState !== undefined &&
       this.previousDetailedChargeState !== "DetailedChargeStateDisconnected"
     );
+  }
+
+  private currentThermostatMode(): string {
+    const { HvacPower, DefrostMode, ClimateKeeperMode } =
+      this.vehicle.sse.cache?.data ?? {};
+    if (defrostModeMap.get(DefrostMode)) return "defrost";
+    if (ClimateKeeperMode === "ClimateKeeperModeStateOn") return "keep_mode";
+    if (ClimateKeeperMode === "ClimateKeeperModeStateDog") return "dog_mode";
+    if (ClimateKeeperMode === "ClimateKeeperModeStateParty") return "camp_mode";
+    // Scheduled or app-started preconditioning is the climate running
+    // (vehicle_data's is_climate_on is true). OverheatProtect stays "off":
+    // cabin overheat protection owns it via cop_mode.
+    const running =
+      HvacPower === "HvacPowerStateOn" || HvacPower === "HvacPowerStatePrecondition";
+    return running ? "auto" : "off";
   }
 
   /**

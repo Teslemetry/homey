@@ -154,7 +154,7 @@ test("VehicleDevice.rebindProduct recovers once a later Products generation repo
   stub.rebindProduct();
 
   assert.equal(availableCallCount(), 1);
-  assert.deepEqual((vehicles[vin] as any).sse.onCalls.sort(), ["connectivity", "state"]);
+  assert.deepEqual((vehicles[vin] as any).sse.onCalls.sort(), ["connectivity", "data", "state"]);
 });
 
 test("VehicleDevice.rebindProduct clears an eligible vehicle that becomes ineligible", async () => {

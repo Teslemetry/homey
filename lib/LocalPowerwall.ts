@@ -232,8 +232,19 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     return result;
   }
 
-  grid_import_export(disallowChargeFromGrid: boolean | null, exportRule: string | null): Promise<unknown> {
-    return this.router.grid_import_export(disallowChargeFromGrid, exportRule);
+  async grid_import_export(disallowChargeFromGrid: boolean | null, exportRule: string | null): Promise<unknown> {
+    const result = await this.router.grid_import_export(disallowChargeFromGrid, exportRule);
+    if (!refused(result)) {
+      // site_info nests both settings, and a held key replaces the cloud's whole value.
+      this.hold("components", {
+        ...(this.info.merged as Record<string, any>).components,
+        ...(disallowChargeFromGrid !== null && {
+          disallow_charge_from_grid_with_solar_installed: disallowChargeFromGrid,
+        }),
+        ...(exportRule !== null && { customer_preferred_export_rule: exportRule }),
+      });
+    }
+    return result;
   }
 
   async dispatch_battery_power(powerWatts: number, durationSeconds: number): Promise<unknown> {
@@ -284,7 +295,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
 
   /**
    * The cloud's site_info document with the gateway's backup reserve and
-   * operation mode overlaid. Undefined until the cloud has sent one: the
+   * operation mode, and any held grid settings, overlaid. Undefined until the cloud has sent one: the
    * gateway alone cannot fill the rest of it.
    */
   get siteInfoDocument(): Record<string, unknown> | undefined {
@@ -349,7 +360,7 @@ export class LocalPowerwallSite extends EventEmitter implements LocalPowerwallCo
     this.emit("site_info");
   };
 
-  /** A tariff change says nothing of the reserve or mode, so held values stay. */
+  /** A tariff change says nothing of the held settings, so they stay. */
   private onCloudTariff = () => {
     const document = this.cloud?.siteInfoDocument;
     if (!document) return;

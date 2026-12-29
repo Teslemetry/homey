@@ -215,6 +215,40 @@ test("PowerwallDevice clears grid_buy_rate/grid_sell_rate and currency units whe
   );
 });
 
+// The server sends site_info and its tariff as two events, tariff second.
+test("PowerwallDevice keeps its saved rates until the first tariff arrives", async () => {
+  const { stub, capabilities, triggerCalls, emitSiteInfo, timers } = createDeviceStub({
+    grid_buy_rate: 0.3,
+    grid_sell_rate: 0.05,
+  });
+  await stub.onInit();
+
+  emitSiteInfo({ installation_time_zone: "UTC" });
+  assert.equal(capabilities.grid_buy_rate, 0.3);
+  assert.equal(capabilities.grid_sell_rate, 0.05);
+
+  emitSiteInfo({ installation_time_zone: "UTC", tariff_content_v2: SAMPLE_TARIFF });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(capabilities.grid_buy_rate, 0.3);
+  assert.deepEqual(triggerCalls, []);
+  assert.equal(timers.length, 2, "only the tariff boundary and midnight timers are left");
+});
+
+test("PowerwallDevice clears its saved rates once a site has sent no tariff", async () => {
+  const { stub, capabilities, emitSiteInfo, timers } = createDeviceStub({
+    grid_buy_rate: 0.3,
+    grid_sell_rate: 0.05,
+  });
+  await stub.onInit();
+  emitSiteInfo({});
+  assert.equal(capabilities.grid_buy_rate, 0.3);
+
+  assert.equal(timers.length, 1);
+  timers[0].callback();
+  assert.equal(capabilities.grid_buy_rate, null);
+  assert.equal(capabilities.grid_sell_rate, null);
+});
+
 test("PowerwallDevice clears grid_buy_rate/grid_sell_rate when installation_time_zone is missing (unresolvable)", async () => {
   const { stub, capabilities, emitSiteInfo, timers } = createDeviceStub({
     grid_buy_rate: 0.3,

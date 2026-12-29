@@ -909,6 +909,54 @@ test("a command's held value survives a tariff update, but a refused command is 
   site.stop();
 });
 
+test("accepted grid settings are held until the cloud's next site_info, but a refused one is not", async () => {
+  const { app, timers } = createFeed();
+  fakeCloud.site = {
+    grid_import_export: async () => ({ response: { result: false, reason: "refused" } }),
+  } as never;
+  const site = await LocalPowerwallSite.start(app as never, SITE_ID, GATEWAY, KEY_PEM);
+  await timers.tick();
+  const cloud = new FakeEnergySiteStream();
+  const reported = {
+    battery: true,
+    customer_preferred_export_rule: "battery_ok",
+    disallow_charge_from_grid_with_solar_installed: true,
+  };
+  cloud.siteInfoDocument = { components: reported };
+  cloud.cacheAndEmit("site_info", {});
+  site.attach(cloud as never);
+
+  await site.grid_import_export(null, "never");
+  await site.grid_import_export(false, null);
+  await timers.tickEvery(30_000);
+  cloud.siteInfoDocument = { components: reported, tariff_content_v2: { code: "NEW" } };
+  cloud.cacheAndEmit("tariff_content_v2", {});
+  assert.deepEqual(site.siteInfoDocument?.components, {
+    battery: true,
+    customer_preferred_export_rule: "never",
+    disallow_charge_from_grid_with_solar_installed: false,
+  });
+
+  cloud.siteInfoDocument = { components: { ...reported, customer_preferred_export_rule: "pv_only" } };
+  cloud.cacheAndEmit("site_info", {});
+  assert.deepEqual(site.siteInfoDocument?.components, {
+    ...reported,
+    customer_preferred_export_rule: "pv_only",
+  });
+
+  // The gateway stops answering, so the next command goes to the cloud, which refuses it.
+  fakeGateway.liveStatus = async () => {
+    throw new PowerwallConnectionError("unreachable");
+  };
+  await timers.tick();
+  await site.grid_import_export(null, "never");
+  assert.deepEqual(site.siteInfoDocument?.components, {
+    ...reported,
+    customer_preferred_export_rule: "pv_only",
+  });
+  site.stop();
+});
+
 test("the first save does not wait for Homey's new key: it registers it in the background and says when to approve", { timeout: 30_000 }, async () => {
   const { device, store, calls, notifications, notification } = createPowerwall({ store: { local_gateway_key: undefined } });
   const { registered } = createCloudSite([null]);
