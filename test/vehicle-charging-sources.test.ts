@@ -59,6 +59,8 @@ function createVehicle(stream: any, capabilityNames: string[]) {
         }),
       },
       geolocation: { getLatitude: () => 0, getLongitude: () => 0 },
+      setTimeout: () => 1,
+      clearTimeout: () => {},
     },
     driver: {
       manifest: { capabilities: capabilityNames, capabilitiesOptions: {} },

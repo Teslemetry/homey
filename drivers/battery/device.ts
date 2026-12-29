@@ -6,7 +6,7 @@ import {
   SseLiveStatus,
   type TariffContentV2,
 } from "@teslemetry/api";
-import TeslemetryDevice from "../../lib/TeslemetryDevice.js";
+import TeslemetryDevice, { SNAPSHOT_QUIET_MS } from "../../lib/TeslemetryDevice.js";
 import { isEnergySiteEligible } from "../../lib/TeslemetryDriver.js";
 import {
   DISPATCH_CAPABILITY,
@@ -218,8 +218,8 @@ export default class PowerwallDevice extends TeslemetryDevice {
     // recomputes and reschedules them rather than skipping an unchanged
     // timezone as "already scheduled". The rates themselves are left for
     // that replay to overwrite - clearing them here would put a null gap in
-    // their Insights on every rebind. recomputeTariffRates() still clears
-    // them when a site_info genuinely carries no tariff.
+    // their Insights on every rebind. awaitFirstTariff() still clears
+    // them for a site that sends no tariff.
     this.tariff = undefined;
     this.tariffTimeZone = undefined;
     this.todayTotalsTimeZone = undefined;
@@ -362,10 +362,13 @@ export default class PowerwallDevice extends TeslemetryDevice {
         !data.components?.disallow_charge_from_grid_with_solar_installed,
       );
       this.update("onoff.storm", data.user_settings?.storm_mode_enabled);
+      // The tariff is its own event, sent straight after the first site_info.
+      const tariffPending = data.tariff_content_v2 === undefined && !this.tariff;
       this.tariff = data.tariff_content_v2 ?? undefined;
       this.tariffTimeZone = data.installation_time_zone;
       try {
-        this.recomputeTariffRates();
+        if (tariffPending) this.awaitFirstTariff();
+        else this.recomputeTariffRates();
       } catch (e) {
         this.error("Failed to update Powerwall tariff rates", e);
       }
@@ -507,6 +510,23 @@ export default class PowerwallDevice extends TeslemetryDevice {
     this.unbindProduct();
     if (this.localLink) this.homey.app.disableLocalPowerwall(this.getSiteId());
     this.localLink = false;
+  }
+
+  /**
+   * Keeps the saved rates while the first tariff is on its way. A site whose
+   * tariff was removed while Homey was off never gets one, so its rates are
+   * cleared once the snapshot must be over.
+   */
+  private awaitFirstTariff(): void {
+    if (this.tariffTimer !== undefined) this.homey.clearTimeout(this.tariffTimer);
+    this.tariffTimer = this.homey.setTimeout(() => {
+      this.tariffTimer = undefined;
+      try {
+        this.clearTariffRates();
+      } catch (e) {
+        this.error("Failed to clear Powerwall tariff rates", e);
+      }
+    }, SNAPSHOT_QUIET_MS);
   }
 
   /**

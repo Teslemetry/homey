@@ -76,6 +76,13 @@ function isCumulativeMeterState(
   );
 }
 
+/**
+ * How long after its last cached event a connect-time snapshot counts as
+ * whole. The server writes a product's snapshot in one go but marks no end,
+ * so this only has to outlast network gaps such as two lost packets.
+ */
+export const SNAPSHOT_QUIET_MS = 5_000;
+
 export default class TeslemetryDevice extends Homey.Device {
   declare homey: Homey.Device["homey"] & {
     app: TeslemetryApp;
