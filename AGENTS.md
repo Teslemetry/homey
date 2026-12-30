@@ -1,7 +1,8 @@
 ## Project Overview
 
 Homey app for Teslemetry: Tesla vehicles and energy products (Powerwall, Solar,
-Wall Connector, Gateway) over Server-Sent Events. No polling.
+Wall Connector, Gateway). Cloud data arrives over Server-Sent Events; an
+optional local link reads the Powerwall on a timer.
 
 ## Commands
 
@@ -13,8 +14,6 @@ npm run dev                   # Run app on local Homey
 npm run app:validate          # homey app validate --level verified
 npm run smoke:packaged-build  # Verify every driver loads from a real .homeybuild bundle
 ```
-
-Always run `npm run app:validate` before committing.
 
 ### Testing
 
@@ -31,15 +30,18 @@ Always run `npm run app:validate` before committing.
   `test/support/`. Drive the SDK via `configureTeslemetryStub(factory)`.
 - `npm test` resolves from the repo root `node_modules`, so it cannot catch a
   dependency missing from the packaged bundle. `smoke:packaged-build` does.
-- `app.json` is generated but committed. `npm run app:validate` regenerates it
-  from the compose files; commit the result. `npm test` and `npm run build`
-  do not regenerate it.
+- `app.json` is generated but committed. After changing `.homeycompose/` or any
+  `*.compose.json`, run `npm run app:validate` and commit the regenerated
+  `app.json`; CI fails on a stale one. `npm test` and `npm run build` do not
+  regenerate it.
 
 ## Homey Compose
 
 - Edit `.homeycompose/app.json`, never the root `app.json`.
-- Consult the vendored Homey SDK reference in `docs/` before inventing a
-  capability shape.
+- Before inventing a capability, check the built-in ones in
+  `node_modules/homey-lib/assets/capability/capabilities/`, then Homey's live
+  docs (https://apps.developer.homey.app/the-basics/devices/capabilities.md and
+  https://apps.developer.homey.app/the-basics/flow.md).
 - Use the `homey-flow-card` skill for any Flow card change.
 
 ## Rules
@@ -84,12 +86,10 @@ Always run `npm run app:validate` before committing.
   value, and guard that replay. Otherwise one throw leaves the device paired
   but dead.
 - If a product id no longer resolves or is ineligible, `onInit` returns early
-  with zero listeners and `markUnavailable(...)` with an accurate message.
+  with zero listeners and `markUnavailable(...)` with an accurate message. A
+  changed id is a different product: the user re-pairs.
   `onUninit()` must be safe after that early return (optional chaining,
   `pollingCleanup = []`).
-- **No product-binding repair flow**: the device stays
-  unavailable and the user re-pairs. Do not add binding overrides,
-  identity-repair views or repair-candidate matching.
 - Get product ids via `getSiteId()` / `getVin()` / `getDin()`, never
   `getData()`. Do not change pairing `data.id` from a number: Homey dedups on
   `data` verbatim, so paired devices would look unpaired.
@@ -105,11 +105,6 @@ Always run `npm run app:validate` before committing.
   except for a command.
 - `site_id` arrives on the wire as a JSON number but sites are keyed by string.
   `String()` it wherever app code reads it from a raw payload.
-
-### SDK
-
-- `TeslemetryDriver.getDeviceById` overrides a private SDK method. Re-verify it
-  after any Apps SDK bump.
 
 ## Tooling
 

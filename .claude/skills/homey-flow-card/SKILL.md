@@ -5,8 +5,9 @@ description: Use when adding or changing a Homey Flow card (trigger, condition o
 
 # Add a Flow card for a capability
 
-Reference: `docs/flow-cards.md` (vendored Homey SDK). Rebuild and commit
-`app.json` after any compose change; `npm test` does not regenerate it.
+Reference: [Homey's Flow docs](https://apps.developer.homey.app/the-basics/flow.md).
+Rebuild and commit `app.json` after any compose change; `npm test` does not
+regenerate it.
 
 ## 1. Pick the scope
 
@@ -15,9 +16,11 @@ Gateway and Powerwall), and an app-level device `filter` matches on the
 capability id alone.
 
 - **App-level** - `.homeycompose/flow/{triggers,conditions,actions}/<id>.json`.
-  Only for a capability id unique to one driver (`grid_buy_rate`,
-  `backup_reserve`). The card **must** declare its own `device` arg with a
-  filter, or energy-only users see vehicle cards and the reverse:
+  For a capability id unique to one driver (`grid_buy_rate`, `backup_reserve`),
+  or a card meant for every driver that has it (`battery_below`,
+  `battery_level`); each of those drivers must fire a shared trigger. The card
+  **must** declare its own `device` arg with a filter, or energy-only users see
+  vehicle cards and the reverse:
   ```json
   { "name": "device", "type": "device", "filter": "capabilities=backup_reserve" }
   ```
