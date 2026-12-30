@@ -9,6 +9,7 @@
     "subscription_required": "Abbonamento richiesto. Per favore controlla il tuo abbonamento a Teslemetry.",
     "vehicle_access_required": "Questo veicolo non ha più accesso a Teslemetry. Per favore controlla il tuo abbonamento a Teslemetry.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry non è configurato per questo veicolo.",
+    "vehicle_virtual_key_required": "Questo veicolo ha bisogno della chiave virtuale di Teslemetry per poter trasmettere dati in tempo reale. Installa la chiave virtuale qui: https://teslemetry.com/key",
     "vehicle_polling_mode": "Questo veicolo è in modalità polling legacy; la telemetria in tempo reale non è disponibile.",
     "energy_site_access_required": "Questo sito energetico non ha più accesso a Teslemetry. Per favore controlla il tuo abbonamento a Teslemetry.",
     "energy_site_feature_unsupported": "L'hardware di questo sito energetico non supporta questa funzione.",

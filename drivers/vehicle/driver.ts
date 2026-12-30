@@ -1,6 +1,7 @@
 import TeslemetryDriver, {
   checkVehicleEligibility,
   VEHICLE_INELIGIBILITY_MESSAGE_KEY,
+  type VehicleIneligibilityReason,
 } from "../../lib/TeslemetryDriver.js";
 import { filterVehicleCapabilities } from "./capabilityGating.js";
 
@@ -23,7 +24,7 @@ export default class VehicleDriver extends TeslemetryDriver {
 
     // Only includes vehicles with a subscription, that support fleet telemetry, and are configured correctly.
     const allVehicles = Object.values(products.vehicles);
-    const ineligible: { vin: string; reason: "access" | "telemetry" | "polling" }[] = [];
+    const ineligible: { vin: string; reason: VehicleIneligibilityReason }[] = [];
     const eligibleVehicles = allVehicles.filter((data) => {
       const result = checkVehicleEligibility(data.metadata);
       if (!result.eligible) {

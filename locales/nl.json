@@ -9,6 +9,7 @@
     "subscription_required": "Abonnement vereist. Controleer uw Teslemetry-abonnement.",
     "vehicle_access_required": "Dit voertuig heeft geen toegang meer tot Teslemetry. Controleer uw Teslemetry-abonnement.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry is niet geconfigureerd voor dit voertuig.",
+    "vehicle_virtual_key_required": "Dit voertuig heeft de virtuele sleutel van Teslemetry nodig om live gegevens te kunnen streamen. Installeer de virtuele sleutel hier: https://teslemetry.com/key",
     "vehicle_polling_mode": "Dit voertuig staat in de verouderde polling-modus; live telemetrie is niet beschikbaar.",
     "energy_site_access_required": "Deze energielocatie heeft geen toegang meer tot Teslemetry. Controleer uw Teslemetry-abonnement.",
     "energy_site_feature_unsupported": "De hardware van deze energielocatie ondersteunt deze functie niet.",

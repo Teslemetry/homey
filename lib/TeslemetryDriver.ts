@@ -12,14 +12,18 @@ import toError from "./toError.js";
  */
 export type VehicleEligibility =
   | { eligible: true }
-  | { eligible: false; reason: "access" | "telemetry" | "polling" };
+  | { eligible: false; reason: "access" | "telemetry" | "key" | "polling" };
 
 export function checkVehicleEligibility(
   metadata: VehicleDetails["metadata"],
 ): VehicleEligibility {
   if (!metadata.access) return { eligible: false, reason: "access" };
   if (!metadata.fleet_telemetry) return { eligible: false, reason: "telemetry" };
-  if (metadata.polling) return { eligible: false, reason: "polling" };
+  if (metadata.polling) {
+    // `signing` is false on every polling vehicle, so only `issue` separates a
+    // missing key from every other cause of polling.
+    return { eligible: false, reason: metadata.issue === "key" ? "key" : "polling" };
+  }
   return { eligible: true };
 }
 
@@ -32,8 +36,11 @@ export function checkVehicleEligibility(
 export const VEHICLE_INELIGIBILITY_MESSAGE_KEY = {
   access: "error.vehicle_access_required",
   telemetry: "error.vehicle_telemetry_unavailable",
+  key: "error.vehicle_virtual_key_required",
   polling: "error.vehicle_polling_mode",
 } as const;
+
+export type VehicleIneligibilityReason = keyof typeof VEHICLE_INELIGIBILITY_MESSAGE_KEY;
 
 /**
  * The single energy-site eligibility predicate, shared by pairing

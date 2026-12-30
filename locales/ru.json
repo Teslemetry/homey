@@ -9,6 +9,7 @@
     "subscription_required": "Требуется подписка. Пожалуйста, проверьте вашу подписку на Teslemetry.",
     "vehicle_access_required": "Это транспортное средство больше не имеет доступа к Teslemetry. Пожалуйста, проверьте вашу подписку на Teslemetry.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry не настроена для этого транспортного средства.",
+    "vehicle_virtual_key_required": "Этому транспортному средству нужен виртуальный ключ Teslemetry, чтобы передавать данные в реальном времени. Установите виртуальный ключ здесь: https://teslemetry.com/key",
     "vehicle_polling_mode": "Это транспортное средство работает в устаревшем режиме опроса; телеметрия в реальном времени недоступна.",
     "energy_site_access_required": "Эта энергосистема больше не имеет доступа к Teslemetry. Пожалуйста, проверьте вашу подписку на Teslemetry.",
     "energy_site_feature_unsupported": "Оборудование этого энергообъекта не поддерживает эту функцию.",
