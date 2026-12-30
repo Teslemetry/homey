@@ -100,9 +100,9 @@ Always run `npm run app:validate` before committing.
 
 ### Connection and auth
 
-- As in Home Assistant, Bluetooth only sends commands: never connect to the
-  vehicle to read it or decide its availability, and never wake it except for a
-  command.
+- Read over Bluetooth only what the stream lacks, on a slow refresh while the
+  vehicle is awake: never connect to decide its availability, and never wake it
+  except for a command.
 - `site_id` arrives on the wire as a JSON number but sites are keyed by string.
   `String()` it wherever app code reads it from a raw payload.
 
