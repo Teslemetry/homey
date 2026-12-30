@@ -1,7 +1,6 @@
 import { EnergyDetails, SseEnergyTotals, SseLiveStatus } from "@teslemetry/api";
 import TeslemetryDevice from "../../lib/TeslemetryDevice.js";
 import { isEnergySiteEligible } from "../../lib/TeslemetryDriver.js";
-import msUntilNextLocalMidnight from "../../lib/localMidnight.js";
 
 /** The fields this device reads off the opaque `live_status` SSE payload. */
 interface LiveStatusResponse {
@@ -14,45 +13,12 @@ interface SiteInfoDocument {
   installation_time_zone?: string;
 }
 
+const TODAY_TOTAL_CAPABILITIES = ["solar_generation_today"] as const;
+
 export default class SolarDevice extends TeslemetryDevice {
   site!: EnergyDetails;
   pollingCleanup!: Array<() => void>;
   private timeZone: string | undefined;
-  private midnightTimer: NodeJS.Timeout | undefined;
-
-  /** Overridden by tests to control the clock without waiting real time. */
-  protected now(): Date {
-    return new Date();
-  }
-
-  /**
-   * The new day's first `energy_totals` only arrives with the api's next
-   * 5-minute poll, and the "today" gauge ignores the prior day's final
-   * published after midnight (see energyTotalsDay), so without this timer
-   * it would keep showing yesterday's value past the boundary. This timer
-   * forces the reset at the actual local midnight boundary, using the
-   * site's own installation timezone - the same source the Powerwall tariff
-   * resolver trusts - since Tesla's daily totals roll over on that
-   * boundary, not the Homey box's timezone.
-   */
-  private scheduleMidnightReset(timeZone: string): void {
-    if (this.midnightTimer !== undefined) {
-      this.homey.clearTimeout(this.midnightTimer);
-    }
-    const delay = msUntilNextLocalMidnight(this.now(), timeZone);
-    const midnightTimer = this.homey.setTimeout(async () => {
-      try {
-        this.closeEnergyTotalsDay();
-        await this.update("solar_generation_today", 0);
-        if (this.midnightTimer === midnightTimer && this.isLive()) {
-          this.scheduleMidnightReset(timeZone);
-        }
-      } catch (e) {
-        this.error("Failed to reset Solar midnight totals", e);
-      }
-    }, delay);
-    this.midnightTimer = midnightTimer;
-  }
 
   async onInit() {
     await super.onInit();
@@ -163,12 +129,7 @@ export default class SolarDevice extends TeslemetryDevice {
     this.pollingCleanup = [
       () => live.off("live_status", onLiveStatus),
       () => site.sse.off("energy_totals", onEnergyTotals),
-      () => {
-        if (this.midnightTimer !== undefined) {
-          this.homey.clearTimeout(this.midnightTimer);
-          this.midnightTimer = undefined;
-        }
-      },
+      () => this.clearMidnightReset(),
     ];
 
     // Optional enrichment: site_info replays a cached value synchronously
@@ -183,7 +144,7 @@ export default class SolarDevice extends TeslemetryDevice {
         const timeZone = data?.installation_time_zone;
         if (!timeZone || timeZone === this.timeZone) return;
         this.timeZone = timeZone;
-        this.scheduleMidnightReset(timeZone);
+        this.scheduleMidnightReset(timeZone, TODAY_TOTAL_CAPABILITIES);
       } catch (e) {
         this.error("Failed to schedule solar midnight reset", e);
       }
