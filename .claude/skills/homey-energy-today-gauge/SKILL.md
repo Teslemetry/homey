@@ -14,9 +14,9 @@ Reference implementation: `drivers/solar/device.ts`
 
 ## 1. Pick the field
 
-- Use a field from `@teslemetry/api`'s `ENERGY_HISTORY_TOTAL_FIELDS`, and only
-  one that HA enables by default. Per-source breakdowns
-  (`battery_energy_imported_from_solar`, generator fields) stay unsurfaced.
+- Use a field from `@teslemetry/api`'s `ENERGY_HISTORY_TOTAL_FIELDS` that is
+  useful to Homey users. Add a per-source or generator total only on sites whose
+  equipment produces it.
 - Names are not uniform. Existing mapping:
 
 | Capability | Device | `energy_totals` field |
