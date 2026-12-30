@@ -2,6 +2,7 @@ name: Validate Homey App
 on:
   workflow_dispatch:
   push:
+    branches: [main]
   pull_request:
   workflow_call:
     inputs:
@@ -25,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
       - run: npm run smoke:packaged-build
+      - run: git diff --exit-code -- app.json
       - uses: athombv/github-action-homey-app-validate@002b7273c2b86032cb20d9bf25a67c8daca13f2c # v1
         with:
           level: verified
