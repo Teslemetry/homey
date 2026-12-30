@@ -40,6 +40,9 @@ Reference implementation: `drivers/solar/device.ts`
   (see `drivers/gateway/driver.compose.json`).
 - Add both to the driver's `capabilities` list. `ensureCapabilities()` adds
   them to already-paired devices.
+- That list applies to every site. For a per-source or generator total, filter
+  the capability in the device's `getExpectedCapabilities()` by the site's
+  components, as `drivers/battery/device.ts` does.
 
 ## 3. Handle the event
 
