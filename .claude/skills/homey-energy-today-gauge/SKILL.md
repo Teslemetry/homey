@@ -14,9 +14,9 @@ Reference implementation: `drivers/solar/device.ts`
 
 ## 1. Pick the field
 
-- Use a field from `@teslemetry/api`'s `ENERGY_HISTORY_TOTAL_FIELDS`, and only
-  one that HA enables by default. Per-source breakdowns
-  (`battery_energy_imported_from_solar`, generator fields) stay unsurfaced.
+- Use a field from `@teslemetry/api`'s `ENERGY_HISTORY_TOTAL_FIELDS` that is
+  useful to Homey users. Add a per-source or generator total only on sites whose
+  equipment produces it.
 - Names are not uniform. Existing mapping:
 
 | Capability | Device | `energy_totals` field |
@@ -40,6 +40,11 @@ Reference implementation: `drivers/solar/device.ts`
   (see `drivers/gateway/driver.compose.json`).
 - Add both to the driver's `capabilities` list. `ensureCapabilities()` adds
   them to already-paired devices.
+- That list applies to every site. For a per-source or generator total, filter
+  the capability in the device's `getExpectedCapabilities()` by the site's
+  components, as `drivers/battery/device.ts` does: keep the device's current
+  capabilities while components are unknown, and call
+  `reconcileCapabilities()` when `site_info` arrives.
 
 ## 3. Handle the event
 
