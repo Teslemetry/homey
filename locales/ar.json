@@ -9,6 +9,7 @@
     "subscription_required": "مطلوب اشتراك. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
     "vehicle_access_required": "لم يعد لهذه المركبة وصول إلى Teslemetry. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
     "vehicle_telemetry_unavailable": "لم يتم تكوين Fleet Telemetry لهذه المركبة.",
+    "vehicle_virtual_key_required": "تحتاج هذه المركبة إلى مفتاح Teslemetry الافتراضي قبل أن تتمكن من بث البيانات المباشرة. ثبّت المفتاح الافتراضي من هنا: https://teslemetry.com/key",
     "vehicle_polling_mode": "هذه المركبة في وضع الاستطلاع القديم؛ القياس عن بُعد المباشر غير متاح.",
     "energy_site_access_required": "لم يعد لهذا الموقع وصول إلى Teslemetry. يرجى التحقق من اشتراك Teslemetry الخاص بك.",
     "energy_site_feature_unsupported": "أجهزة موقع الطاقة هذا لا تدعم هذه الميزة.",

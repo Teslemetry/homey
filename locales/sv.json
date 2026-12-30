@@ -9,6 +9,7 @@
     "subscription_required": "Prenumeration krävs. Vänligen kontrollera din Teslemetry-prenumeration.",
     "vehicle_access_required": "Detta fordon har inte längre åtkomst till Teslemetry. Vänligen kontrollera din Teslemetry-prenumeration.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry är inte konfigurerat för detta fordon.",
+    "vehicle_virtual_key_required": "Detta fordon behöver Teslemetrys virtuella nyckel för att kunna strömma realtidsdata. Installera den virtuella nyckeln här: https://teslemetry.com/key",
     "vehicle_polling_mode": "Detta fordon är i det äldre pollingläget; realtidstelemetri är inte tillgänglig.",
     "energy_site_access_required": "Denna energianläggning har inte längre åtkomst till Teslemetry. Vänligen kontrollera din Teslemetry-prenumeration.",
     "energy_site_feature_unsupported": "Den här energianläggningens hårdvara stöder inte den här funktionen.",

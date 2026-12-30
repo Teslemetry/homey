@@ -18,8 +18,10 @@ import WallConnecter from "../.homeybuild/drivers/wall-connector/device.js";
 
 const ELIGIBLE_VEHICLE_METADATA = {
   access: true,
-  fleet_telemetry: "fleet_telemetry_config_id",
+  fleet_telemetry: "1.0.2",
+  signing: true,
   polling: false,
+  issue: null,
   config: {},
 };
 
@@ -127,7 +129,12 @@ test("VehicleDevice.onInit marks a present-but-telemetry-absent vehicle unavaila
 test("VehicleDevice.onInit marks a present-but-polling-mode vehicle unavailable and registers no listeners", async () => {
   const vin = "VINPOLLING";
   const vehicles = {
-    [vin]: createVehicleFixture({ ...ELIGIBLE_VEHICLE_METADATA, polling: true }),
+    [vin]: createVehicleFixture({
+      ...ELIGIBLE_VEHICLE_METADATA,
+      signing: false,
+      polling: true,
+      issue: "streaming_toggle",
+    }),
   };
   const { stub, unavailableCalls, registerCapabilityListenerCalls } =
     createVehicleDeviceStub(vin, vehicles);

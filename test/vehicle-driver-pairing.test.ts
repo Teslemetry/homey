@@ -5,8 +5,10 @@ import VehicleDriver from "../.homeybuild/drivers/vehicle/driver.js";
 
 const ELIGIBLE_METADATA = {
   access: true,
-  fleet_telemetry: "fleet_telemetry_config_id",
+  fleet_telemetry: "1.0.2",
+  signing: true,
   polling: false,
+  issue: null,
   config: {},
 };
 
@@ -99,11 +101,30 @@ test("VehicleDriver.onPairListDevices throws an access-specific error when the o
   );
 });
 
-test("VehicleDriver.onPairListDevices throws a polling-mode error when the only vehicle is in legacy polling mode", async () => {
+// A customer missing only the virtual key was told their vehicle was in legacy polling mode.
+test("VehicleDriver.onPairListDevices asks for the virtual key when that is all the only vehicle lacks", async () => {
+  const { driver } = createDriverStub([
+    createVehicle("5YJ3E1EA1JF000005", "No Key Model 3", {
+      ...ELIGIBLE_METADATA,
+      signing: false,
+      polling: true,
+      issue: "key",
+    }),
+  ]);
+
+  await assert.rejects(
+    () => driver.onPairListDevices(),
+    /error\.vehicle_virtual_key_required/,
+  );
+});
+
+test("VehicleDriver.onPairListDevices throws a polling-mode error when the only vehicle polls for a reason other than the key", async () => {
   const { driver } = createDriverStub([
     createVehicle("5YJ3E1EA1JF000004", "Polling Model 3", {
       ...ELIGIBLE_METADATA,
+      signing: false,
       polling: true,
+      issue: "streaming_toggle",
     }),
   ]);
 
