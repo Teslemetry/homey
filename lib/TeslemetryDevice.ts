@@ -3,6 +3,7 @@ import Homey from "homey";
 import type { EnergyDetails, SseEnergyTotals } from "@teslemetry/api";
 import type TeslemetryApp from "../app.js";
 import type TeslemetryDriver from "./TeslemetryDriver.js";
+import msUntilNextLocalMidnight from "./localMidnight.js";
 import toError from "./toError.js";
 import type { LiveStatusSource, LocalPowerwallSite } from "./LocalPowerwall.js";
 
@@ -723,9 +724,60 @@ export default class TeslemetryDevice extends Homey.Device {
     return { date, current };
   }
 
-  /** Called by a device's local-midnight reset: every day seen so far is over. */
-  protected closeEnergyTotalsDay(): void {
+  /** Called by the local-midnight reset: every day seen so far is over. */
+  private closeEnergyTotalsDay(): void {
     this.closedEnergyTotalsDate = this.latestEnergyTotalsDate;
+  }
+
+  /** Overridden by tests to control the clock without waiting real time. */
+  protected now(): Date {
+    return new Date();
+  }
+
+  private midnightTimer: NodeJS.Timeout | undefined;
+
+  /**
+   * Zeroes `capabilities` at every local midnight in `timeZone`, replacing
+   * any reset already scheduled. Throws on a malformed `timeZone`.
+   *
+   * The new day's first `energy_totals` only arrives with the api's next
+   * 5-minute poll, and a `*_today` gauge ignores the prior day's final
+   * published after midnight (see energyTotalsDay), so without this timer
+   * it would keep showing yesterday's value past the boundary. `timeZone`
+   * is the site's own installation timezone, not the Homey box's, since
+   * Tesla's daily totals roll over on that boundary.
+   */
+  protected scheduleMidnightReset(
+    timeZone: string,
+    capabilities: readonly string[],
+  ): void {
+    if (this.midnightTimer !== undefined) {
+      this.homey.clearTimeout(this.midnightTimer);
+    }
+    const delay = msUntilNextLocalMidnight(this.now(), timeZone);
+    const midnightTimer = this.homey.setTimeout(async () => {
+      try {
+        this.closeEnergyTotalsDay();
+        for (const capability of capabilities) {
+          await this.update(capability, 0);
+        }
+        // A rebind or clean-up during the awaits above has replaced or
+        // dropped this timer, so rescheduling would start a second one.
+        if (this.midnightTimer === midnightTimer && this.isLive()) {
+          this.scheduleMidnightReset(timeZone, capabilities);
+        }
+      } catch (e) {
+        this.error("Failed to reset today totals at local midnight", e);
+      }
+    }, delay);
+    this.midnightTimer = midnightTimer;
+  }
+
+  /** Belongs in the `pollingCleanup` of every device that schedules a reset. */
+  protected clearMidnightReset(): void {
+    if (this.midnightTimer === undefined) return;
+    this.homey.clearTimeout(this.midnightTimer);
+    this.midnightTimer = undefined;
   }
 
   /**

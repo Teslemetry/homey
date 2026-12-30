@@ -2,7 +2,6 @@ import { EnergyDetails, SseEnergyTotals, SseLiveStatus } from "@teslemetry/api";
 import TeslemetryDevice from "../../lib/TeslemetryDevice.js";
 import { isEnergySiteEligible } from "../../lib/TeslemetryDriver.js";
 import { islandRefusal } from "../../lib/LocalPowerwall.js";
-import msUntilNextLocalMidnight from "../../lib/localMidnight.js";
 import { ISLAND_CAPABILITY } from "./driver.js";
 
 const gridStatusMap = new Map<any, boolean>([
@@ -59,46 +58,9 @@ export default class GatewayDevice extends TeslemetryDevice {
   site!: EnergyDetails;
   pollingCleanup!: Array<() => void>;
   private timeZone: string | undefined;
-  private midnightTimer: NodeJS.Timeout | undefined;
   private previousIslandStatus: string | undefined;
   private hasGenerator: boolean | undefined;
   private latestGeneratorPower: number | undefined;
-
-  /** Overridden by tests to control the clock without waiting real time. */
-  protected now(): Date {
-    return new Date();
-  }
-
-  /**
-   * The new day's first `energy_totals` only arrives with the api's next
-   * 5-minute poll, and a "today" gauge ignores the prior day's final
-   * published after midnight (see energyTotalsDay), so without this timer
-   * it would keep showing yesterday's value past the boundary. This timer
-   * forces the reset at the actual local midnight boundary, using the
-   * site's own installation timezone - see
-   * SolarDevice.scheduleMidnightReset, the same fix applied there for
-   * solar_generation_today.
-   */
-  private scheduleMidnightReset(timeZone: string): void {
-    if (this.midnightTimer !== undefined) {
-      this.homey.clearTimeout(this.midnightTimer);
-    }
-    const delay = msUntilNextLocalMidnight(this.now(), timeZone);
-    const midnightTimer = this.homey.setTimeout(async () => {
-      try {
-        this.closeEnergyTotalsDay();
-        for (const capability of TODAY_TOTAL_CAPABILITIES) {
-          await this.update(capability, 0);
-        }
-        if (this.midnightTimer === midnightTimer && this.isLive()) {
-          this.scheduleMidnightReset(timeZone);
-        }
-      } catch (e) {
-        this.error("Failed to reset Gateway midnight totals", e);
-      }
-    }, delay);
-    this.midnightTimer = midnightTimer;
-  }
 
   async onInit() {
     await super.onInit();
@@ -282,12 +244,7 @@ export default class GatewayDevice extends TeslemetryDevice {
     this.pollingCleanup = [
       () => live.off("live_status", onLiveStatus),
       () => site.sse.off("energy_totals", onEnergyTotals),
-      () => {
-        if (this.midnightTimer !== undefined) {
-          this.homey.clearTimeout(this.midnightTimer);
-          this.midnightTimer = undefined;
-        }
-      },
+      () => this.clearMidnightReset(),
     ];
 
     // Optional enrichment: site_info replays a cached value synchronously
@@ -318,7 +275,7 @@ export default class GatewayDevice extends TeslemetryDevice {
         const timeZone = data?.installation_time_zone;
         if (!timeZone || timeZone === this.timeZone) return;
         this.timeZone = timeZone;
-        this.scheduleMidnightReset(timeZone);
+        this.scheduleMidnightReset(timeZone, TODAY_TOTAL_CAPABILITIES);
       } catch (e) {
         this.error("Failed to schedule gateway midnight reset", e);
       }

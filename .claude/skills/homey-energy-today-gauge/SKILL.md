@@ -10,7 +10,8 @@ now, already summed server-side. The api republishes it about every 5 minutes,
 and publishes the closed prior day's final just after local midnight.
 
 Reference implementation: `drivers/solar/device.ts`
-(`handleEnergyTotals`, `scheduleMidnightReset`, `applySiteInfo`).
+(`handleEnergyTotals`, `applySiteInfo`), with the shared
+`scheduleMidnightReset` in `lib/TeslemetryDevice.ts`.
 
 ## 1. Pick the field
 
@@ -68,20 +69,15 @@ await this.updateCumulativeMeter("<meter_power cap>", total / 1000, date);
 ## 4. Reset at local midnight
 
 The new day's first event arrives up to 5 minutes late, so each owning device
-runs its own reset timer. Duplicate it per device; there is no shared helper.
+runs the shared reset timer in `lib/TeslemetryDevice.ts`. Never copy it into a
+driver.
 
 - Timezone: the site's `installation_time_zone` from
   `this.site.sse.siteInfoDocument`, read in a `site_info` listener. Never
   `this.homey.clock.getTimezone()`.
-- Delay: `msUntilNextLocalMidnight(this.now(), timeZone)` from
-  `lib/localMidnight.ts`.
-- Timer body, all inside `try`/`catch` (an unguarded throw crashes the app):
-  1. `this.closeEnergyTotalsDay()`
-  2. `await this.update("<name>_today", 0)` for each gauge the device owns
-  3. Reschedule only if this timer is still the current one and `this.isLive()`.
+- Give the timer every `*_today` gauge the device owns. It closes the day, sets
+  each to 0 and schedules the next night.
 - Clear the timer in `pollingCleanup`.
-- If the device already has a timer, add the new gauge to its reset body. Do
-  not add a second timer.
 
 ## 5. Order in `onInit`
 
