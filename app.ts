@@ -4,6 +4,7 @@ import Homey from 'homey';
 import { Products, Teslemetry } from '@teslemetry/api';
 import type { TeslemetryStreamErrorEvent } from '@teslemetry/api';
 import TeslemetryOAuth2Client from './lib/TeslemetryOAuth2Client.js';
+import { appWideTriggers, isAppWideTrigger } from './lib/flowTriggers.js';
 import toError from './lib/toError.js';
 import TeslemetryDevice from './lib/TeslemetryDevice.js';
 import type { AvailabilityReason } from './lib/TeslemetryDevice.js';
@@ -235,6 +236,11 @@ export default class TeslemetryApp extends Homey.App {
    * Register Flow card action handlers
    */
   private registerFlowCards(): void {
+    for (const { id, args } of appWideTriggers()) {
+      // A card with more arguments registers its own check on them below.
+      if (args?.length === 1) this.registerTrigger(id);
+    }
+
     // Vehicle action cards
     this.homey.flow
       .getActionCard('flash_lights')
@@ -804,19 +810,15 @@ export default class TeslemetryApp extends Homey.App {
       );
 
     for (const cardId of ['vehicle_speed_above', 'vehicle_speed_below']) {
-      this.homey.flow
-        .getDeviceTriggerCard(cardId)
-        .registerRunListener(
-          async (
-            args: { device?: VehicleDevice; speed: number },
-            state: { previous: number; current: number },
-          ) => {
-            if (!args.device) return false;
-            return cardId === 'vehicle_speed_above'
-              ? state.previous <= args.speed && state.current > args.speed
-              : state.previous >= args.speed && state.current < args.speed;
-          },
-        );
+      this.registerTrigger(cardId, async (
+        args: { device?: VehicleDevice; speed: number },
+        state: { previous: number; current: number },
+      ) => {
+        if (!args.device) return false;
+        return cardId === 'vehicle_speed_above'
+          ? state.previous <= args.speed && state.current > args.speed
+          : state.previous >= args.speed && state.current < args.speed;
+      });
     }
 
     // Homey fires subcapability _true/_false triggers itself, but their
@@ -940,40 +942,31 @@ export default class TeslemetryApp extends Homey.App {
         },
       );
 
-    // Vehicle trigger cards with per-card arguments need a run listener to
-    // decide whether *this* card's threshold was actually crossed; cards
-    // without args default to firing whenever .trigger() is called.
-    this.homey.flow
-      .getDeviceTriggerCard('battery_below')
-      .registerRunListener(
-        async (
-          args: {
-            device?: VehicleDevice | PowerwallDevice;
-            percentage: number;
-          },
-          state: { previous: number; current: number },
-        ) => {
-          if (!args.device) return false;
-          return state.previous >= args.percentage && state.current < args.percentage;
-        },
-      );
+    // A device starts its threshold cards on every change, so each card
+    // checks whether that change crossed the Flow's own threshold.
+    this.registerTrigger('battery_below', async (
+      args: {
+        device?: VehicleDevice | PowerwallDevice;
+        percentage: number;
+      },
+      state: { previous: number; current: number },
+    ) => {
+      if (!args.device) return false;
+      return state.previous >= args.percentage && state.current < args.percentage;
+    });
 
     // Tire pressure: one shared trigger/condition pair across all four
     // tires (see VehicleDevice.handleTirePressure for why). The trigger
     // does the usual crossing check on whichever tire fired; the condition
     // answers "is ANY tire below this", ignoring tires that have not
     // reported a pressure yet - an unreported tire is unknown, not low.
-    this.homey.flow
-      .getDeviceTriggerCard('tire_pressure_below')
-      .registerRunListener(
-        async (
-          args: { device?: VehicleDevice; bar: number },
-          state: { previous: number; current: number },
-        ) => {
-          if (!args.device) return false;
-          return state.previous >= args.bar && state.current < args.bar;
-        },
-      );
+    this.registerTrigger('tire_pressure_below', async (
+      args: { device?: VehicleDevice; bar: number },
+      state: { previous: number; current: number },
+    ) => {
+      if (!args.device) return false;
+      return state.previous >= args.bar && state.current < args.bar;
+    });
 
     this.homey.flow
       .getConditionCard('tire_pressure')
@@ -1046,6 +1039,28 @@ export default class TeslemetryApp extends Homey.App {
   }
 
   /**
+   * Registers the run listener deciding whether a started trigger card runs a
+   * given Flow. `matches` checks the card's own arguments; without it, every
+   * Flow for the device runs. The state comes from
+   * TeslemetryDevice.triggerFlow().
+   */
+  private registerTrigger<Args extends { device?: TeslemetryDevice }, State>(
+    cardId: string,
+    matches: (args: Args, state: State) => Promise<boolean> = async () => true,
+  ): void {
+    if (!isAppWideTrigger(cardId)) {
+      this.homey.flow.getDeviceTriggerCard(cardId).registerRunListener(matches);
+      return;
+    }
+    this.homey.flow
+      .getTriggerCard(cardId)
+      .registerRunListener(
+        async (args: Args, state: State & { device: TeslemetryDevice }) =>
+          args.device === state.device && matches(args, state),
+      );
+  }
+
+  /**
    * Registers the <prefix>_above/<prefix>_below trigger cards and the
    * <prefix> condition card for a numeric capability, using the same
    * crossing-check pattern as battery_below: the device fires the trigger
@@ -1063,31 +1078,23 @@ export default class TeslemetryApp extends Homey.App {
       [key: string]: unknown;
     };
 
-    this.homey.flow
-      .getDeviceTriggerCard(`${cardPrefix}_above`)
-      .registerRunListener(
-        async (
-          args: ThresholdArgs,
-          state: { previous: number; current: number },
-        ) => {
-          if (!args.device) return false;
-          const threshold = args[argName] as number;
-          return state.previous <= threshold && state.current > threshold;
-        },
-      );
+    this.registerTrigger(`${cardPrefix}_above`, async (
+      args: ThresholdArgs,
+      state: { previous: number; current: number },
+    ) => {
+      if (!args.device) return false;
+      const threshold = args[argName] as number;
+      return state.previous <= threshold && state.current > threshold;
+    });
 
-    this.homey.flow
-      .getDeviceTriggerCard(`${cardPrefix}_below`)
-      .registerRunListener(
-        async (
-          args: ThresholdArgs,
-          state: { previous: number; current: number },
-        ) => {
-          if (!args.device) return false;
-          const threshold = args[argName] as number;
-          return state.previous >= threshold && state.current < threshold;
-        },
-      );
+    this.registerTrigger(`${cardPrefix}_below`, async (
+      args: ThresholdArgs,
+      state: { previous: number; current: number },
+    ) => {
+      if (!args.device) return false;
+      const threshold = args[argName] as number;
+      return state.previous >= threshold && state.current < threshold;
+    });
 
     this.homey.flow
       .getConditionCard(cardPrefix)

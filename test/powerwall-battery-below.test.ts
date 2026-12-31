@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 class FakeEnergySiteStream extends EventEmitter {
   private cache = new Map<string, unknown>();
@@ -40,14 +41,14 @@ function createDeviceStub() {
       },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return {
             trigger: async (_d: unknown, tokens: unknown, state?: unknown) => {
               triggerCalls.push({ cardId: currentCardId, tokens, state });
             },
           };
-        },
+        }),
       },
       setTimeout: () => 1,
       clearTimeout: () => {},

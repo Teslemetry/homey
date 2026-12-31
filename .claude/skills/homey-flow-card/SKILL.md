@@ -24,7 +24,10 @@ capability id alone.
   ```json
   { "name": "device", "type": "device", "filter": "capabilities=backup_reserve" }
   ```
-  `titleFormatted` may use `[[device]]` here.
+  `titleFormatted` may use `[[device]]` here. Without `driver_id` in that
+  filter, Homey files a trigger card under the app and never starts it as a
+  device trigger; step 3 covers how it starts. Conditions and actions work
+  with a capability filter alone.
 - **Driver-scoped** - `drivers/<type>/driver.flow.compose.json`. For any card
   pinned to one driver, and for every subcapability card. Homey Compose
   injects a `driver_id`-filtered `device` arg, so:
@@ -62,14 +65,19 @@ args beyond `device`.
 
 ## 3. Fire the trigger
 
-Fire only on a real change from a known prior value, and check `isLive()`
-immediately before each `.trigger(this, ...)`.
+Fire only on a real change from a known prior value, and only through
+`this.triggerFlow(id, tokens, state)`. It checks `isLive()` and starts a card
+without `driver_id` as an app trigger. That reaches every Flow on the card, so
+its run listener must match the Flow's device: `registerTrigger` in `app.ts`
+adds the match, and registers cards with no argument but `device` by itself.
+Register a card with more arguments there, with a check on them.
 
 | Card kind | What to do |
 | --- | --- |
-| `<capability>_changed` | Add the capability to `CHANGE_TRIGGER_CAPABILITIES` in `lib/TeslemetryDevice.ts`. If the token is numeric, also add it to `NUMERIC_CHANGE_TRIGGER_CAPABILITIES`. `update()` then fires the card. |
+| `<capability>_changed`, driver-scoped, number, enum or string | Nothing. Homey fires it itself, also on a first reading; a manual fire double-runs every flow. |
+| Any other `<capability>_changed` | Add the capability to `CHANGE_TRIGGER_CAPABILITIES` in `lib/TeslemetryDevice.ts`. If the token is numeric, also add it to `NUMERIC_CHANGE_TRIGGER_CAPABILITIES`. `update()` then fires the card. |
 | Numeric threshold | Write the value with `updateWithThresholdTriggers(cap, value, "<prefix>_above", "<prefix>_below", tokenName)` and add `this.registerThresholdCards("<prefix>", cap, argName)` in `app.ts`. |
-| One signal to several named cards | Track the previous raw value in a private field (not `getCapabilityValue()`), then `this.homey.flow.getDeviceTriggerCard(id).trigger(this, tokens).catch(this.error)`. Examples: `VehicleDevice.handleDetailedChargeState`, `GatewayDevice.triggerFlow`. |
+| One signal to several named cards | Track the previous raw value in a private field (not `getCapabilityValue()`), then `this.triggerFlow(id, tokens)`. Example: `VehicleDevice.handleDetailedChargeState`. |
 | Base `alarm_*` capability | Nothing. Homey fires `<cap>_true`/`_false` itself; a manual fire double-runs every flow. For a custom token or clearer name, add a separate explicitly fired card. |
 | Subcapability `_true`/`_false` | Nothing beyond the card definition (see step 2). |
 
@@ -92,7 +100,8 @@ only on devices that got the capability from the same predicate.
 
 - Card visibility per device: `test/vehicle-gated-flow-cards.test.ts`,
   `test/energy-capability-gates.test.ts` (both read the committed `app.json`).
-- Firing rules: `test/capability-change-triggers.test.ts`,
+- Firing rules: `test/app-wide-triggers.test.ts`,
+  `test/capability-change-triggers.test.ts`,
   `test/power-threshold-triggers.test.ts`, `test/device-liveness.test.ts`.
 - Stale device args: `test/flow-listener-stale-device.test.ts`.
 - Run `npm run build`, `npm test`, `npm run lint`, `npm run app:validate`.

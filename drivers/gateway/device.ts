@@ -313,11 +313,6 @@ export default class GatewayDevice extends TeslemetryDevice {
     }
   }
 
-  private triggerFlow(cardId: string): void {
-    if (!this.isLive()) return;
-    this.homey.flow.getDeviceTriggerCard(cardId).trigger(this).catch(this.error);
-  }
-
   /**
    * Opens the grid contactor (off-grid) or closes it, through the site's
    * local Powerwall link when it has one. The result shows in `island_status`

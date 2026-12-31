@@ -8,6 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 const VIN = "LRW3F7EK4NC000001";
 
@@ -52,11 +53,11 @@ function createVehicle(stream: any, capabilityNames: string[]) {
       app: { products: { vehicles: { [VIN]: vehicle } }, isReady: () => true },
       __: (k: string) => k,
       flow: {
-        getDeviceTriggerCard: (id: string) => ({
+        ...triggerCards((id: string) => ({
           trigger: async (_d: unknown, tokens: unknown) => {
             triggers.push([id, tokens]);
           },
-        }),
+        })),
       },
       geolocation: { getLatitude: () => 0, getLongitude: () => 0 },
       setTimeout: () => 1,

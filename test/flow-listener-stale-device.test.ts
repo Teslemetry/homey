@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import TeslemetryApp from "../.homeybuild/app.js";
+import triggerCards from "./support/triggerCards.ts";
 
 type RunListener = (args: any, state?: any) => Promise<unknown>;
 
@@ -21,11 +22,11 @@ function createAppStub() {
         conditionListeners[id] = fn;
       },
     }),
-    getDeviceTriggerCard: (id: string) => ({
+    ...triggerCards((id: string) => ({
       registerRunListener: (fn: RunListener) => {
         triggerListeners[id] = fn;
       },
-    }),
+    })),
   };
 
   const app = Object.assign(Object.create(TeslemetryApp.prototype), {
@@ -274,7 +275,7 @@ test("battery_below's trigger predicate returns false instead of throwing when t
 
   const result = await triggerListeners["battery_below"](
     { device: undefined, percentage: 20 },
-    { previous: 25, current: 15 },
+    { device: {}, previous: 25, current: 15 },
   );
 
   assert.equal(result, false);
@@ -286,7 +287,7 @@ test("every registered device trigger predicate returns false on a stale device"
   for (const [id, listener] of Object.entries(triggerListeners)) {
     const result = await listener(
       { device: undefined, percentage: 20, watts: 20, rate: 0.1 },
-      { previous: 25, current: 15 },
+      { device: {}, previous: 25, current: 15 },
     );
     assert.equal(result, false, `trigger predicate "${id}" did not fail closed`);
   }
@@ -298,7 +299,7 @@ test("battery_below's trigger predicate evaluates normally when the device is li
 
   const result = await triggerListeners["battery_below"](
     { device, percentage: 20 },
-    { previous: 25, current: 15 },
+    { device, previous: 25, current: 15 },
   );
 
   assert.equal(result, true);

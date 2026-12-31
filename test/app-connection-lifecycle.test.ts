@@ -8,6 +8,7 @@ import { EventEmitter } from "node:events";
 import TeslemetryApp from "../.homeybuild/app.js";
 import TeslemetryDevice from "../.homeybuild/lib/TeslemetryDevice.js";
 import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /** Mirrors TeslemetryStream: an EventEmitter with connect()/close(). */
 class FakeStream extends EventEmitter {
@@ -90,7 +91,7 @@ function createFlowStub() {
   return {
     getActionCard: () => card,
     getConditionCard: () => card,
-    getDeviceTriggerCard: () => card,
+    ...triggerCards(() => card),
   };
 }
 

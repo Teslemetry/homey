@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 const VIN = "LRW3F7EK4NC000001";
 
@@ -50,11 +51,11 @@ function createWorld(saved: Record<string, unknown>) {
       },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (id: string) => ({
+        ...triggerCards((id: string) => ({
           trigger: async (_device: unknown, tokens: unknown) => {
             cards.push([id, tokens]);
           },
-        }),
+        })),
       },
       geolocation: { getLatitude: () => 0, getLongitude: () => 0 },
       setTimeout: (callback: () => void) => {
@@ -152,7 +153,7 @@ test("a vehicle that never sends some field settles once the snapshot goes quiet
   assert.deepEqual(changes, []);
   await quiet();
   assert.deepEqual(changes, [["tpms_warning", "soft"], ["windowcoverings_closed", false]]);
-  assert.deepEqual(cards, [["tpms_warning_changed", { tpms_warning: "soft" }]]);
+  assert.deepEqual(cards, []);
 });
 
 test("a live event settles the snapshot at once, and later ones apply directly", async () => {

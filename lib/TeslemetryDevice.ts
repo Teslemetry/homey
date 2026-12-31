@@ -4,6 +4,7 @@ import type { EnergyDetails, SseEnergyTotals } from "@teslemetry/api";
 import type TeslemetryApp from "../app.js";
 import type TeslemetryDriver from "./TeslemetryDriver.js";
 import msUntilNextLocalMidnight from "./localMidnight.js";
+import { isAppWideTrigger } from "./flowTriggers.js";
 import toError from "./toError.js";
 import type { LiveStatusSource, LocalPowerwallSite } from "./LocalPowerwall.js";
 
@@ -219,8 +220,10 @@ export default class TeslemetryDevice extends Homey.Device {
   }
 
   /**
-   * Capabilities with a declared `*_changed` flow trigger card. The card ID
-   * and token name both match the capability name for each of these.
+   * Capabilities whose `*_changed` Flow trigger card the app starts. The
+   * card ID and token name both match the capability name for each of these.
+   * Leaves out gear and tpms_warning: their cards name a driver_id, and Homey
+   * starts such a card itself for a number, enum or string capability.
    */
   private static readonly CHANGE_TRIGGER_CAPABILITIES = new Set([
     "allow_export",
@@ -230,7 +233,6 @@ export default class TeslemetryDevice extends Homey.Device {
     "steering_wheel_heater",
     "grid_buy_rate",
     "grid_sell_rate",
-    "tpms_warning",
     "cop_mode",
     "cop_temperature_limit",
     "software_update_status",
@@ -239,7 +241,6 @@ export default class TeslemetryDevice extends Homey.Device {
     "powershare_status",
     "powershare_type",
     "powershare_stop_reason",
-    "gear",
     "wifi_connected",
     "cellular_connected",
     "driver_seat_occupied",
@@ -382,11 +383,30 @@ export default class TeslemetryDevice extends Homey.Device {
    * from the driver's runtime map before calling onUninit(), so a write
    * that was already in flight can resume in that gap with destroyed still
    * false. Checking current membership in driver.getDevices() closes it.
-   * Call this after the last await and immediately before every
-   * `.trigger(this, ...)`.
+   * triggerFlow() checks this immediately before every trigger.
    */
   protected isLive(): boolean {
     return !this.destroyed && this.driver.getDevices().includes(this);
+  }
+
+  /**
+   * Starts the Flows that use this trigger card for this device. `state`
+   * reaches the card's run listener (see TeslemetryApp.registerTrigger).
+   */
+  protected triggerFlow(
+    cardId: string,
+    tokens: Record<string, unknown> = {},
+    state: Record<string, unknown> = {},
+  ): void {
+    if (!this.isLive()) return;
+    const started = isAppWideTrigger(cardId)
+      ? this.homey.flow
+          .getTriggerCard(cardId)
+          .trigger(tokens, { ...state, device: this })
+      : this.homey.flow
+          .getDeviceTriggerCard(cardId)
+          .trigger(this, tokens, state);
+    started.catch(this.error);
   }
 
   /**
@@ -525,18 +545,14 @@ export default class TeslemetryDevice extends Homey.Device {
         previousValue !== null &&
         previousValue !== undefined &&
         previousValue !== value &&
-        !isInvalidNumericToken &&
-        this.isLive()
+        !isInvalidNumericToken
       ) {
         const scale =
           TeslemetryDevice.CHANGE_TRIGGER_TOKEN_SCALE.get(capability);
         // Reserve percentages are whole numbers; round away the float noise
         // of 0.35 * 100.
         const token = scale === undefined ? value : Math.round(value * scale);
-        this.homey.flow
-          .getDeviceTriggerCard(`${capability}_changed`)
-          .trigger(this, { [capability]: token })
-          .catch(this.error);
+        this.triggerFlow(`${capability}_changed`, { [capability]: token });
       }
       return true;
     } catch (error) {
@@ -576,17 +592,10 @@ export default class TeslemetryDevice extends Homey.Device {
       if (previous === null || previous === undefined || previous === value) {
         return;
       }
-      if (!this.isLive()) return;
       const tokens = { [tokenName]: value };
       const state = { previous, current: value };
-      this.homey.flow
-        .getDeviceTriggerCard(aboveCardId)
-        .trigger(this, tokens, state)
-        .catch(this.error);
-      this.homey.flow
-        .getDeviceTriggerCard(belowCardId)
-        .trigger(this, tokens, state)
-        .catch(this.error);
+      this.triggerFlow(aboveCardId, tokens, state);
+      this.triggerFlow(belowCardId, tokens, state);
     } catch (error) {
       this.error(error);
     }

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * Real wire-shaped events (numeric site_id) through the real
@@ -65,11 +66,11 @@ function createPowerwall(siteStream: unknown) {
       },
       __: (k: string) => k,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => ({
+        ...triggerCards((cardId: string) => ({
           trigger: async (_d: unknown, tokens: unknown) => {
             triggerCalls.push({ cardId, tokens });
           },
-        }),
+        })),
       },
       setTimeout: () => 1,
       clearTimeout: () => {},

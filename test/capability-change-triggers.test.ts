@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import TeslemetryDevice from "../.homeybuild/lib/TeslemetryDevice.js";
+import triggerCards from "./support/triggerCards.ts";
 
 function createDeviceStub(capabilities: Record<string, unknown>) {
   const triggerCalls: Array<{ cardId: string; tokens: unknown }> = [];
@@ -14,10 +15,10 @@ function createDeviceStub(capabilities: Record<string, unknown>) {
   const stub = Object.assign(new TeslemetryDevice(), {
     homey: {
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return flowCardStub;
-        },
+        }),
       },
     },
     driver: {
@@ -253,14 +254,20 @@ test("update() logs a rejected capability write and does not fire a trigger", as
   assert.deepEqual(triggerCalls, []);
 });
 
-test("update() fires gear_changed with the new gear on a real transition", async () => {
-  const { stub, triggerCalls } = createDeviceStub({ gear: "P" });
+// Counted on a Homey Pro: Homey itself starts a changed card that names a
+// driver_id, so a start from the app runs every Flow on it twice.
+test("update() leaves gear_changed and tpms_warning_changed to Homey", async () => {
+  for (const [capability, previous, next] of [
+    ["gear", "P", "D"],
+    ["tpms_warning", "off", "soft"],
+  ]) {
+    const { stub, triggerCalls } = createDeviceStub({ [capability]: previous });
 
-  await stub.update("gear", "D");
+    await stub.update(capability, next);
 
-  assert.deepEqual(triggerCalls, [
-    { cardId: "gear_changed", tokens: { gear: "D" } },
-  ]);
+    assert.equal(stub.getCapabilityValue(capability), next);
+    assert.deepEqual(triggerCalls, []);
+  }
 });
 
 // --- Tier 3 capabilities: cheap <capability>_changed triggers, no

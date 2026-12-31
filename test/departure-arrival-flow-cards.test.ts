@@ -4,6 +4,7 @@ import { EventEmitter } from "node:events";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import TeslemetryApp from "../.homeybuild/app.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 // Covers the exact card set a gate-automation flow composes:
 //   departure: at home + driver seated + gear P -> R/D
@@ -23,11 +24,11 @@ function createAppStub() {
         conditionListeners[id] = fn;
       },
     }),
-    getDeviceTriggerCard: (id: string) => ({
+    ...triggerCards((id: string) => ({
       registerRunListener: (fn: RunListener) => {
         triggerListeners[id] = fn;
       },
-    }),
+    })),
   };
   const app = Object.assign(Object.create(TeslemetryApp.prototype), {
     homey: { flow, __: (key: string) => key },
@@ -120,16 +121,16 @@ test("vehicle_speed_above/below run their crossing check in km/h", async () => {
 
   // 0 -> 36 km/h
   assert.equal(
-    await triggerListeners["vehicle_speed_above"]({ device, speed: 10 }, { previous: 0, current: 36 }),
+    await triggerListeners["vehicle_speed_above"]({ device, speed: 10 }, { device, previous: 0, current: 36 }),
     true,
   );
   assert.equal(
-    await triggerListeners["vehicle_speed_below"]({ device, speed: 10 }, { previous: 0, current: 36 }),
+    await triggerListeners["vehicle_speed_below"]({ device, speed: 10 }, { device, previous: 0, current: 36 }),
     false,
   );
   // 36 -> 0 km/h
   assert.equal(
-    await triggerListeners["vehicle_speed_below"]({ device, speed: 10 }, { previous: 36, current: 0 }),
+    await triggerListeners["vehicle_speed_below"]({ device, speed: 10 }, { device, previous: 36, current: 0 }),
     true,
   );
 });
@@ -179,14 +180,14 @@ function createVehicleStub(capabilities: Record<string, unknown>) {
       app: { products: { vehicles: { "test-vin": vehicle } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return {
             trigger: async (_d: unknown, tokens: any, state?: any) => {
               triggerCalls.push({ cardId: currentCardId, tokens, state });
             },
           };
-        },
+        }),
       },
     },
     driver: {

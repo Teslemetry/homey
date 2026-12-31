@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import SolarDevice from "../.homeybuild/drivers/solar/device.js";
 import GatewayDevice from "../.homeybuild/drivers/gateway/device.js";
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 function createDeviceStub(
   DeviceClass: { prototype: object },
@@ -28,11 +29,11 @@ function createDeviceStub(
       app: { products: { energySites: { "site-1": site } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => ({
+        ...triggerCards((cardId: string) => ({
           trigger: async (_device: unknown, tokens: unknown, state?: unknown) => {
             triggerCalls.push({ cardId, tokens, state });
           },
-        }),
+        })),
       },
     },
     driver: {

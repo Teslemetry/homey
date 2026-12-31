@@ -10,6 +10,7 @@ import {
   configureTeslemetryStub,
   RealTeslemetry,
 } from "./support/teslemetry-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * An access token the server stops accepting before its own expiry (revoked
@@ -147,7 +148,7 @@ async function createVehicleDevice(oauth: TeslemetryOAuth2Client) {
     homey: {
       app: { products: { vehicles: { [VIN]: vehicle } }, oauth },
       __: (key: string) => key,
-      flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
+      flow: { ...triggerCards(() => ({ trigger: async () => {} })) },
       geolocation: { getLatitude: () => 51.5, getLongitude: () => -0.12 },
     },
     driver: {
@@ -406,7 +407,7 @@ function createFlowStub() {
   return {
     getActionCard: () => card,
     getConditionCard: () => card,
-    getDeviceTriggerCard: () => card,
+    ...triggerCards(() => card),
   };
 }
 

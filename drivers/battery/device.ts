@@ -580,11 +580,11 @@ export default class PowerwallDevice extends TeslemetryDevice {
     if (previous === null || previous === undefined || previous === value) {
       return;
     }
-    if (!this.isLive()) return;
-    this.homey.flow
-      .getDeviceTriggerCard("battery_below")
-      .trigger(this, { battery: value }, { previous, current: value })
-      .catch(this.error);
+    this.triggerFlow(
+      "battery_below",
+      { battery: value },
+      { previous, current: value },
+    );
   }
 
   private clearTariffRates(): void {
