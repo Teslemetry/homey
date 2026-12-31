@@ -30,7 +30,7 @@ function createDriverStub(vehicles: ReturnType<typeof createVehicle>[]) {
           products: {
             vehicles: Object.fromEntries(vehicles.map((v) => [v.vin, v])),
           },
-          getProducts: async () => ({
+          refreshProducts: async () => ({
             vehicles: Object.fromEntries(vehicles.map((v) => [v.vin, v])),
           }),
         },
@@ -118,13 +118,66 @@ test("VehicleDriver.onPairListDevices asks for the virtual key when that is all 
   );
 });
 
-test("VehicleDriver.onPairListDevices throws a polling-mode error when the only vehicle polls for a reason other than the key", async () => {
+// A legacy Model X that only had the setting off was told it was in legacy polling mode.
+for (const { name, metadata } of [
+  { name: "reported as the issue", metadata: { issue: "streaming_toggle" } },
+  { name: "while Tesla discounts its data, which reports no issue", metadata: { issue: null } },
+  { name: "with no Fleet Telemetry version yet", metadata: { issue: "streaming_toggle", fleet_telemetry: null } },
+]) {
+  test(`VehicleDriver.onPairListDevices names the streaming setting when it is off, ${name}`, async () => {
+    const { driver } = createDriverStub([
+      createVehicle("5YJXCCE20JF000006", "Legacy Model X", {
+        ...ELIGIBLE_METADATA,
+        signing: false,
+        polling: true,
+        fleet: {
+          paired: false,
+          vehicle_command_protocol_required: false,
+          safety_screen_streaming_toggle_enabled: false,
+        },
+        ...metadata,
+      }),
+    ]);
+
+    await assert.rejects(
+      () => driver.onPairListDevices(),
+      /error\.vehicle_streaming_setting_required/,
+    );
+  });
+}
+
+test("VehicleDriver.onPairListDevices asks for the virtual key, not the streaming setting, when the vehicle requires signed commands", async () => {
+  const { driver } = createDriverStub([
+    createVehicle("5YJ3E1EA1JF000007", "No Key Model 3", {
+      ...ELIGIBLE_METADATA,
+      signing: false,
+      polling: true,
+      issue: "key",
+      fleet: {
+        paired: false,
+        vehicle_command_protocol_required: true,
+        safety_screen_streaming_toggle_enabled: false,
+      },
+    }),
+  ]);
+
+  await assert.rejects(
+    () => driver.onPairListDevices(),
+    /error\.vehicle_virtual_key_required/,
+  );
+});
+
+test("VehicleDriver.onPairListDevices throws a polling-mode error when the only vehicle polls and reports neither the key nor the setting", async () => {
   const { driver } = createDriverStub([
     createVehicle("5YJ3E1EA1JF000004", "Polling Model 3", {
       ...ELIGIBLE_METADATA,
       signing: false,
       polling: true,
-      issue: "streaming_toggle",
+      fleet: {
+        paired: false,
+        vehicle_command_protocol_required: false,
+        discounted_device_data: true,
+      },
     }),
   ]);
 

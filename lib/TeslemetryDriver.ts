@@ -12,12 +12,23 @@ import toError from "./toError.js";
  */
 export type VehicleEligibility =
   | { eligible: true }
-  | { eligible: false; reason: "access" | "telemetry" | "key" | "polling" };
+  | { eligible: false; reason: "access" | "telemetry" | "key" | "streaming" | "polling" };
 
 export function checkVehicleEligibility(
   metadata: VehicleDetails["metadata"],
 ): VehicleEligibility {
   if (!metadata.access) return { eligible: false, reason: "access" };
+  // Read from the fleet status, not `issue`, which is null while Tesla discounts
+  // the vehicle's data even though this setting still blocks streaming. Tesla
+  // reports the setting only for vehicles that can stream, so it is checked
+  // before the Fleet Telemetry version, which can still be missing here.
+  if (
+    metadata.polling &&
+    metadata.issue !== "key" &&
+    metadata.fleet?.safety_screen_streaming_toggle_enabled === false
+  ) {
+    return { eligible: false, reason: "streaming" };
+  }
   if (!metadata.fleet_telemetry) return { eligible: false, reason: "telemetry" };
   if (metadata.polling) {
     // `signing` is false on every polling vehicle, so only `issue` separates a
@@ -37,6 +48,7 @@ export const VEHICLE_INELIGIBILITY_MESSAGE_KEY = {
   access: "error.vehicle_access_required",
   telemetry: "error.vehicle_telemetry_unavailable",
   key: "error.vehicle_virtual_key_required",
+  streaming: "error.vehicle_streaming_setting_required",
   polling: "error.vehicle_polling_mode",
 } as const;
 

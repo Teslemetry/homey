@@ -199,6 +199,30 @@ test("initializeTeslemetry is single-flight: concurrent callers never split SDK/
   assert.strictEqual(app.products, products1);
 });
 
+// Pairing lists vehicles right after signing in, while the sign-in's own build still runs.
+test("refreshProducts joins a build already in flight instead of requesting metadata twice", async () => {
+  const { app } = createAppStub();
+  let buildCount = 0;
+  let resolveProducts!: (value: { vehicles: {}; energySites: {} }) => void;
+  const pending = new Promise<{ vehicles: {}; energySites: {} }>((resolve) => {
+    resolveProducts = resolve;
+  });
+  configureTeslemetryStub(() => {
+    buildCount++;
+    return { sse: new FakeStream(), createProducts: () => pending };
+  });
+
+  const signIn = app.initializeTeslemetry(true);
+  await flushMicrotasks();
+  const listed = app.refreshProducts();
+  const built = { vehicles: {}, energySites: {} };
+  resolveProducts(built);
+  await signIn;
+
+  assert.strictEqual(await listed, built);
+  assert.equal(buildCount, 1);
+});
+
 test("a transient startup failure retries with bounded backoff and rebinds devices once a later attempt succeeds (finding 2)", async () => {
   const { app, timers, drivers } = createAppStub();
   const { device, getReboundCount } = createDeviceStub(undefined);

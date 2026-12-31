@@ -740,7 +740,7 @@ export default class VehicleDevice extends TeslemetryDevice {
       return;
     }
 
-    // Present but ineligible (access/telemetry/key/polling): revalidated with
+    // Present but ineligible (see VehicleEligibility): revalidated with
     // the exact predicate pairing uses, so an already-paired vehicle that
     // loses eligibility doesn't stay bound with a frozen last-known state.
     const eligibility = vehicle === standIn ? { eligible: true as const } : checkVehicleEligibility(vehicle.metadata);

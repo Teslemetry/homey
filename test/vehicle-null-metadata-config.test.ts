@@ -234,7 +234,7 @@ test("pairing with an all-null config writes no setable:null and adds no metadat
     manifest: vehicleManifest,
     homey: {
       app: {
-        getProducts: async () => ({
+        refreshProducts: async () => ({
           vehicles: {
             [VIN]: {
               vin: VIN,

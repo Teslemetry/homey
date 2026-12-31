@@ -10,6 +10,7 @@
     "vehicle_access_required": "Dette kjøretøyet har ikke lenger tilgang til Teslemetry. Vennligst sjekk ditt Teslemetry-abonnement.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry er ikke konfigurert for dette kjøretøyet.",
     "vehicle_virtual_key_required": "Dette kjøretøyet trenger den virtuelle nøkkelen fra Teslemetry for å kunne strømme sanntidsdata. Installer den virtuelle nøkkelen her: https://teslemetry.com/key",
+    "vehicle_streaming_setting_required": "Dette kjøretøyet må ha \"Allow Third-Party App Data Streaming\" slått på for å kunne strømme sanntidsdata. Åpne Innstillinger > Sikkerhet i kjøretøyet og slå det på.",
     "vehicle_polling_mode": "Dette kjøretøyet er i gammel pollingmodus; sanntidstelemetri er ikke tilgjengelig.",
     "energy_site_access_required": "Dette energianlegget har ikke lenger tilgang til Teslemetry. Vennligst sjekk ditt Teslemetry-abonnement.",
     "energy_site_feature_unsupported": "Maskinvaren til dette energianlegget støtter ikke denne funksjonen.",

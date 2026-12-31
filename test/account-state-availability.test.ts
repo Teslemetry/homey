@@ -402,6 +402,50 @@ test("pairing while the subscription is lapsed rejects with an Error carrying th
   }
 });
 
+// Homey reused the vehicle list from its last start, so a vehicle set up since stayed refused.
+test("each vehicle pairing attempt asks Teslemetry again, so a vehicle that starts streaming in between is offered", async () => {
+  const { server, fetch } = createServer();
+  const restoreFetch = withFetch(fetch as typeof globalThis.fetch);
+  const streaming = server.metadata;
+  const vehicle = (streaming.json as { vehicles: Record<string, object> }).vehicles[VIN];
+  server.metadata = {
+    status: 200,
+    json: {
+      ...(streaming.json as object),
+      vehicles: {
+        [VIN]: {
+          ...vehicle,
+          polling: true,
+          issue: "streaming_toggle",
+          fleet: { paired: false, vehicle_command_protocol_required: false, safety_screen_streaming_toggle_enabled: false },
+        },
+      },
+    },
+  };
+  const { app } = createWorld(storedToken(3600_000));
+  try {
+    await app.onInit();
+    const driver = Object.assign(new VehicleDriver(), {
+      homey: { app, __: translate },
+      manifest: { capabilities: [], capabilitiesOptions: {} },
+      log: () => {},
+      error: () => {},
+    });
+    await assert.rejects(driver.onPairListDevices(), /Settings > Safety/);
+
+    server.metadata = streaming;
+    const candidates = await driver.onPairListDevices();
+    assert.deepEqual(candidates.map(({ data }) => data), [{ vin: VIN }]);
+    assert.equal(app.products!.vehicles[VIN].metadata.polling, false, "the added device binds to the new list");
+
+    server.metadata = { status: 503, json: { error: "unavailable" } };
+    await assert.rejects(driver.onPairListDevices(), Error, "a failed check is not answered from the old list");
+  } finally {
+    await app.onUninit();
+    restoreFetch();
+  }
+});
+
 test("a restart after credential teardown keeps every device on 'account disconnected', not 'Connecting' (H07)", async () => {
   const { fetch } = createServer();
   const restoreFetch = withFetch(fetch as typeof globalThis.fetch);
