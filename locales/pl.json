@@ -10,6 +10,7 @@
     "vehicle_access_required": "Ten pojazd nie ma już dostępu do Teslemetry. Proszę sprawdzić swoją subskrypcję Teslemetry.",
     "vehicle_telemetry_unavailable": "Fleet Telemetry nie jest skonfigurowane dla tego pojazdu.",
     "vehicle_virtual_key_required": "Ten pojazd potrzebuje wirtualnego klucza Teslemetry, aby przesyłać dane na żywo. Zainstaluj wirtualny klucz tutaj: https://teslemetry.com/key",
+    "vehicle_streaming_setting_required": "Ten pojazd wymaga włączenia \"Allow Third-Party App Data Streaming\", aby przesyłać dane na żywo. W pojeździe otwórz Ustawienia > Bezpieczeństwo i włącz tę opcję.",
     "vehicle_polling_mode": "Ten pojazd jest w starszym trybie odpytywania; telemetria na żywo jest niedostępna.",
     "energy_site_access_required": "Ta instalacja energetyczna nie ma już dostępu do Teslemetry. Proszę sprawdzić swoją subskrypcję Teslemetry.",
     "energy_site_feature_unsupported": "Sprzęt tej instalacji energetycznej nie obsługuje tej funkcji.",

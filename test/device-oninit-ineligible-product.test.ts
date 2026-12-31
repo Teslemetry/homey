@@ -133,7 +133,6 @@ test("VehicleDevice.onInit marks a present-but-polling-mode vehicle unavailable 
       ...ELIGIBLE_VEHICLE_METADATA,
       signing: false,
       polling: true,
-      issue: "streaming_toggle",
     }),
   };
   const { stub, unavailableCalls, registerCapabilityListenerCalls } =

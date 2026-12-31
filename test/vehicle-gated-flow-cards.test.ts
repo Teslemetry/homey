@@ -62,7 +62,7 @@ async function pairCandidate(
   };
   const driver = Object.assign(new VehicleDriver(), {
     homey: {
-      app: { products: { vehicles }, getProducts: async () => ({ vehicles }) },
+      app: { products: { vehicles }, refreshProducts: async () => ({ vehicles }) },
       __: (key: string) => key,
     },
     manifest: vehicleManifest,

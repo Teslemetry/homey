@@ -15,7 +15,7 @@ const icon: Record<string, { icon: string }> = {
 
 export default class VehicleDriver extends TeslemetryDriver {
   async onPairListDevices() {
-    const products = await this.homey.app.getProducts();
+    const products = await this.homey.app.refreshProducts();
     if (!products) {
       throw new Error(
         "Failed to load products. Please restart the pairing process",

@@ -1419,6 +1419,18 @@ export default class TeslemetryApp extends Homey.App {
     return this.products;
   }
 
+  /**
+   * The Products instance from metadata requested for this call, so vehicle
+   * pairing sees setup the user finished since the last build. It is a full
+   * rebuild because a device binds to the published generation and its stream.
+   * A build already in flight, as right after signing in, is joined instead.
+   * @throws Error if the build fails, rather than answering with the old list.
+   */
+  async refreshProducts(): Promise<Products | undefined> {
+    await (this.initializing ? this.initChain : this.initializeTeslemetry(true));
+    return this.products;
+  }
+
   /** Whether the current Products generation has been fully built and published. */
   isReady(): boolean {
     return this.ready;
