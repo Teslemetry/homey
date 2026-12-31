@@ -1978,12 +1978,11 @@ export default class VehicleDevice extends TeslemetryDevice {
       return;
     }
 
-    if (this.isLive()) {
-      this.homey.flow
-        .getDeviceTriggerCard("battery_below")
-        .trigger(this, { battery: value }, { previous, current: value })
-        .catch(this.error);
-    }
+    this.triggerFlow(
+      "battery_below",
+      { battery: value },
+      { previous, current: value },
+    );
 
     const chargeLimit = this.getCapabilityValue("charge_limit") as
       | number
@@ -2020,17 +2019,13 @@ export default class VehicleDevice extends TeslemetryDevice {
     ) {
       return;
     }
-    if (!this.isLive()) return;
     const speed = metersPerSecond * METERS_PER_SECOND_TO_KMH;
     const state = {
       previous: previousMetersPerSecond * METERS_PER_SECOND_TO_KMH,
       current: speed,
     };
     for (const cardId of ["vehicle_speed_above", "vehicle_speed_below"]) {
-      this.homey.flow
-        .getDeviceTriggerCard(cardId)
-        .trigger(this, { speed }, state)
-        .catch(this.error);
+      this.triggerFlow(cardId, { speed }, state);
     }
   }
 
@@ -2060,11 +2055,11 @@ export default class VehicleDevice extends TeslemetryDevice {
     if (previous === null || previous === undefined || previous === bar) {
       return;
     }
-    if (!this.isLive()) return;
-    this.homey.flow
-      .getDeviceTriggerCard("tire_pressure_below")
-      .trigger(this, { bar, tire }, { previous, current: bar })
-      .catch(this.error);
+    this.triggerFlow(
+      "tire_pressure_below",
+      { bar, tire },
+      { previous, current: bar },
+    );
   }
 
   /**
@@ -2155,17 +2150,6 @@ export default class VehicleDevice extends TeslemetryDevice {
       this.error(error);
       return null;
     }
-  }
-
-  private triggerFlow(
-    cardId: string,
-    tokens: Record<string, unknown> = {},
-  ): void {
-    if (!this.isLive()) return;
-    this.homey.flow
-      .getDeviceTriggerCard(cardId)
-      .trigger(this, tokens)
-      .catch(this.error);
   }
 
   /** Whether the vehicle currently has a charge cable connected. */

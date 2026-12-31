@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 class FakeVehicleStream extends EventEmitter {
   data = new EventEmitter();
@@ -29,11 +30,11 @@ function createDeviceStub(capabilities: Record<string, unknown>) {
       app: { products: { vehicles: { [DEFAULT_VIN]: vehicle } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (id: string) => ({
+        ...triggerCards((id: string) => ({
           trigger: async () => {
             triggeredCards.push(id);
           },
-        }),
+        })),
       },
     },
     driver: {

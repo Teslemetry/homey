@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import TeslemetryApp from "../.homeybuild/app.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 import { RealTeslemetry } from "./support/teslemetry-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * Intent: the vehicle commands Homey lacked are Flow cards, and each one sends
@@ -23,7 +24,7 @@ function createHarness(respond: () => Response = () => Response.json({ response:
   const unregistered = () => ({ registerRunListener: () => {} });
   const app = Object.assign(Object.create(TeslemetryApp.prototype), {
     homey: {
-      flow: { getActionCard: card, getConditionCard: unregistered, getDeviceTriggerCard: unregistered },
+      flow: { getActionCard: card, getConditionCard: unregistered, ...triggerCards(unregistered) },
       __: (key: string) => key,
     },
     log: () => {},

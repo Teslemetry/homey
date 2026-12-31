@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * Regression cover for "energy devices update once per app (re)bind, then go
@@ -82,7 +83,7 @@ function createDeviceStub(siteStream: unknown) {
         isReady: () => true,
       },
       __: (key: string) => key,
-      flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
+      flow: { ...triggerCards(() => ({ trigger: async () => {} })) },
       setTimeout: () => 1,
       clearTimeout: () => {},
     },

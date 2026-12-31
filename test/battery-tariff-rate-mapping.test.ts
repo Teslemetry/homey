@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 // A single "ALL" season/period covering every day and hour, so the resolved
 // rate is deterministic regardless of the real wall-clock time the test runs at.
@@ -52,11 +53,11 @@ function createDeviceStub(
       app: { products: { energySites: { "site-1": { api, sse, metadata: { access: true } } } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => ({
+        ...triggerCards((cardId: string) => ({
           trigger: async (_device: unknown, tokens: unknown, state?: unknown) => {
             triggerCalls.push({ cardId, tokens, state });
           },
-        }),
+        })),
       },
       setTimeout: (callback: () => void, delay: number) => {
         const timerId = nextTimerId++;
@@ -147,7 +148,7 @@ test("PowerwallDevice fires grid_buy_rate/grid_sell_rate_above/below with previo
       {
         cardId: "grid_buy_rate_changed",
         tokens: { grid_buy_rate: 0.3 },
-        state: undefined,
+        state: {},
       },
       {
         cardId: "grid_buy_rate_above",
@@ -167,7 +168,7 @@ test("PowerwallDevice fires grid_buy_rate/grid_sell_rate_above/below with previo
       {
         cardId: "grid_sell_rate_changed",
         tokens: { grid_sell_rate: 0.05 },
-        state: undefined,
+        state: {},
       },
       {
         cardId: "grid_sell_rate_above",

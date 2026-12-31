@@ -10,6 +10,7 @@ import { TeslemetryStream } from "./support/teslemetry-api-stub.js";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 import TeslemetryApp from "../.homeybuild/app.js";
+import triggerCards from "./support/triggerCards.ts";
 
 const VIN = "LRW3F7EK4NC000001";
 
@@ -51,11 +52,11 @@ function createVehicle(stream: any, capabilityNames: string[]) {
       app: { products: { vehicles: { [VIN]: vehicle } }, isReady: () => true },
       __: (k: string) => k,
       flow: {
-        getDeviceTriggerCard: (id: string) => ({
+        ...triggerCards((id: string) => ({
           trigger: async () => {
             triggers.push(id);
           },
-        }),
+        })),
       },
       geolocation: { getLatitude: () => 0, getLongitude: () => 0 },
     },
@@ -172,7 +173,7 @@ test("threshold conditions fail closed on a cleared (null) value, even at a thre
     homey: {
       flow: {
         getActionCard: noop,
-        getDeviceTriggerCard: noop,
+        ...triggerCards(noop),
         getConditionCard: (id: string) => ({
           registerRunListener: (fn: (args: any) => Promise<unknown>) => {
             conditionListeners[id] = fn;

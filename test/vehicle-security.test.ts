@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 function createDeviceStub({
   initialVehicleState = null,
@@ -24,10 +25,10 @@ function createDeviceStub({
   const stub = Object.assign(new VehicleDevice(), {
     homey: {
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return flowCardStub;
-        },
+        }),
       },
     },
     driver: { getDevices: () => [] as unknown[] },

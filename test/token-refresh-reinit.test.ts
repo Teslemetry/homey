@@ -5,6 +5,7 @@ import { EventEmitter } from "node:events";
 import TeslemetryApp from "../.homeybuild/app.js";
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
 import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * A Powerwall flow issuing a command an hour after the last one makes the
@@ -54,7 +55,7 @@ function createFlowStub() {
   return {
     getActionCard: () => card,
     getConditionCard: () => card,
-    getDeviceTriggerCard: () => card,
+    ...triggerCards(() => card),
   };
 }
 

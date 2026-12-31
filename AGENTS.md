@@ -62,10 +62,15 @@ npm run smoke:packaged-build  # Verify every driver loads from a real .homeybuil
   without a baseline or on a repeated value.
 - **Exception:** Homey fires the `_true`/`_false` cards of base `alarm_*`
   capabilities and of every subcapability card named
-  `<capability>.<sub>_true`/`_false`. Firing one manually double-runs every
-  flow.
-- Check `isLive()` immediately before every `.trigger(this, ...)`. `destroyed`
-  alone is not enough: the SDK drops a deleted device before `onUninit()`.
+  `<capability>.<sub>_true`/`_false`. It also fires `<capability>_changed` for
+  a custom number, enum or string capability (never a boolean), but only when
+  the card's device filter has `driver_id`. Firing one manually double-runs
+  every flow.
+- Fire trigger cards only through `this.triggerFlow(...)` and register their
+  run listeners with `registerTrigger`. A card whose device filter has no
+  `driver_id` never starts from a raw `getDeviceTriggerCard(...).trigger(...)`.
+- Never add or remove `driver_id` on a released trigger card. It changes the
+  card's id, and every flow saved on the old one goes silent without an error.
 - When a trigger depends on the previous value, track it in a private field.
   Do not read it back with `getCapabilityValue()`: `update()` writes async.
 - Honest-unknown: if a signal never arrives, leave the capability unset. Never

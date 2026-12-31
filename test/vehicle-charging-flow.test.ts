@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 function createDeviceStub(capabilities: Record<string, unknown> = {}) {
   const triggerCalls: Array<{
@@ -26,10 +27,10 @@ function createDeviceStub(capabilities: Record<string, unknown> = {}) {
   const stub = Object.assign(Object.create(VehicleDevice.prototype), {
     homey: {
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return flowCardStub;
-        },
+        }),
       },
     },
     driver: {
@@ -271,7 +272,7 @@ test("charge limit reached fires when battery crosses the charge limit", async (
 
   assert.deepEqual(
     triggerCalls.filter((c) => c.cardId === "charge_limit_reached"),
-    [{ cardId: "charge_limit_reached", tokens: { battery: 80 }, state: undefined }],
+    [{ cardId: "charge_limit_reached", tokens: { battery: 80 }, state: {} }],
   );
 });
 

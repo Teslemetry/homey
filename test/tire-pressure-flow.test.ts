@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import TeslemetryApp from "../.homeybuild/app.js";
+import triggerCards from "./support/triggerCards.ts";
 
 type RunListener = (args: any, state?: any) => Promise<unknown>;
 
@@ -15,11 +16,11 @@ function createAppStub() {
         conditionListeners[id] = fn;
       },
     }),
-    getDeviceTriggerCard: (id: string) => ({
+    ...triggerCards((id: string) => ({
       registerRunListener: (fn: RunListener) => {
         triggerListeners[id] = fn;
       },
-    }),
+    })),
   };
   const app = Object.assign(Object.create(TeslemetryApp.prototype), {
     homey: { flow, __: (key: string) => key },
@@ -37,7 +38,7 @@ const deviceWith = (pressures: Record<string, number | null>) => ({
 test("tire_pressure_below fires only for the flow whose own threshold the crossing passed", async () => {
   const { triggerListeners } = createAppStub();
   const device = deviceWith({});
-  const state = { previous: 2.5, current: 2.1 };
+  const state = { device, previous: 2.5, current: 2.1 };
 
   assert.equal(
     await triggerListeners["tire_pressure_below"]({ device, bar: 2.2 }, state),
@@ -52,7 +53,7 @@ test("tire_pressure_below fires only for the flow whose own threshold the crossi
   assert.equal(
     await triggerListeners["tire_pressure_below"](
       { device, bar: 2.2 },
-      { previous: 2.1, current: 2.5 },
+      { device, previous: 2.1, current: 2.5 },
     ),
     false,
   );

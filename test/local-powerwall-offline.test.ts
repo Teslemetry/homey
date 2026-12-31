@@ -8,6 +8,7 @@ import SolarDevice from "../.homeybuild/drivers/solar/device.js";
 import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
 import { fakeGateway, PowerwallConnectionError } from "./support/tesla-fleet-api-powerwall-stub.js";
 import { fakeCloud } from "./support/tesla-fleet-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * A restart during an internet outage: the Products generation cannot be
@@ -18,7 +19,7 @@ const SITE_ID = "1234567890123456";
 
 function createFlowStub() {
   const card = { registerRunListener: () => card, trigger: async () => {} };
-  return { getActionCard: () => card, getConditionCard: () => card, getDeviceTriggerCard: () => card };
+  return { getActionCard: () => card, getConditionCard: () => card, ...triggerCards(() => card) };
 }
 
 function createDevice(

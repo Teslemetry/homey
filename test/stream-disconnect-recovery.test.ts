@@ -6,6 +6,7 @@ import TeslemetryApp from "../.homeybuild/app.js";
 import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * The customer's diagnostic log (issue #98) showed a socket-level SSE drop
@@ -67,7 +68,7 @@ function createFlowStub() {
   return {
     getActionCard: () => card,
     getConditionCard: () => card,
-    getDeviceTriggerCard: () => card,
+    ...triggerCards(() => card),
   };
 }
 

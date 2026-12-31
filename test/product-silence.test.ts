@@ -7,6 +7,7 @@ import PowerwallDevice from "../.homeybuild/drivers/battery/device.js";
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
 import { configureTeslemetryStub } from "./support/teslemetry-api-stub.js";
 import { fakeGateway, PowerwallConnectionError } from "./support/tesla-fleet-api-powerwall-stub.js";
+import triggerCards from "./support/triggerCards.ts";
 
 /**
  * Issue #98's symptom class: one product's data stops while the SSE stream
@@ -33,7 +34,7 @@ function createFlowStub() {
   return {
     getActionCard: () => card,
     getConditionCard: () => card,
-    getDeviceTriggerCard: () => card,
+    ...triggerCards(() => card),
   };
 }
 

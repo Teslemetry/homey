@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import VehicleDevice from "../.homeybuild/drivers/vehicle/device.js";
+import triggerCards from "./support/triggerCards.ts";
 
 function createDeviceStub({
   initialAtHome = null,
@@ -26,10 +27,10 @@ function createDeviceStub({
   const stub = Object.assign(Object.create(VehicleDevice.prototype), {
     homey: {
       flow: {
-        getDeviceTriggerCard: (cardId: string) => {
+        ...triggerCards((cardId: string) => {
           currentCardId = cardId;
           return flowCardStub;
-        },
+        }),
       },
     },
     driver: { getDevices: () => [] as unknown[] },
@@ -188,11 +189,11 @@ test("without the vehicle_location scope, LocatedAtHome/LocatedAtWork never arri
       app: { products: { vehicles: { [vin]: vehicle } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: (cardId: string) => ({
+        ...triggerCards((cardId: string) => ({
           trigger: async () => {
             triggerCalls.push(cardId);
           },
-        }),
+        })),
       },
     },
     driver: {
@@ -239,7 +240,7 @@ test("with the vehicle_location scope, a live LocatedAtHome/LocatedAtWork event 
       app: { products: { vehicles: { [vin]: vehicle } } },
       __: (key: string) => key,
       flow: {
-        getDeviceTriggerCard: () => ({ trigger: async () => {} }),
+        ...triggerCards(() => ({ trigger: async () => {} })),
       },
     },
     driver: {

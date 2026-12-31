@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 // Imports the built output; see device-oninit-no-product.test.ts for why.
 import TeslemetryApp from "../.homeybuild/app.js";
+import triggerCards from "./support/triggerCards.ts";
 
 const manifest = JSON.parse(
   readFileSync(new URL("../app.json", import.meta.url), "utf8"),
@@ -25,7 +26,7 @@ function registerFlowCards() {
       flow: {
         getActionCard: (id: string) => card(actions, id),
         getConditionCard: (id: string) => card(conditions, id),
-        getDeviceTriggerCard: (id: string) => card({}, id),
+        ...triggerCards((id: string) => card({}, id)),
       },
     },
     log: () => {},
